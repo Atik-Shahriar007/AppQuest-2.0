@@ -14,6 +14,7 @@ import {
   NotoSansBengali_600SemiBold,
   NotoSansBengali_700Bold,
 } from "@expo-google-fonts/noto-sans-bengali";
+import { Fraunces_600SemiBold, Fraunces_700Bold } from "@expo-google-fonts/fraunces";
 import "@/lib/_core/nativewind-pressable";
 import { ThemeProvider } from "@/lib/theme-provider";
 import {
@@ -26,6 +27,7 @@ import type { EdgeInsets, Rect } from "react-native-safe-area-context";
 import { trpc, createTRPCClient } from "@/lib/trpc";
 import { AuthProvider } from "@/lib/auth";
 import { ServerSync } from "@/lib/server-sync";
+import { CommunitySync } from "@/lib/community-sync";
 import { NutriScanProvider, useNutriScan } from "@/lib/nutriscan-state";
 import { AppText, usePalette } from "@/components/nutriscan-ui";
 
@@ -132,6 +134,8 @@ export default function RootLayout() {
     NotoSansBengali_500Medium,
     NotoSansBengali_600SemiBold,
     NotoSansBengali_700Bold,
+    Fraunces_600SemiBold,
+    Fraunces_700Bold,
   });
   const initialInsets = initialWindowMetrics?.insets ?? DEFAULT_WEB_INSETS;
   const initialFrame = initialWindowMetrics?.frame ?? DEFAULT_WEB_FRAME;
@@ -168,6 +172,7 @@ export default function RootLayout() {
           <NutriScanProvider>
             <AuthProvider>
               <ServerSync />
+              <CommunitySync />
               <AppNavigator />
             </AuthProvider>
           </NutriScanProvider>

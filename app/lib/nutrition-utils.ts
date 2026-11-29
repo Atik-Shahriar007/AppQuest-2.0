@@ -123,7 +123,7 @@ export function isAdditiveOrConcernIngredient(
   return ADDITIVE_KEYWORDS.some((kw) => combined.includes(kw));
 }
 
-/** NQSS v1.0 interpretation bands (methodology section 9). */
+/** NQSS interpretation bands (methodology section 9). */
 export function scoreCategoryLabel(score: number, language: Language): string {
   if (score >= 80) return language === "en" ? "Excellent" : "চমৎকার";
   if (score >= 60) return language === "en" ? "Good" : "ভালো";
@@ -138,3 +138,18 @@ export function scoreTone(
   const v = score ?? 0;
   return v >= 60 ? "green" : v >= 40 ? "amber" : "clay";
 }
+
+/** Shelf names for the product database folders ("Classic-Buicuit" is the folder's spelling). */
+export const AISLE_LABEL: Record<string, { en: string; bn: string }> = {
+  Bun: { en: "Buns and bread", bn: "বান ও পাউরুটি" },
+  Cake: { en: "Cakes", bn: "কেক" },
+  Chanachur: { en: "Chanachur", bn: "চানাচুর" },
+  Chips: { en: "Chips and puffs", bn: "চিপস" },
+  "Chocolate-Biscuit": { en: "Chocolate biscuits", bn: "চকলেট বিস্কুট" },
+  "Classic-Buicuit": { en: "Biscuits", bn: "বিস্কুট" },
+  "Cold-Drink": { en: "Soft drinks", bn: "কোমল পানীয়" },
+  Dairy: { en: "Milk drinks", bn: "দুধের পানীয়" },
+  "Energy-Drink": { en: "Energy and sports drinks", bn: "এনার্জি ও স্পোর্টস ড্রিংক" },
+  Juice: { en: "Juice drinks", bn: "জুস" },
+  Noodles: { en: "Noodles", bn: "নুডলস" },
+};

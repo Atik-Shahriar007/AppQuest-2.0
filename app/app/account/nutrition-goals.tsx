@@ -328,7 +328,7 @@ export default function NutritionGoalsScreen() {
       </Card>
 
       <PrimaryButton
-        title={language === "en" ? "Save Goals" : "লক্ষ্য সংরক্ষণ করুন"}
+        title={language === "en" ? "Save goals" : "লক্ষ্য সংরক্ষণ করুন"}
         icon="check"
         onPress={handleSave}
       />

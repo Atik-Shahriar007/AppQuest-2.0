@@ -1,754 +1,487 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Animated,
+  Easing,
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
   ScrollView,
-  StyleSheet,
   TextInput,
   View,
 } from "react-native";
 import { useRouter } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import {
-  AppText,
-  DemoNotice,
-  ProductRow,
-  Screen,
-  fontFamily,
-  usePalette,
-} from "@/components/nutriscan-ui";
-import type { Palette } from "@/components/nutriscan-ui";
-import {
-  getSuggestedQuestions,
-  type NouriResponseCard,
-} from "@/lib/nouri-engine";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { AppText, Screen, fontFamily, usePalette } from "@/components/nutriscan-ui";
+import { MarkdownView } from "@/components/nouri/markdown-view";
+import { hideTrailingMarker } from "@/shared/nouri-text";
+import { NouriProductCard } from "@/components/nouri/product-card";
+import { getSuggestedQuestions } from "@/lib/nouri-engine";
+import { streamNouri, NouriStreamError } from "@/lib/nouri-stream";
 import { useAuth } from "@/lib/auth";
 import { trpc } from "@/lib/trpc";
-import { productById, t } from "@/lib/nutriscan-data";
-import { useNutriScan } from "@/lib/nutriscan-state";
+import { productById, productName, products } from "@/lib/nutriscan-data";
+import type { Language } from "@/lib/nutriscan-data";
+import { useNutriScan, type NouriMessage } from "@/lib/nutriscan-state";
 
-function TypingIndicator({ palette }: { palette: Palette }) {
-  const [dots] = useState(() => [
-    new Animated.Value(0.3),
-    new Animated.Value(0.3),
-    new Animated.Value(0.3),
-  ]);
+const nouriMark = require("../../assets/images/nutriscan-mark.png");
 
+/** One short fade and rise when a message enters. Nothing loops. */
+function Appear({ children }: { children: React.ReactNode }) {
+  const [v] = useState(() => new Animated.Value(0));
   useEffect(() => {
-    const pulse = (val: Animated.Value, delay: number) =>
-      Animated.loop(
-        Animated.sequence([
-          Animated.delay(delay),
-          Animated.timing(val, {
-            toValue: 1,
-            duration: 350,
-            useNativeDriver: true,
-          }),
-          Animated.timing(val, {
-            toValue: 0.3,
-            duration: 350,
-            useNativeDriver: true,
-          }),
-          Animated.delay(Math.max(0, 400 - delay)),
-        ]),
-      );
-
-    const animations = dots.map((dot, idx) => pulse(dot, idx * 180));
-    animations.forEach((a) => a.start());
-    return () => {
-      animations.forEach((a) => a.stop());
-    };
-  }, [dots]);
-
+    Animated.timing(v, {
+      toValue: 1,
+      duration: 220,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: true,
+    }).start();
+  }, [v]);
   return (
-    <View style={{ alignSelf: "flex-start", maxWidth: "82%", gap: 6 }}>
-      <View
-        style={{
-          width: 28,
-          height: 28,
-          borderRadius: 14,
-          backgroundColor: palette.greenSoft,
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <MaterialCommunityIcons
-          name="message-text-outline"
-          size={16}
-          color={palette.green}
-        />
-      </View>
-      <View
-        style={{
-          backgroundColor: palette.card,
-          borderWidth: 1,
-          borderColor: palette.line,
-          borderRadius: 18,
-          paddingHorizontal: 16,
-          paddingVertical: 14,
-          flexDirection: "row",
-          alignItems: "center",
-          gap: 6,
-        }}
-      >
-        {dots.map((anim, idx) => (
-          <Animated.View
-            key={idx}
-            style={{
-              width: 8,
-              height: 8,
-              borderRadius: 4,
-              backgroundColor: palette.green,
-              opacity: anim,
-            }}
-          />
-        ))}
-      </View>
+    <Animated.View
+      style={{
+        opacity: v,
+        transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [6, 0] }) }],
+      }}
+    >
+      {children}
+    </Animated.View>
+  );
+}
+
+/** Live status while Nouri works: a breathing dot is honest here because something is running. */
+function WorkingLine({ label }: { label: string }) {
+  const palette = usePalette();
+  const [v] = useState(() => new Animated.Value(0.35));
+  useEffect(() => {
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(v, { toValue: 1, duration: 600, useNativeDriver: true }),
+        Animated.timing(v, { toValue: 0.35, duration: 600, useNativeDriver: true }),
+      ]),
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [v]);
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 24 }}>
+      <Animated.View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: palette.green, opacity: v }} />
+      <AppText style={{ fontSize: 13, color: palette.muted }} numberOfLines={1}>
+        {label}
+      </AppText>
     </View>
   );
 }
 
-function formatMessageTime(iso: string): string {
-  try {
-    const d = new Date(iso);
-    return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  } catch {
-    return "";
-  }
+function NouriLabel() {
+  const palette = usePalette();
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+      <Image source={nouriMark} style={{ width: 18, height: 18, borderRadius: 4 }} />
+      <AppText weight="semibold" style={{ fontSize: 12, color: palette.muted }}>
+        Nouri
+      </AppText>
+    </View>
+  );
 }
 
-const createStyles = (palette: Palette) =>
-  StyleSheet.create({
-    container: {
-      flex: 1,
-    },
-    header: {
-      flexDirection: "row",
-      alignItems: "center",
-      gap: 12,
-      paddingHorizontal: 20,
-      paddingTop: 10,
-      paddingBottom: 12,
-      borderBottomWidth: 1,
-      borderBottomColor: palette.line,
-      backgroundColor: palette.paper,
-    },
-    headerAvatar: {
-      width: 40,
-      height: 40,
-      borderRadius: 20,
-      backgroundColor: palette.greenSoft,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    infoButton: {
-      width: 44,
-      height: 44,
-      borderRadius: 22,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    contextNoticeWrap: {
-      paddingHorizontal: 20,
-      paddingTop: 10,
-    },
-    contextBanner: {
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
-      gap: 10,
-      marginHorizontal: 20,
-      marginTop: 10,
-      paddingHorizontal: 14,
-      paddingVertical: 10,
-      minHeight: 44,
-      borderRadius: 14,
-      backgroundColor: palette.amberSoft,
-    },
-    chatScroll: {
-      flex: 1,
-    },
-    chatContent: {
-      paddingHorizontal: 20,
-      paddingTop: 16,
-      paddingBottom: 20,
-      gap: 16,
-    },
-    welcomeWrap: {
-      flex: 1,
-      alignItems: "center",
-      justifyContent: "center",
-      paddingTop: 28,
-      paddingBottom: 12,
-      gap: 14,
-    },
-    welcomeAvatar: {
-      width: 72,
-      height: 72,
-      borderRadius: 36,
-      backgroundColor: palette.greenSoft,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    suggestionsScroll: {
-      marginTop: 8,
-      marginHorizontal: -20,
-    },
-    suggestionsContent: {
-      paddingHorizontal: 20,
-      gap: 8,
-    },
-    suggestionChip: {
-      minHeight: 44,
-      paddingHorizontal: 16,
-      paddingVertical: 10,
-      borderRadius: 100,
-      backgroundColor: palette.card,
-      borderWidth: 1,
-      borderColor: palette.line,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    nouriRow: {
-      alignSelf: "flex-start",
-      maxWidth: "85%",
-      gap: 6,
-    },
-    nouriMiniAvatar: {
-      width: 28,
-      height: 28,
-      borderRadius: 14,
-      backgroundColor: palette.greenSoft,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    nouriBubble: {
-      backgroundColor: palette.card,
-      borderWidth: 1,
-      borderColor: palette.line,
-      borderRadius: 18,
-      padding: 12,
-      gap: 10,
-    },
-    userRow: {
-      alignSelf: "flex-end",
-      maxWidth: "82%",
-      alignItems: "flex-end",
-      gap: 4,
-    },
-    userBubble: {
-      backgroundColor: palette.green,
-      borderRadius: 18,
-      padding: 12,
-    },
-    timestamp: {
-      fontSize: 12,
-      color: palette.muted,
-      paddingHorizontal: 4,
-    },
-    actionCardButton: {
-      minHeight: 44,
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
-      gap: 8,
-      paddingHorizontal: 12,
-      paddingVertical: 8,
-      borderRadius: 12,
-      backgroundColor: palette.greenSoft,
-    },
-    inputBar: {
-      flexDirection: "row",
-      alignItems: "flex-end",
-      gap: 10,
-      paddingHorizontal: 16,
-      paddingVertical: 10,
-      backgroundColor: palette.card,
-      borderTopWidth: 1,
-      borderTopColor: palette.line,
-    },
-    textInput: {
-      flex: 1,
-      minHeight: 44,
-      maxHeight: 110,
-      paddingHorizontal: 14,
-      paddingVertical: 10,
-      borderRadius: 22,
-      backgroundColor: palette.paper,
-      borderWidth: 1,
-      borderColor: palette.line,
-      fontSize: 14,
-      color: palette.ink,
-    },
-    sendButton: {
-      width: 44,
-      height: 44,
-      borderRadius: 22,
-      backgroundColor: palette.green,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-  });
+const ERRORS: Record<string, { en: string; bn: string }> = {
+  daily_limit: {
+    en: "You have used today's Nouri messages. A Nouri Chat Pass or Premium gives you more.",
+    bn: "আজকের নৌরি বার্তা শেষ। নৌরি চ্যাট পাস বা প্রিমিয়ামে আরও বার্তা পাবেন।",
+  },
+  ai_busy: { en: "Nouri is busy right now. Try again in a minute.", bn: "নৌরি এখন ব্যস্ত। এক মিনিট পরে আবার চেষ্টা করুন।" },
+  ai_budget: { en: "Nouri is paused for the rest of the month.", bn: "এই মাসে নৌরি বিরতিতে আছে।" },
+  ai_unavailable: { en: "Nouri could not answer. Try again.", bn: "নৌরি উত্তর দিতে পারেনি। আবার চেষ্টা করুন।" },
+  UNAUTHORIZED: { en: "Your session ended. Sign in again to chat.", bn: "সেশন শেষ। আবার সাইন ইন করুন।" },
+  stopped: { en: "Stopped.", bn: "থামানো হয়েছে।" },
+};
+const errorText = (code: string, language: Language) => (ERRORS[code] ?? ERRORS.ai_unavailable)[language];
+
+/** Product names (lower-cased) -> id, so bold names in an answer link to their page. */
+const PRODUCT_LINKS = new Map(products.map((p) => [p.name.en.toLowerCase(), p.id]));
 
 export default function NouriTab() {
   const router = useRouter();
   const palette = usePalette();
-  const styles = useMemo(() => createStyles(palette), [palette]);
-
-  const {
-    language,
-    isAuthenticated,
-    healthProfile,
-    history,
-    nouriHistory,
-    addNouriMessage,
-  } = useNutriScan();
+  const { language, healthProfile, history, nouriHistory, addNouriMessage, clearNouriHistory } = useNutriScan();
 
   const [inputText, setInputText] = useState("");
-  const [isTyping, setIsTyping] = useState(false);
-  const [showInfo, setShowInfo] = useState(false);
-  const [cardsByMsgCount] = useState<Record<string, NouriResponseCard[]>>({});
-
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState<string | null>(null);
+  const [draft, setDraft] = useState("");
+  const [lastFailed, setLastFailed] = useState<string | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
   const scrollRef = useRef<ScrollView>(null);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const lastProductId = history[0]?.productId;
-
-  const activePreferencesCount =
-    healthProfile.healthConditions.length +
-    healthProfile.nutritionGoals.length +
-    healthProfile.foodAllergies.length +
-    healthProfile.dietaryRestrictions.length;
-
-  const suggestedQuestions = useMemo(
-    () => getSuggestedQuestions(language, healthProfile),
-    [language, healthProfile],
-  );
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
-  }, []);
-
-  useEffect(() => {
-    const id = setTimeout(() => {
-      scrollRef.current?.scrollToEnd({ animated: true });
-    }, 60);
-    return () => clearTimeout(id);
-  }, [nouriHistory.length, isTyping]);
+  const lastProduct = productById(lastProductId);
 
   const auth = useAuth();
   const userId = auth.session?.user.id ?? null;
-  const sendToNouri = trpc.nouri.send.useMutation();
-  const memories = trpc.nouri.memories.useQuery(undefined, {
-    enabled: Boolean(userId),
-  });
-  const setMemory = trpc.nouri.setMemory.useMutation({
-    onSuccess: () => memories.refetch(),
-  });
-  const proposed = (memories.data ?? [])
-    .filter((m) => m.status === "proposed")
-    .slice(0, 2);
-  const [conversationId, setConversationId] = useState<string | undefined>(
-    undefined,
-  );
-  const conversationKey = userId ? `nouri-conversation:${userId}` : null;
+  const memories = trpc.nouri.memories.useQuery(undefined, { enabled: Boolean(userId) });
+  const setMemory = trpc.nouri.setMemory.useMutation({ onSuccess: () => memories.refetch() });
+  const proposed = (memories.data ?? []).filter((m) => m.status === "proposed").slice(0, 2);
 
+  const [conversationId, setConversationId] = useState<string | undefined>(undefined);
+  const conversationKey = userId ? `nouri-conversation:${userId}` : null;
   useEffect(() => {
     if (!conversationKey) return;
-    AsyncStorage.getItem(conversationKey).then((v) =>
-      setConversationId(v ?? undefined),
-    );
+    AsyncStorage.getItem(conversationKey).then((v) => setConversationId(v ?? undefined));
   }, [conversationKey]);
 
-  const errorText = (message: string): string => {
-    const en: Record<string, string> = {
-      daily_limit:
-        "You have used today's Nouri messages. A Nouri Chat Pass or Premium gives you more.",
-      ai_busy: "Nouri is busy right now. Please try again in a minute.",
-      ai_budget:
-        "Nouri is resting for the rest of the month. Please try again later.",
-      ai_unavailable: "Nouri could not answer right now. Please try again.",
-    };
-    const bn: Record<string, string> = {
-      daily_limit:
-        "আজকের নৌরি বার্তা শেষ। নৌরি চ্যাট পাস বা প্রিমিয়ামে আরও বার্তা পাবেন।",
-      ai_busy: "নৌরি এখন ব্যস্ত। এক মিনিট পরে আবার চেষ্টা করুন।",
-      ai_budget: "এই মাসে নৌরি বিশ্রামে আছে। পরে আবার চেষ্টা করুন।",
-      ai_unavailable: "নৌরি এখন উত্তর দিতে পারছে না। আবার চেষ্টা করুন।",
-    };
-    const table = language === "en" ? en : bn;
-    return table[message] ?? table.ai_unavailable;
+  const profileCount =
+    healthProfile.healthConditions.filter((x) => x !== "none").length +
+    healthProfile.foodAllergies.filter((x) => x !== "none").length +
+    healthProfile.dietaryRestrictions.length +
+    healthProfile.nutritionGoals.length;
+
+  const suggestions = useMemo(() => getSuggestedQuestions(language, healthProfile), [language, healthProfile]);
+
+  const scrollToEnd = useCallback(() => {
+    requestAnimationFrame(() => scrollRef.current?.scrollToEnd({ animated: true }));
+  }, []);
+  useEffect(scrollToEnd, [nouriHistory.length, status, scrollToEnd]);
+  // While text streams in, follow it without animating every frame.
+  useEffect(() => {
+    if (draft) scrollRef.current?.scrollToEnd({ animated: false });
+  }, [draft]);
+
+  const newChat = () => {
+    abortRef.current?.abort();
+    clearNouriHistory();
+    setConversationId(undefined);
+    setLastFailed(null);
+    if (conversationKey) void AsyncStorage.removeItem(conversationKey);
   };
 
-  const handleSend = async (overrideText?: string) => {
-    const raw = typeof overrideText === "string" ? overrideText : inputText;
-    const trimmed = raw.trim();
-    if (!trimmed || isTyping) return;
-
-    addNouriMessage({ role: "user", text: trimmed });
-    if (typeof overrideText !== "string") setInputText("");
+  const send = async (override?: string) => {
+    const text = (override ?? inputText).trim();
+    if (!text || busy) return;
+    if (override === undefined) setInputText("");
+    setLastFailed(null);
+    addNouriMessage({ role: "user", text });
 
     if (!userId) {
       addNouriMessage({
         role: "nouri",
+        notice: true,
         text:
           language === "en"
-            ? "Please sign in to chat with me. I use your health profile to personalise answers, so I need an account."
-            : "আমার সঙ্গে কথা বলতে সাইন ইন করুন। উত্তর ব্যক্তিগত করতে আমি আপনার স্বাস্থ্য প্রোফাইল ব্যবহার করি, তাই অ্যাকাউন্ট লাগবে।",
+            ? "Sign in to chat with Nouri. Answers use your health profile, so they need an account."
+            : "নৌরির সঙ্গে কথা বলতে সাইন ইন করুন। উত্তরে আপনার স্বাস্থ্য প্রোফাইল ব্যবহার হয়, তাই অ্যাকাউন্ট লাগে।",
       });
       return;
     }
 
-    setIsTyping(true);
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setBusy(true);
+    setDraft("");
+    setStatus(language === "en" ? "Reading your question" : "প্রশ্নটি পড়ছি");
+    let streamed = "";
     try {
-      const reply = await sendToNouri.mutateAsync({
-        conversationId,
-        message: trimmed,
-        productId: lastProductId,
-      });
+      const reply = await streamNouri(
+        { conversationId, message: text, productId: lastProductId },
+        {
+          onStatus: (label) => setStatus(label),
+          onDelta: (t) => {
+            streamed += t;
+            setDraft(streamed);
+            setStatus(null);
+          },
+          onReset: () => {
+            streamed = "";
+            setDraft("");
+          },
+        },
+        controller.signal,
+      );
       if (reply.conversationId !== conversationId) {
         setConversationId(reply.conversationId);
-        if (conversationKey)
-          void AsyncStorage.setItem(conversationKey, reply.conversationId);
+        if (conversationKey) void AsyncStorage.setItem(conversationKey, reply.conversationId);
       }
-      addNouriMessage({ role: "nouri", text: reply.text });
+      addNouriMessage({ role: "nouri", text: reply.text, products: reply.products, followups: reply.followups });
       if (reply.proposedPreferences.length) void memories.refetch();
     } catch (err) {
-      const message = err instanceof Error ? err.message : "";
-      addNouriMessage({ role: "nouri", text: errorText(message) });
-      if (message === "daily_limit") router.push("/account/premium" as any);
+      const aborted = controller.signal.aborted;
+      const code = aborted ? "stopped" : err instanceof NouriStreamError ? err.message : "ai_unavailable";
+      if (aborted && streamed.trim()) {
+        addNouriMessage({ role: "nouri", text: streamed });
+      } else {
+        addNouriMessage({ role: "nouri", notice: true, text: errorText(code, language) });
+        if (!aborted) setLastFailed(text);
+      }
+      if (code === "daily_limit") router.push("/account/premium" as any);
     } finally {
-      setIsTyping(false);
+      abortRef.current = null;
+      setBusy(false);
+      setStatus(null);
+      setDraft("");
     }
   };
 
-  const canSend = inputText.trim().length > 0 && !isTyping;
+  const openProduct = (id: string) => router.push({ pathname: "/product/[id]", params: { id } });
+  const canSend = inputText.trim().length > 0 && !busy;
+  const lastNouriIndex = (() => {
+    for (let i = nouriHistory.length - 1; i >= 0; i--) if (nouriHistory[i].role === "nouri") return i;
+    return -1;
+  })();
+
+  const renderMessage = (msg: NouriMessage, index: number) => {
+    if (msg.role === "user") {
+      return (
+        <Appear key={msg.id}>
+          <View
+            style={{
+              alignSelf: "flex-end",
+              maxWidth: "84%",
+              backgroundColor: palette.green,
+              borderRadius: 14,
+              borderBottomRightRadius: 4,
+              paddingHorizontal: 14,
+              paddingVertical: 10,
+            }}
+          >
+            <AppText style={{ fontSize: 15, lineHeight: 22, color: palette.onGreen }}>{msg.text}</AppText>
+          </View>
+        </Appear>
+      );
+    }
+    const cards = (msg.products ?? []).map((id) => productById(id)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+    const isLast = index === lastNouriIndex && !busy;
+    return (
+      <Appear key={msg.id}>
+        <View style={{ gap: 10 }}>
+          <NouriLabel />
+          {msg.notice ? (
+            <View style={{ gap: 8 }}>
+              <AppText style={{ fontSize: 14, lineHeight: 21, color: palette.clayInk }}>{msg.text}</AppText>
+              {isLast && lastFailed ? (
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => send(lastFailed)}
+                  style={({ pressed }) => ({ alignSelf: "flex-start", opacity: pressed ? 0.7 : 1, minHeight: 32, justifyContent: "center" })}
+                >
+                  <AppText weight="semibold" style={{ fontSize: 13, color: palette.green }}>
+                    {language === "en" ? "Try again" : "আবার চেষ্টা করুন"}
+                  </AppText>
+                </Pressable>
+              ) : null}
+            </View>
+          ) : (
+            <MarkdownView text={msg.text} productLinks={PRODUCT_LINKS} onProductPress={openProduct} />
+          )}
+          {cards.length ? (
+            <View style={{ gap: 8, marginTop: 2 }}>
+              {cards.map((p) => (
+                <NouriProductCard key={p.id} product={p} language={language} onPress={() => openProduct(p.id)} />
+              ))}
+            </View>
+          ) : null}
+          {isLast && msg.followups?.length ? (
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 4 }}>
+              {msg.followups.map((q) => (
+                <Pressable
+                  key={q}
+                  accessibilityRole="button"
+                  onPress={() => send(q)}
+                  style={({ pressed }) => ({
+                    minHeight: 36,
+                    maxWidth: "100%",
+                    justifyContent: "center",
+                    paddingHorizontal: 12,
+                    paddingVertical: 6,
+                    borderRadius: 8,
+                    borderWidth: 1,
+                    borderColor: palette.line,
+                    backgroundColor: pressed ? palette.neutralSoft : "transparent",
+                  })}
+                >
+                  <AppText style={{ fontSize: 13, color: palette.ink }}>{q}</AppText>
+                </Pressable>
+              ))}
+            </View>
+          ) : null}
+        </View>
+      </Appear>
+    );
+  };
 
   return (
-    <Screen
-      scroll={false}
-      contentStyle={{
-        flex: 1,
-        paddingHorizontal: 0,
-        paddingTop: 0,
-        paddingBottom: 0,
-      }}
-    >
+    <Screen scroll={false} contentStyle={{ flex: 1, paddingHorizontal: 0, paddingTop: 0, paddingBottom: 0 }}>
       <KeyboardAvoidingView
-        style={styles.container}
+        style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         keyboardVerticalOffset={Platform.OS === "ios" ? 12 : 0}
       >
-        {/* Custom Compact Header */}
-        <View style={styles.header}>
-          <View style={styles.headerAvatar}>
-            <MaterialCommunityIcons
-              name="message-text-outline"
-              size={22}
-              color={palette.green}
-            />
-          </View>
-          <View style={{ flex: 1, gap: 1 }}>
-            <AppText weight="semibold" style={{ fontSize: 17 }}>
-              {t(language, "nouri")}
-            </AppText>
-            <AppText style={{ fontSize: 12, color: palette.muted }}>
-              {language === "en"
-                ? "AI Nutrition Assistant"
-                : "AI পুষ্টি সহকারী"}
-            </AppText>
-          </View>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={
-              language === "en" ? "About Nouri" : "নৌরি সম্পর্কে"
-            }
-            onPress={() => setShowInfo((prev) => !prev)}
-            style={({ pressed }) => [
-              styles.infoButton,
-              { opacity: pressed ? 0.72 : 1 },
-            ]}
-          >
-            <MaterialCommunityIcons
-              name="information-outline"
-              size={22}
-              color={palette.muted}
-            />
-          </Pressable>
-        </View>
-
-        {/* Info Context Notice */}
-        {showInfo ? (
-          <View style={styles.contextNoticeWrap}>
-            <DemoNotice>
-              {language === "en"
-                ? "Nouri is an AI assistant. It answers from NutriScan\u2019s product data and your profile, can make mistakes, and is not a substitute for professional medical advice."
-                : "নৌরি একটি এআই সহকারী। এটি নিউট্রিস্ক্যানের পণ্য-তথ্য ও আপনার প্রোফাইল থেকে উত্তর দেয়, ভুল হতে পারে, এবং পেশাদার চিকিৎসা-পরামর্শের বিকল্প নয়।"}
-            </DemoNotice>
-          </View>
-        ) : null}
-
-        {/* Authenticated Health Profile Context Banner */}
-        {isAuthenticated ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={
-              language === "en"
-                ? "Open health profile"
-                : "স্বাস্থ্য প্রোফাইল খুলুন"
-            }
-            onPress={() => router.push("/account/health-profile" as any)}
-            style={({ pressed }) => [
-              styles.contextBanner,
-              { opacity: pressed ? 0.84 : 1 },
-            ]}
-          >
-            <View
-              style={{
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 8,
+            paddingHorizontal: 20,
+            paddingVertical: 8,
+            borderBottomWidth: 1,
+            borderBottomColor: palette.line,
+          }}
+        >
+          <AppText display weight="semibold" style={{ fontSize: 20, flex: 1 }}>
+            Nouri
+          </AppText>
+          {nouriHistory.length ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={language === "en" ? "New chat" : "নতুন চ্যাট"}
+              onPress={newChat}
+              hitSlop={6}
+              style={({ pressed }) => ({
                 flexDirection: "row",
                 alignItems: "center",
-                gap: 8,
-                flex: 1,
-              }}
+                gap: 6,
+                minHeight: 36,
+                paddingHorizontal: 8,
+                borderRadius: 8,
+                opacity: pressed ? 0.7 : 1,
+              })}
             >
-              <MaterialCommunityIcons
-                name="heart-pulse"
-                size={16}
-                color={palette.amberInk}
-              />
-              <View style={{ flex: 1 }}>
-                <AppText
-                  weight="semibold"
-                  style={{ fontSize: 12, color: palette.amberInk }}
-                >
-                  {language === "en"
-                    ? "Nouri sees your health profile"
-                    : "নৌরি আপনার স্বাস্থ্য প্রোফাইল দেখছে"}
-                </AppText>
-                <AppText style={{ fontSize: 12, color: palette.amberInk }}>
-                  {language === "en"
-                    ? `${activePreferencesCount} preferences active`
-                    : `${activePreferencesCount}টি পছন্দ সক্রিয়`}
-                </AppText>
-              </View>
-            </View>
-            <MaterialCommunityIcons
-              name="chevron-right"
-              size={18}
-              color={palette.amberInk}
-            />
-          </Pressable>
-        ) : null}
+              <MaterialCommunityIcons name="square-edit-outline" size={18} color={palette.ink} />
+              <AppText weight="medium" style={{ fontSize: 13 }}>
+                {language === "en" ? "New chat" : "নতুন চ্যাট"}
+              </AppText>
+            </Pressable>
+          ) : null}
+        </View>
 
-        {/* Chat Area */}
         <ScrollView
           ref={scrollRef}
-          style={styles.chatScroll}
-          contentContainerStyle={styles.chatContent}
+          style={{ flex: 1 }}
+          contentContainerStyle={{ width: "100%", maxWidth: 680, alignSelf: "center", paddingHorizontal: 20, paddingTop: 16, paddingBottom: 24, gap: 20, flexGrow: 1 }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
           {nouriHistory.length === 0 ? (
-            <View style={styles.welcomeWrap}>
-              <View style={styles.welcomeAvatar}>
-                <MaterialCommunityIcons
-                  name="message-text-outline"
-                  size={32}
-                  color={palette.green}
-                />
+            <View style={{ gap: 20, paddingTop: 12 }}>
+              <View style={{ gap: 8 }}>
+                <AppText display weight="semibold" style={{ fontSize: 24, lineHeight: 30 }}>
+                  {language === "en" ? "Ask about any pack in the catalog" : "ক্যাটালগের যেকোনো প্যাকেট নিয়ে জিজ্ঞাসা করুন"}
+                </AppText>
+                <AppText style={{ fontSize: 15, lineHeight: 22, color: palette.ink }}>
+                  {language === "en"
+                    ? `Nouri reads the label data of ${products.length} products and your health profile. It can be wrong, so check the pack for allergens.`
+                    : `নৌরি ${products.length}টি পণ্যের লেবেল তথ্য ও আপনার স্বাস্থ্য প্রোফাইল দেখে উত্তর দেয়। ভুল হতে পারে, তাই অ্যালার্জেনের জন্য প্যাকেট দেখুন।`}
+                </AppText>
               </View>
-              <AppText
-                weight="semibold"
-                style={{ fontSize: 22, textAlign: "center" }}
-              >
-                {language === "en" ? "Nouri" : "নৌরি"}
-              </AppText>
-              <AppText
-                style={{
-                  fontSize: 13,
-                  lineHeight: 20,
-                  color: palette.muted,
-                  textAlign: "center",
-                  paddingHorizontal: 12,
-                }}
-              >
-                {language === "en"
-                  ? "Ask me about packaged food labels, NQSS scores, ingredients, halal verification, or healthier local alternatives."
-                  : "প্যাকেটজাত খাবারের লেবেল, NQSS স্কোর, উপাদান, হালাল যাচাই বা স্বাস্থ্যকর বিকল্প নিয়ে আমাকে জিজ্ঞাসা করুন।"}
-              </AppText>
 
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                style={styles.suggestionsScroll}
-                contentContainerStyle={styles.suggestionsContent}
-              >
-                {suggestedQuestions.map((question) => (
-                  <Pressable
-                    key={question}
-                    accessibilityRole="button"
-                    onPress={() => handleSend(question)}
-                    style={({ pressed }) => [
-                      styles.suggestionChip,
-                      { opacity: pressed ? 0.78 : 1 },
-                    ]}
-                  >
-                    <AppText
-                      weight="medium"
-                      style={{ fontSize: 12, color: palette.green }}
-                    >
-                      {question}
+              {lastProduct ? (
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() =>
+                    send(
+                      language === "en"
+                        ? `Tell me about ${productName(lastProduct, "en")}`
+                        : `${productName(lastProduct, "bn")} সম্পর্কে বলো`,
+                    )
+                  }
+                  style={({ pressed }) => ({
+                    flexDirection: "row",
+                    alignItems: "center",
+                    gap: 12,
+                    padding: 8,
+                    paddingRight: 12,
+                    borderRadius: 10,
+                    backgroundColor: palette.card,
+                    borderWidth: 1,
+                    borderColor: palette.line,
+                    opacity: pressed ? 0.86 : 1,
+                  })}
+                >
+                  <View style={{ width: 44, height: 44, borderRadius: 6, backgroundColor: palette.photo, alignItems: "center", justifyContent: "center" }}>
+                    <Image source={lastProduct.image} resizeMode="contain" style={{ width: 38, height: 38 }} />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <AppText style={{ fontSize: 12, color: palette.muted }}>
+                      {language === "en" ? "Last viewed" : "সর্বশেষ দেখা"}
                     </AppText>
+                    <AppText weight="semibold" numberOfLines={1} style={{ fontSize: 14 }}>
+                      {productName(lastProduct, language)}
+                    </AppText>
+                  </View>
+                  <AppText weight="semibold" style={{ fontSize: 13, color: palette.green }}>
+                    {language === "en" ? "Ask" : "জিজ্ঞাসা"}
+                  </AppText>
+                </Pressable>
+              ) : null}
+
+              <View>
+                {suggestions.map((q, i) => (
+                  <Pressable
+                    key={q}
+                    accessibilityRole="button"
+                    onPress={() => send(q)}
+                    style={({ pressed }) => ({
+                      flexDirection: "row",
+                      alignItems: "center",
+                      gap: 10,
+                      minHeight: 48,
+                      borderTopWidth: i === 0 ? 3 : 1,
+                      borderTopColor: i === 0 ? palette.ink : palette.line,
+                      opacity: pressed ? 0.7 : 1,
+                    })}
+                  >
+                    <AppText style={{ flex: 1, fontSize: 15, lineHeight: 21 }}>{q}</AppText>
+                    <MaterialCommunityIcons name="arrow-top-right" size={18} color={palette.muted} />
                   </Pressable>
                 ))}
-              </ScrollView>
+              </View>
+
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => router.push("/account/health-profile" as any)}
+                style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1, minHeight: 32, justifyContent: "center" })}
+              >
+                <AppText style={{ fontSize: 13, color: palette.muted }}>
+                  {language === "en"
+                    ? profileCount > 0
+                      ? `Answers use ${profileCount} items from your health profile. `
+                      : "Add conditions or allergies to your health profile for personal answers. "
+                    : profileCount > 0
+                      ? `উত্তরে আপনার স্বাস্থ্য প্রোফাইলের ${profileCount}টি তথ্য ব্যবহার হয়। `
+                      : "ব্যক্তিগত উত্তরের জন্য স্বাস্থ্য প্রোফাইল পূরণ করুন। "}
+                  <AppText weight="semibold" style={{ fontSize: 13, color: palette.green }}>
+                    {language === "en" ? "Edit profile" : "প্রোফাইল সম্পাদনা"}
+                  </AppText>
+                </AppText>
+              </Pressable>
             </View>
           ) : (
-            nouriHistory.map((msg, index) => {
-              if (msg.role === "user") {
-                return (
-                  <View key={msg.id} style={styles.userRow}>
-                    <View style={styles.userBubble}>
-                      <AppText
-                        style={{
-                          fontSize: 14,
-                          lineHeight: 20,
-                          color: palette.onGreen,
-                        }}
-                      >
-                        {msg.text}
-                      </AppText>
-                    </View>
-                    <AppText style={styles.timestamp}>
-                      {formatMessageTime(msg.timestamp)}
-                    </AppText>
-                  </View>
-                );
-              }
-
-              const cards = cardsByMsgCount[String(index)];
-              return (
-                <View key={msg.id} style={styles.nouriRow}>
-                  <View style={styles.nouriMiniAvatar}>
-                    <MaterialCommunityIcons
-                      name="message-text-outline"
-                      size={16}
-                      color={palette.green}
-                    />
-                  </View>
-                  <View style={styles.nouriBubble}>
-                    <AppText style={{ fontSize: 14, lineHeight: 21 }}>
-                      {msg.text}
-                    </AppText>
-                    {cards?.map((card, cardIdx) => {
-                      if (card.type === "product" && card.productId) {
-                        const prod = productById(card.productId);
-                        if (!prod) return null;
-                        return (
-                          <ProductRow
-                            key={`prod-${cardIdx}`}
-                            product={prod}
-                            onPress={() =>
-                              router.push({
-                                pathname: "/product/[id]",
-                                params: { id: prod.id },
-                              })
-                            }
-                          />
-                        );
-                      }
-                      if (
-                        card.type === "action" &&
-                        card.actionLabel &&
-                        card.actionRoute
-                      ) {
-                        return (
-                          <Pressable
-                            key={`act-${cardIdx}`}
-                            accessibilityRole="button"
-                            onPress={() => router.push(card.actionRoute as any)}
-                            style={({ pressed }) => [
-                              styles.actionCardButton,
-                              { opacity: pressed ? 0.8 : 1 },
-                            ]}
-                          >
-                            <AppText
-                              weight="semibold"
-                              style={{ fontSize: 13, color: palette.green }}
-                            >
-                              {card.actionLabel}
-                            </AppText>
-                            <MaterialCommunityIcons
-                              name="arrow-right"
-                              size={16}
-                              color={palette.green}
-                            />
-                          </Pressable>
-                        );
-                      }
-                      return null;
-                    })}
-                  </View>
-                  <AppText style={styles.timestamp}>
-                    {formatMessageTime(msg.timestamp)}
-                  </AppText>
-                </View>
-              );
-            })
+            nouriHistory.map(renderMessage)
           )}
 
-          {isTyping ? <TypingIndicator palette={palette} /> : null}
+          {busy ? (
+            <View style={{ gap: 10 }}>
+              <NouriLabel />
+              {draft && hideTrailingMarker(draft) ? <MarkdownView text={hideTrailingMarker(draft)} /> : null}
+              {status ? <WorkingLine label={status} /> : !draft ? <WorkingLine label={language === "en" ? "Writing" : "লিখছি"} /> : null}
+            </View>
+          ) : null}
         </ScrollView>
 
         {proposed.length ? (
-          <View style={{ paddingHorizontal: 16, paddingBottom: 8, gap: 6 }}>
+          <View style={{ paddingHorizontal: 20, paddingBottom: 8, gap: 6, width: "100%", maxWidth: 680, alignSelf: "center" }}>
             {proposed.map((m) => (
-              <View
-                key={m.id}
-                style={{
-                  flexDirection: "row",
-                  alignItems: "center",
-                  gap: 8,
-                  padding: 10,
-                  borderRadius: 12,
-                  backgroundColor: palette.amberSoft,
-                }}
-              >
-                <AppText
-                  style={{ flex: 1, fontSize: 12, color: palette.amberInk }}
-                >
-                  {language === "en"
-                    ? `Remember: "${m.text}"?`
-                    : `মনে রাখব: "${m.text}"?`}
+              <View key={m.id} style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 12, borderWidth: 1, borderColor: palette.line, backgroundColor: palette.card }}>
+                <AppText style={{ flex: 1, fontSize: 13 }}>
+                  {language === "en" ? `Remember "${m.text}"?` : `মনে রাখব "${m.text}"?`}
                 </AppText>
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() =>
-                    setMemory.mutate({ id: m.id, status: "confirmed" })
-                  }
-                >
-                  <AppText
-                    weight="semibold"
-                    style={{ fontSize: 12, color: palette.green }}
-                  >
-                    {language === "en" ? "Yes" : "হ্যাঁ"}
+                <Pressable accessibilityRole="button" hitSlop={8} onPress={() => setMemory.mutate({ id: m.id, status: "confirmed" })}>
+                  <AppText weight="semibold" style={{ fontSize: 13, color: palette.green }}>
+                    {language === "en" ? "Remember" : "মনে রাখো"}
                   </AppText>
                 </Pressable>
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() =>
-                    setMemory.mutate({ id: m.id, status: "rejected" })
-                  }
-                >
-                  <AppText
-                    weight="semibold"
-                    style={{ fontSize: 12, color: palette.muted }}
-                  >
+                <Pressable accessibilityRole="button" hitSlop={8} onPress={() => setMemory.mutate({ id: m.id, status: "rejected" })}>
+                  <AppText weight="semibold" style={{ fontSize: 13, color: palette.muted }}>
                     {language === "en" ? "No" : "না"}
                   </AppText>
                 </Pressable>
@@ -757,45 +490,88 @@ export default function NouriTab() {
           </View>
         ) : null}
 
-        {/* Sticky Input Bar */}
-        <View style={styles.inputBar}>
-          <TextInput
-            value={inputText}
-            onChangeText={setInputText}
-            placeholder={
-              language === "en"
-                ? "Ask Nouri"
-                : "নৌরিকে জিজ্ঞাসা করুন"
-            }
-            placeholderTextColor={palette.muted}
-            multiline
-            style={[
-              styles.textInput,
-              { fontFamily: fontFamily(language, "regular") },
-            ]}
-            accessibilityLabel={
-              language === "en" ? "Message Nouri" : "নৌরিকে বার্তা লিখুন"
-            }
-          />
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={language === "en" ? "Send message" : "পাঠান"}
-            accessibilityState={{ disabled: !canSend }}
-            disabled={!canSend}
-            onPress={() => handleSend()}
-            style={({ pressed }) => [
-              styles.sendButton,
-              {
-                opacity: !canSend ? 0.45 : pressed ? 0.84 : 1,
-              },
-            ]}
+        <View style={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 12, width: "100%", maxWidth: 712, alignSelf: "center" }}>
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "flex-end",
+              gap: 8,
+              paddingLeft: 14,
+              paddingRight: 6,
+              paddingVertical: 6,
+              borderRadius: 12,
+              borderWidth: 1,
+              borderColor: inputText ? palette.muted : palette.line,
+              backgroundColor: palette.card,
+            }}
           >
-            <MaterialCommunityIcons
-              name="send"
-              size={20}
-              color={palette.onGreen}
+            <TextInput
+              value={inputText}
+              onChangeText={setInputText}
+              placeholder={language === "en" ? "Ask about a product or ingredient" : "পণ্য বা উপাদান নিয়ে জিজ্ঞাসা করুন"}
+              placeholderTextColor={palette.muted}
+              multiline
+              maxLength={1500}
+              numberOfLines={1}
+              onKeyPress={(e) => {
+                // Web: Enter sends, Shift+Enter adds a line.
+                const ne = e.nativeEvent as unknown as { key: string; shiftKey?: boolean };
+                if (Platform.OS === "web" && ne.key === "Enter" && !ne.shiftKey) {
+                  (e as unknown as { preventDefault?: () => void }).preventDefault?.();
+                  void send();
+                }
+              }}
+              style={{
+                flex: 1,
+                minHeight: 36,
+                maxHeight: 120,
+                paddingVertical: 8,
+                fontSize: 15,
+                lineHeight: 21,
+                color: palette.ink,
+                fontFamily: fontFamily(language, "regular"),
+                ...(Platform.OS === "web" ? ({ outlineStyle: "none" } as object) : null),
+              }}
+              accessibilityLabel={language === "en" ? "Message Nouri" : "নৌরিকে বার্তা লিখুন"}
             />
-          </Pressable>
+            {busy ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={language === "en" ? "Stop" : "থামান"}
+                onPress={() => abortRef.current?.abort()}
+                style={({ pressed }) => ({
+                  width: 36,
+                  height: 36,
+                  borderRadius: 8,
+                  backgroundColor: palette.ink,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  opacity: pressed ? 0.8 : 1,
+                })}
+              >
+                <View style={{ width: 11, height: 11, borderRadius: 2, backgroundColor: palette.paper }} />
+              </Pressable>
+            ) : (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={language === "en" ? "Send" : "পাঠান"}
+                accessibilityState={{ disabled: !canSend }}
+                disabled={!canSend}
+                onPress={() => send()}
+                style={({ pressed }) => ({
+                  width: 36,
+                  height: 36,
+                  borderRadius: 8,
+                  backgroundColor: canSend ? palette.green : palette.neutralSoft,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  opacity: pressed ? 0.85 : 1,
+                })}
+              >
+                <MaterialCommunityIcons name="arrow-up" size={20} color={canSend ? palette.onGreen : palette.muted} />
+              </Pressable>
+            )}
+          </View>
         </View>
       </KeyboardAvoidingView>
     </Screen>

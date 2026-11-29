@@ -1,0 +1,1 @@
+ALTER TABLE "nouri_messages" ADD COLUMN "data" jsonb DEFAULT '{}'::jsonb NOT NULL;

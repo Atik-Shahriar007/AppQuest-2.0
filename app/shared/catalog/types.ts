@@ -68,6 +68,13 @@ export type CatalogProduct = {
   care: CareDetails | null;
   /** Data-quality warnings for the team. Never shown to consumers, never blocks scoring. */
   validation: string[];
+  /** Set for products added by users (shared/catalog/community.ts). */
+  community?: {
+    contributionId: number;
+    /** approved: in the global catalog. pending: only the submitter sees it. */
+    status: "approved" | "pending";
+    fromOcr: boolean;
+  };
 };
 
 export type CatalogSnapshot = {

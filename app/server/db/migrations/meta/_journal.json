@@ -22,6 +22,20 @@
       "when": 1795756003427,
       "tag": "0002_contribution_photos",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795934653179,
+      "tag": "0003_nouri_message_data",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795942587066,
+      "tag": "0004_community_products",
+      "breakpoints": true
     }
   ]
 }

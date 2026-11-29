@@ -1,6 +1,6 @@
-# NutriScan Nutritional Quality Scoring Standard (NQSS) — Version 1.0
+# NutriScan Nutritional Quality Scoring Standard (NQSS) - Version 1.1
 
-**Document status:** Proposed implementation standard; suitable for a deterministic pilot, not yet clinically or population-validated.  
+**Document status:** Version 1.1 (November 2026) adds an Ingredient Quality component (section 4.9) and score ceilings (section 6.3). Version 1.0 results remain reproducible under their version number. Proposed implementation standard; suitable for a deterministic pilot, not yet clinically or population-validated.  
 **Scope:** Packaged food products sold in Bangladesh.  
 **Applies to:** Food products only. Personal Care and Home Care products must use a separate ingredient-assessment system and must not receive an NQSS score.
 
@@ -19,6 +19,8 @@ NQSS is designed to:
 - return a score from 0 to 100;
 - reward fibre, protein, and identifiable whole-food components;
 - penalize high free sugar, sodium, saturated fat, trans fat, and energy density;
+- favour foods made from recognisable ingredients and lower the score of foods that rely on unnecessary or concerning additives, without treating permitted additives as unsafe;
+- prevent a clean ingredient list or a single favourable nutrient from masking a poor nutrient profile;
 - distinguish reported facts from inferred or missing facts;
 - use universal nutrient rules where the evidence is reasonably transferable;
 - use category-specific rules only where the food matrix or nutrient meaning materially differs;
@@ -35,9 +37,9 @@ This document uses two different types of statement:
 
 ## 2. Main Objective and Overall Model
 
-NQSS is a weighted composite of eight subscores. Each subscore is calculated on a 0-to-maximum-point scale. Higher points always mean a more favourable nutritional profile.
+NQSS is a weighted composite of eight nutrient and food subscores, adjusted by a ninth component, Ingredient Quality, and by two score ceilings. Each subscore is calculated on a 0-to-maximum-point scale. Higher points always mean a more favourable profile.
 
-The proposed Version 1.0 point allocation is:
+The point allocation of the nutrient score (unchanged from Version 1.0) is:
 
 | Parameter | Maximum points | Direction |
 |---|---:|---|
@@ -50,6 +52,9 @@ The proposed Version 1.0 point allocation is:
 | Protein | 10 | Higher is better, interpreted in context |
 | Whole-food components | 10 | Higher is better |
 | **Total** | **100** | |
+| Ingredient Quality (section 4.9) | 0-10, multiplier 0.8-1.0 | Fewer and lower-concern additives is better |
+
+Version 1.1 pipeline: nutrient score (100 points) × ingredient factor, then the ceilings in section 6.3.
 
 These weights are **preliminary and unvalidated**. They are retained in Version 1.0 because they are simple, cover both limiting and beneficial attributes, and sum to 100 without a hidden normalization step. The weight table must not be interpreted as proof that sugar is exactly twice as important as protein.
 
@@ -65,7 +70,7 @@ The set is a reasonable starting point, but it has important weaknesses:
 - **Missing data:** Fibre, protein, added sugar, and trans fat are not consistently declared in all markets. Missingness must reduce confidence, not silently become zero.
 - **Per-100-g limitations:** Per-100-g scoring improves comparability but can misrepresent products normally consumed in large or small portions. NQSS displays serving-level context separately and does not treat the score as an intake recommendation.
 
-No new nutrient is added to Version 1.0 merely to make the framework appear more complete. Micronutrients, non-sugar sweeteners, additives, allergens, and processing are handled outside the numerical score unless a future validated version adds them with an explicit evidence base.
+No new nutrient is added merely to make the framework appear more complete. Version 1.0 kept non-sugar sweeteners, additives and processing outside the numerical score. Version 1.1 brings them in through the Ingredient Quality component (section 4.9), with an explicit evidence base for each deduction tier and a bounded effect (at most 20% of the score). Micronutrients and allergens remain outside the numerical score.
 
 ## 3. Input Standardization and Data Definitions
 
@@ -369,6 +374,77 @@ The final two bands require a documented product-specific rule. Ingredient order
 
 A cereal whose first ingredient is whole oats, with nuts and dried fruit also listed, may receive 8 points if the evidence is clear. If the label only says “multigrain flavour” and lists refined wheat flour first, it should not receive the same score.
 
+### 4.9 Ingredient Quality - 0 to 10 points, applied as a multiplier (added in Version 1.1)
+
+#### What it measures
+
+Ingredient Quality describes how a food is made rather than what nutrients it delivers. It looks at the additives in the ingredient list: preservatives, colours, flavourings, sweeteners, emulsifiers, modified starches, flavour enhancers and industrial ingredients such as hydrogenated fat, maltodextrin or glucose syrup. A food made from recognisable ingredients with few or no additives keeps all 10 points. Points are deducted according to the purpose of each additive and the strength of the evidence behind any concern.
+
+#### Why it matters
+
+Version 1.0 scored nutrients only. Two biscuits with identical sugar, salt and fat could score the same even if one contained four synthetic azo colours, a sulphite preservative and partially hydrogenated fat. Consumers reasonably expect a food quality score to distinguish them, and there is evidence that justifies doing so for specific additive groups:
+
+- **Synthetic azo colours.** A randomised controlled trial found that mixtures of six colours (E102, E104, E110, E122, E124, E129) with sodium benzoate increased hyperactive behaviour in children [13]. EU law now requires foods containing these colours to carry the warning "may have an adverse effect on activity and attention in children" [14].
+- **Non-sugar sweeteners.** WHO recommends against using non-sugar sweeteners to control body weight or reduce the risk of non-communicable disease [15]. IARC classified aspartame as possibly carcinogenic (Group 2B) in 2023, while JECFA kept its acceptable daily intake; the hazard is uncertain, not established [16].
+- **Industrial trans fat.** Partially hydrogenated oils are the main source of industrial trans fat, which WHO calls for eliminating from the food supply [17]. Labels can print "0 g" trans fat when there is less than 0.5 g per serving, so the ingredient list is the more reliable signal.
+- **Sulphites** can trigger reactions in sensitive people, especially people with asthma, and are a mandatory allergen declaration in many jurisdictions [14].
+- **Sodium benzoate with ascorbic acid** can form traces of benzene in soft drinks under heat and light; the US FDA survey found most products far below drinking-water limits but recommended reformulation [18].
+- **Ultra-processing.** Ingredients rarely used in home kitchens (emulsifiers, modified starches, hydrolysed proteins, maltodextrin, flavour enhancers, cosmetic additives) are the defining markers of ultra-processed food in the NOVA classification [19]. Observational studies associate high ultra-processed food intake with poorer health outcomes, but they cannot attribute those outcomes to any single additive [20]. NQSS therefore treats these as small processing markers, not as hazards.
+
+#### 4.9.1 Principles
+
+1. **A permitted additive is not harmful by default.** Every additive in the catalogue is permitted by Codex [21] and Bangladeshi regulation at the levels used. Deductions express the strength of a concern or the degree of processing, never a safety verdict.
+2. **Purpose and evidence decide the deduction**, not the word "additive". Food acids, raising agents, lecithin, plant gums, food-derived colours and vitamin C or E cost nothing.
+3. **Added vitamins and minerals are never penalised.** Fortification is a public-health tool.
+4. **Only additives count.** A long list of spices, pulses or vegetables is not penalised. Length of the list on its own never changes the score.
+5. **The code decides, not the marketing wording.** "Natural food colour (INS 150d)" is scored as sulphite ammonia caramel because that is what INS 150d is.
+6. **Sugar, salt and fat are scored once.** Glucose syrup or invert syrup costs a 0.5 processing marker here; its sugar is scored in section 4.1.
+7. **Unknown is not zero and not worst.** An additive code missing from the dictionary costs a 0.5 marker and is reported to the team for classification.
+
+#### 4.9.2 Deduction tiers
+
+| Tier | Deduction per additive | Additives (E/INS code) | Basis |
+|---|---:|---|---|
+| No concern | 0 | Citric (330), malic (296), lactic (270), acetic (260) acid and their salts (262, 327, 331); ascorbic acid (300); tocopherols (306-307); lecithin (322); bicarbonate raising agents (500, 503); guar, xanthan, gellan, arabic, locust bean gums and pectin (410-418, 440); calcium carbonate (170); potassium chloride (508); food-derived colours: curcumin (100), riboflavin (101), chlorophyllin (141), plain caramel (150a), beta-carotene (160a), paprika extract (160c); natural flavour; added vitamins and minerals | Long safety record, food-identical or nutritive |
+| Processing marker | 0.5 | Emulsifiers other than lecithin (435, 445, 470a-481, 999, unnamed emulsifier blends); modified starches (1420-1450); humectants sorbitol (420) and glycerol (422); phosphates (338, 450, 451) and aluminium phosphate (541); silicon dioxide (551); carrageenan (407); carboxymethyl cellulose (466); glazing wax (903); MSG and ribonucleotides (621, 627, 631, 635), yeast extract and hydrolysed protein; maltodextrin, glucose, corn and invert syrups, textured protein; margarine or shortening; nature-identical or unspecified flavouring; sorbates (200, 202) and propionates (280-282) | NOVA processing markers [19]; low-concern preservatives with good safety records |
+| Moderate | 1 | Benzoates (210, 211); TBHQ (319); BHT (321); ammonia and sulphite caramels (150b-150d, possible 4-MEI by-product); artificial flavour; colour or preservative of unstated type; seasoning blend whose contents are not listed; plant-derived non-sugar sweetener stevia (960) | Permitted, with a documented but limited concern or missing information |
+| Elevated | 1.5 | Sulphites (220-224); BHA (320, IARC Group 2B); non-azo synthetic colours (127, 132, 133, 155) | Sensitivity reactions; hazard classification; no nutritional purpose |
+| High | 2 | Azo colours carrying the EU warning (102, 104, 110, 122, 124, 129); non-sugar sweeteners aspartame (951), acesulfame K (950), cyclamate (952), saccharin (954), sucralose (955); nitrites (249, 250) | RCT evidence in children [13] and EU warning label [14]; WHO NSS guideline [15]; nitrosamine formation |
+| Severe | 3 | Partially hydrogenated or hydrogenated fat, vanaspati, dalda | Main source of industrial trans fat [17] |
+
+Additional rules:
+
+- **Benzoate with vitamin C** in the same product adds 0.5 to the benzoate deduction [18].
+- **Many additives.** When 8 to 11 additives each cost points, deduct a further 1 point; from 12, deduct 2 points. Additives that cost nothing are not counted.
+- Each additive counts once per product, however many times it appears (for example in a noodle cake and a tastemaker).
+- Flavouring is counted once per product at the strongest form listed (artificial > nature-identical or unspecified > natural).
+
+```text
+ingredient_quality = clamp(10 - sum(deductions) - many_additives_deduction, 0, 10), rounded to 0.5
+```
+
+If a product has no usable ingredient list, Ingredient Quality is unavailable: the multiplier is 1 and the product is flagged. It is never scored as 0 or 10.
+
+#### 4.9.3 How it enters the score
+
+Ingredient Quality is **not** added to the 100-point sum. It multiplies the nutrient score (section 6.3):
+
+```text
+ingredient_factor = 0.8 + 0.02 × ingredient_quality     (0.8 at 0 points, 1.0 at 10 points)
+```
+
+This was chosen over an additive 10-point component after testing both on the full catalogue. As an additive component it raised the score of sugar-sweetened drinks with short ingredient lists, because available-weight rescaling gave them credit for clean ingredients while their sugar stayed in the worst band. A multiplier means:
+
+- a clean ingredient list keeps the score the nutrients earned, and never lifts it;
+- additives can lower a score by at most 20%, so ingredient quality cannot overwhelm nutrition; and
+- two products with the same nutrients are ranked by how they are made.
+
+The Whole-food component (section 4.8) remains the positive reward for recognisable food bases such as pulses, whole grains and nuts.
+
+#### Example
+
+Alltime Chocolate Bun lists partially hydrogenated fat (-3), four EU-warning azo colours (-8), artificial flavour (-1), calcium propionate, glycerol and sodium stearoyl lactylate (-0.5 each) and nine costed additives (-1). Ingredient Quality is 0 and the factor is 0.8, so a nutrient score of 52.9 becomes 42.4 (the unrounded 52.94 × 0.8). UHT full cream milk, whose only ingredient is cow's milk, keeps 10 points and its nutrient score of 87.1.
+
 ## 5. Category and Subcategory Framework
 
 ### 5.1 Category taxonomy
@@ -418,7 +494,7 @@ No category-specific threshold should be added merely because a category is comm
 
 ### 6.1 Complete-data score
 
-Let the eight component points be:
+Let the eight nutrient and food component points be:
 
 ```text
 S = sugar_points       [0, 20]
@@ -482,7 +558,31 @@ A product is `withheld` only when any of the following applies:
 
 The fact that more than 25% of the theoretical points are unavailable is not, by itself, a reason to withhold a consumer-facing estimate. It should lower the confidence indicator and be retained in the backend.
 
-### 6.3 Category rule application sequence
+### 6.3 Ingredient multiplier and score ceilings (added in Version 1.1)
+
+After the nutrient score is calculated (6.1 or 6.2), two steps are applied in this order.
+
+**Step 1: ingredient multiplier.**
+
+```text
+nutrient_score = NQSS from 6.1, or provisional_score from 6.2
+score_before_ceiling = nutrient_score × ingredient_factor     (section 4.9.3)
+```
+
+**Step 2: ceilings.** A product cannot be rated Good or Excellent when its nutrient profile has a serious weakness, however clean its ingredient list or however much protein it has:
+
+| Condition | Ceiling | Rationale |
+|---|---:|---|
+| Free sugar, sodium or saturated fat scores 0 points (its worst band) | 59.9 | Prevents compensation: natural ingredients, protein or zero trans fat must not mask a nutrient at a level well above WHO guidance [1]. Nutri-Score uses the same idea by limiting how far positive points can offset negative ones [5]. |
+| A beverage that contains a non-sugar sweetener | 59.9 | WHO NSS guideline [15]; the 2023 Nutri-Score beverage revision also penalises sweetened drinks [22]. Without this rule a diet soda scores like water, because its nutrients are all near zero. |
+
+```text
+NQSS = round_half_up(min(score_before_ceiling, ceiling), 1)
+```
+
+Ceilings never raise a score. The backend stores `nutrient_score`, `ingredient_factor`, the ceiling reasons and whether a ceiling was applied, so every step is reproducible.
+
+### 6.4 Category rule application sequence
 
 The deterministic sequence is:
 
@@ -491,13 +591,14 @@ The deterministic sequence is:
 3. Normalize units to per 100 g or per 100 ml, preserving the label basis.
 4. Parse qualifiers such as `<0.1 g`, `trace`, `not detected`, and `not declared`.
 5. Select the applicable category rule set.
-6. Calculate each component using the tables in Section 4.
+6. Calculate each component using the tables in Section 4, including Ingredient Quality from the ingredient list.
 7. Apply only documented category modifiers.
 8. Calculate complete or provisional score status.
-9. Generate the component breakdown, data-quality flags, ingredient flags, and explanation text.
-10. Store algorithm version, rule-set version, input snapshot, and calculation timestamp.
+9. Apply the ingredient multiplier and the ceilings in section 6.3.
+10. Generate the component breakdown, data-quality flags, ingredient flags, and explanation text.
+11. Store algorithm version, rule-set version, input snapshot, and calculation timestamp.
 
-### 6.4 Worked example 1 — sweetened beverage
+### 6.5 Worked example 1 — sweetened beverage
 
 Hypothetical product: **Bangla Cola**, a 330 ml soft drink.
 
@@ -521,7 +622,7 @@ Calculation:
 
 The beverage receives a sugar-sweetened beverage flag because its free sugar is 10 g/100 ml. The score does not claim that the drink is unsafe; it indicates a profile with substantial free sugar and no fibre, protein, or whole-food evidence.
 
-### 6.5 Worked example 2 — high-fibre breakfast cereal
+### 6.6 Worked example 2 — high-fibre breakfast cereal
 
 Hypothetical product: **Whole Oat Breakfast Cereal**, per 100 g.
 
@@ -545,7 +646,7 @@ Calculation:
 
 The product scores well because it has fibre, protein, low saturated fat, no declared trans fat, and strong whole-food evidence. Its free sugar and energy density still reduce the score.
 
-### 6.6 Worked example 3 — salty instant noodles with incomplete fibre data
+### 6.7 Worked example 3 — salty instant noodles with incomplete fibre data
 
 Hypothetical product: **Spicy Instant Noodles**, per 100 g as sold.
 
@@ -569,6 +670,23 @@ provisional_score = 38.7/100
 ```
 
 The correct result is **Estimated NQSS 38.7/100** under the default consumer policy. The backend status is `provisional`, and the explanation should identify that sodium is very high and that trans fat and fibre were not declared. Missing fibre must not be treated as zero fibre, and missing trans fat must not be treated as zero trans fat.
+
+### 6.8 Worked example 4 - Version 1.1 ingredient rules
+
+The worked examples 6.5 to 6.7 describe hypothetical products without ingredient lists. Their Ingredient Quality is unavailable, the factor is 1, no ceiling lowers them, and their scores are unchanged in Version 1.1. Example 6.7 has sodium in its worst band, so its ceiling is 59.9, which is above its score of 38.7.
+
+Hypothetical product: **Orange Fruit Drink**, per 100 ml, ingredients "Water, Sugar, Orange Juice from Concentrate (12%), Citric Acid (330), Sodium Benzoate (211), Potassium Sorbate (202), Artificial Orange Flavour, Colours (110, 129)".
+
+| Step | Value |
+|---|---|
+| Nutrient score (free sugar 12 g, sugar-sweetened beverage rule, sodium 20 mg, saturated fat 0 g, trans fat 0 g, energy 50 kcal, protein 0 g, fibre not declared, whole food none) | (0 + 15 + 15 + 10 + 5 + 0 + 0) / 85 × 100 = 52.9 |
+| Ingredient Quality | 10 - (citric acid 0) - (benzoate 1) - (sorbate 0.5) - (artificial flavour 1) - (E110 2) - (E129 2) = 3.5 |
+| Ingredient factor | 0.8 + 0.02 × 3.5 = 0.87 |
+| Score before ceiling | 52.94 × 0.87 = 46.06, rounded 46.1 |
+| Ceiling | Free sugar is in its worst band: 59.9, not binding |
+| **Final** | **Estimated NQSS 46.1/100** |
+
+The same drink coloured with beta-carotene (160a) and flavoured with natural orange flavour would have Ingredient Quality 8.5 and score 51.4. It would still be Moderate: clean ingredients do not cancel 12 g of free sugar per 100 ml.
 
 ## 7. Missing and Incomplete Nutrition Data
 
@@ -695,9 +813,9 @@ The application should present separate sections for:
 - halal status and the evidence basis for that status; and
 - child suitability, including age-specific cautions.
 
-A permitted additive must not automatically reduce the NQSS. Additives should be described according to their function and, where relevant, the applicable regulatory context. A label such as “carcinogenic” or “harmful” must not be generated without reliable evidence, relevant exposure context, and careful distinction between hazard classification and actual risk at normal exposure levels.
+Since Version 1.1, additives affect the NQSS only through the Ingredient Quality component (section 4.9), whose tiers distinguish harmless functional additives from additives with a documented concern. A permitted additive in the "no concern" tier must not reduce the NQSS. Additives should be described according to their function and, where relevant, the applicable regulatory context. A label such as “carcinogenic” or “harmful” must not be generated without reliable evidence, relevant exposure context, and careful distinction between hazard classification and actual risk at normal exposure levels.
 
-The ingredient system may create a `needs_attention` flag for partially hydrogenated oil, undeclared allergen risk, or an ambiguous ingredient, but it must not convert that flag into a numeric NQSS penalty unless a future version documents a separate validated rule.
+The ingredient system may create a `needs_attention` flag for undeclared allergen risk or an ambiguous ingredient without a numeric penalty. Partially hydrogenated fat is scored in section 4.9 (severe tier). When the label declares 0 g trans fat but lists hydrogenated fat, the trans-fat value is treated as the bound "<0.5 g" (section 7.6), because labelling rules commonly allow rounding below 0.5 g to zero.
 
 NQSS is also not a sustainability score, authenticity score, microbiological safety test, contamination test, or medical nutrition therapy assessment.
 
@@ -716,7 +834,7 @@ These ranges are not validated health cut-offs. They are communication bands sel
 
 Recommended wording:
 
-> NQSS is an indicator of the nutritional profile of this packaged food using the declared information and NutriScan Version 1.0 rules. It is not a medical recommendation and does not guarantee that a food is safe or unsafe. Scores may be provisional when label information is incomplete.
+> NQSS is an indicator of the nutritional profile and ingredient quality of this packaged food using the declared information and NutriScan Version 1.1 rules. It is not a medical recommendation and does not guarantee that a food is safe or unsafe. Scores may be provisional when label information is incomplete.
 
 The interface should avoid claims such as “healthy,” “unhealthy,” “safe,” “unsafe,” “recommended for everyone,” or “suitable for children” based solely on NQSS.
 
@@ -771,7 +889,7 @@ The scoring module, not the language model, owns the final score, component poin
 Every assessment must record:
 
 - `algorithm_name`: `NutriScan NQSS`;
-- `algorithm_version`: for example, `1.0.0`;
+- `algorithm_version`: for example, `1.1.0`;
 - `rule_set_version`;
 - category and subcategory identifiers;
 - normalized input snapshot;
@@ -782,7 +900,8 @@ Every assessment must record:
 - missing-data flags;
 - provenance for each nutrition field: declared, estimated, bounded, or unavailable;
 - estimation method and confidence, where applicable;
-- ingredient and allergen assessment version; and
+- ingredient and allergen assessment version;
+- Ingredient Quality points, every additive finding with its tier and reason, the nutrient score before the multiplier, the ingredient factor and any ceiling reasons; and
 - final score and rounding method.
 
 A rule change that can change a score requires a new algorithm version. Historical scores must remain reproducible under their original version.
@@ -895,7 +1014,7 @@ Whole-food scoring is partly dependent on ingredient-list interpretation and may
 
 The score should not be presented as a clinically validated health prediction. Its intended role is a transparent nutritional-profile indicator that helps users inspect trade-offs in packaged foods.
 
-## 12. Implementation Decision Log for Version 1.0
+## 12. Implementation Decision Log
 
 | Decision | Rationale | Evidence status |
 |---|---|---|
@@ -907,6 +1026,12 @@ The score should not be presented as a clinically validated health prediction. I
 | Separate ingredients and safety from NQSS | Nutritional profile, food safety, allergens, halal status, and suitability are different questions | Scope decision |
 | Provisional interpretation bands | No outcome validation exists for these exact boundaries | Unvalidated design decision |
 | Category rules limited to contextual adjustments | Prevents arbitrary category-specific scoring | Design decision |
+| 1.1: Add Ingredient Quality (0-10) from the ingredient list | Products with the same nutrients but very different additive loads scored the same | Tiers anchored to [13]-[21]; deduction sizes are unvalidated design decisions |
+| 1.1: Apply Ingredient Quality as a 0.8-1.0 multiplier, not as added points | Tested on all 65 catalogue foods: added points raised sugary drinks with short ingredient lists; a multiplier can only lower a score and is bounded at 20% | Design decision from catalogue sensitivity test |
+| 1.1: Count only additives towards "many additives"; never penalise list length, vitamins, minerals, food acids, gums or food-derived colours | A long list of spices or pulses is not evidence of lower quality | Design decision |
+| 1.1: Ceiling 59.9 when free sugar, sodium or saturated fat is in its worst band | Stops natural ingredients, protein or zero trans fat from compensating for a nutrient far above WHO guidance | Design decision informed by [1] and [5] |
+| 1.1: Ceiling 59.9 for beverages with non-sugar sweeteners | A diet soda otherwise scores like water | WHO NSS guideline [15]; Nutri-Score 2023 [22] |
+| 1.1: "0 g trans fat" with hydrogenated fat listed is scored as "<0.5 g" | Labelling rounding hides trans fat | Consistent with section 7.6 bound handling and [17] |
 
 ## 13. References and Scientific Sources
 
@@ -933,3 +1058,23 @@ The score should not be presented as a clinically validated health prediction. I
 [11]: https://iris.who.int/server/api/core/bitstreams/38f9093d-88a6-4fa0-a864-aa7c30e95d12/content "WHO Regional Office for Europe nutrient profile model — World Health Organization Regional Office for Europe, 2023. Provides an established nutrient-profile comparator and definitions for nutrients used in profiling."
 
 [12]: https://www.who.int/news/item/17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates "WHO updates guidelines on fats and carbohydrates — World Health Organization, 2023. Summarizes updated guidance on carbohydrate quality, fruits and vegetables, fibre, and fat-related recommendations relevant to NQSS."
+
+[13]: https://doi.org/10.1016/S0140-6736(07)61306-3 "Food additives and hyperactive behaviour in 3-year-old and 8/9-year-old children in the community: a randomised, double-blinded, placebo-controlled trial - McCann et al., The Lancet, 2007. Basis for the high tier for the six azo colours."
+
+[14]: https://eur-lex.europa.eu/eli/reg/2008/1333/oj "Regulation (EC) No 1333/2008 on food additives, Annex V - European Union. Requires the warning 'may have an adverse effect on activity and attention in children' for E102, E104, E110, E122, E124 and E129; Regulation (EU) No 1169/2011 lists sulphites as a mandatory allergen."
+
+[15]: https://www.who.int/publications/i/item/9789240073616 "Use of non-sugar sweeteners: WHO guideline - World Health Organization, 2023. Recommends against using non-sugar sweeteners to control body weight or reduce the risk of non-communicable diseases."
+
+[16]: https://www.who.int/news/item/14-07-2023-aspartame-hazard-and-risk-assessment-results-released "Aspartame hazard and risk assessment results released - WHO, IARC and JECFA, 2023. IARC Group 2B hazard classification; JECFA retained the acceptable daily intake of 40 mg/kg body weight."
+
+[17]: https://www.who.int/teams/nutrition-and-food-safety/replace-trans-fat "REPLACE: an action package to eliminate industrially produced trans-fatty acids - World Health Organization. Partially hydrogenated oils as the main source of industrial trans fat."
+
+[18]: https://www.fda.gov/food/environmental-contaminants-food/data-benzene-soft-drinks-and-other-beverages "Data on benzene in soft drinks and other beverages - US Food and Drug Administration, 2006-2007 survey. Benzene can form from benzoate and ascorbic acid; most products were below 5 ppb."
+
+[19]: https://doi.org/10.1017/S1368980018003762 "Ultra-processed foods: what they are and how to identify them - Monteiro et al., Public Health Nutrition, 2019. Defines NOVA group 4 and its marker ingredients and additives."
+
+[20]: https://doi.org/10.1136/bmj-2023-077310 "Ultra-processed food exposure and adverse health outcomes: umbrella review of epidemiological meta-analyses - Lane et al., BMJ, 2024. Observational associations; does not isolate effects of individual additives."
+
+[21]: https://www.fao.org/gsfaonline/ "Codex General Standard for Food Additives (GSFA) online database - FAO/WHO Codex Alimentarius. Reference for additive functional classes and INS numbers."
+
+[22]: https://www.santepubliquefrance.fr/en/nutri-score "Update of the Nutri-Score algorithm for beverages (2023 scientific committee report) - Sante publique France. Adds a penalty for non-nutritive sweeteners in beverages."

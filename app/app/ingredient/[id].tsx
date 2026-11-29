@@ -77,8 +77,8 @@ const INGREDIENTS_DB: IngredientEntry[] = [
     concern: "low",
     allergen: true,
     allergenNote: {
-      en: "Contains gluten — a concern for people with celiac disease or gluten sensitivity.",
-      bn: "এতে গ্লুটেন থাকে — সিলিয়াক রোগ বা গ্লুটেন সংবেদনশীল ব্যক্তিদের জন্য সতর্কতা প্রয়োজন।",
+      en: "Contains gluten, a concern for people with celiac disease or gluten sensitivity.",
+      bn: "এতে গ্লুটেন থাকে, সিলিয়াক রোগ বা গ্লুটেন সংবেদনশীল ব্যক্তিদের জন্য সতর্কতা প্রয়োজন।",
     },
     source: "Codex Alimentarius · Food allergen labeling",
     keywords: ["wheat", "flour", "আটা", "ময়দা", "গম"],
@@ -236,8 +236,8 @@ const INGREDIENTS_DB: IngredientEntry[] = [
     concern: "low",
     allergen: true,
     allergenNote: {
-      en: "Seasonings may contain allergens (soy, wheat, milk) — check the specific product label.",
-      bn: "সিজনিংয়ে সয়া, গম বা দুধের মতো অ্যালার্জেন থাকতে পারে — পণ্যের নির্দিষ্ট লেবেল দেখুন।",
+      en: "Seasonings may contain allergens (soy, wheat, milk), check the specific product label.",
+      bn: "সিজনিংয়ে সয়া, গম বা দুধের মতো অ্যালার্জেন থাকতে পারে, পণ্যের নির্দিষ্ট লেবেল দেখুন।",
     },
     source: "Food allergen labeling guidance",
     keywords: ["seasoning", "spice", "masala", "সিজনিং", "মসলা"],
@@ -340,7 +340,7 @@ export default function IngredientDetailScreen() {
     return (
       <Screen contentStyle={{ gap: 16 }}>
         <PageHeader
-          title={language === "en" ? "Ingredient Guide" : "উপাদান গাইড"}
+          title={language === "en" ? "Ingredient guide" : "উপাদান গাইড"}
           subtitle={
             language === "en"
               ? "Browse common packaged-product ingredients"
@@ -522,7 +522,7 @@ export default function IngredientDetailScreen() {
 
       <Card style={{ gap: 12 }}>
         <View style={{ gap: 4 }}>
-          <AppText weight="semibold" style={{ fontSize: 20 }}>
+          <AppText display weight="semibold" style={{ fontSize: 20 }}>
             {ingredient.name[language]}
           </AppText>
           <AppText style={{ color: palette.muted, fontSize: 13 }}>
@@ -587,7 +587,7 @@ export default function IngredientDetailScreen() {
               weight="semibold"
               style={{ fontSize: 13, color: palette.amberInk }}
             >
-              {language === "en" ? "Allergen Notice" : "অ্যালার্জেন সতর্কতা"}
+              {language === "en" ? "Allergen notice" : "অ্যালার্জেন সতর্কতা"}
             </AppText>
             <AppText
               style={{ fontSize: 12, lineHeight: 16, color: palette.amberInk }}

@@ -59,8 +59,8 @@ export function generateNouriResponse(
     return {
       text:
         language === "en"
-          ? `Based on your profile, you've noted a ${matchedAllergy} allergy. Always check the allergen statement on packaged food — manufacturers are required to list major allergens in bold. When in doubt, contact the manufacturer directly.`
-          : `আপনার প্রোফাইল অনুযায়ী আপনার ${matchedAllergy} অ্যালার্জির তথ্য রয়েছে। প্যাকেটজাত খাবারের অ্যালার্জেন বিবরণী সবসময় দেখে নিন — প্রস্তুতকারকদের প্রধান অ্যালার্জেনগুলো স্পষ্টভাবে উল্লেখ করতে হয়। সন্দেহ থাকলে সরাসরি প্রস্তুতকারকের সাথে যোগাযোগ করুন।`,
+          ? `Based on your profile, you've noted a ${matchedAllergy} allergy. Always check the allergen statement on packaged food, manufacturers are required to list major allergens in bold. When in doubt, contact the manufacturer directly.`
+          : `আপনার প্রোফাইল অনুযায়ী আপনার ${matchedAllergy} অ্যালার্জির তথ্য রয়েছে। প্যাকেটজাত খাবারের অ্যালার্জেন বিবরণী সবসময় দেখে নিন, প্রস্তুতকারকদের প্রধান অ্যালার্জেনগুলো স্পষ্টভাবে উল্লেখ করতে হয়। সন্দেহ থাকলে সরাসরি প্রস্তুতকারকের সাথে যোগাযোগ করুন।`,
     };
   }
 
@@ -69,8 +69,8 @@ export function generateNouriResponse(
     const hasGoal = profile.nutritionGoals.includes("increase-protein");
     const base =
       language === "en"
-        ? "Great sources of protein in Bangladesh include lentils (dal), eggs, chicken, fish like hilsa and rui, and milk. For packaged foods, check the nutrition label — look for 5g or more of protein per serving."
-        : "বাংলাদেশে প্রোটিনের ভালো উৎসের মধ্যে রয়েছে ডাল, ডিম, মুরগি, ইলিশ ও রুই মাছ এবং দুধ। প্যাকেটজাত খাবারের ক্ষেত্রে পুষ্টি-লেবেল দেখে নিন — প্রতি পরিবেশনে ৫ গ্রাম বা তার বেশি প্রোটিন আছে কিনা লক্ষ্য করুন।";
+        ? "Great sources of protein in Bangladesh include lentils (dal), eggs, chicken, fish like hilsa and rui, and milk. For packaged foods, check the nutrition label, look for 5g or more of protein per serving."
+        : "বাংলাদেশে প্রোটিনের ভালো উৎসের মধ্যে রয়েছে ডাল, ডিম, মুরগি, ইলিশ ও রুই মাছ এবং দুধ। প্যাকেটজাত খাবারের ক্ষেত্রে পুষ্টি-লেবেল দেখে নিন, প্রতি পরিবেশনে ৫ গ্রাম বা তার বেশি প্রোটিন আছে কিনা লক্ষ্য করুন।";
     const goalNote = hasGoal
       ? language === "en"
         ? " Since increasing protein is one of your goals, focus on these foods at each meal."
@@ -90,8 +90,8 @@ export function generateNouriResponse(
         : "WHO দৈনিক মোট শক্তির ১০%-এর কম মুক্ত চিনি গ্রহণের পরামর্শ দেয়। ২০০০ কিলোক্যালরি ডায়েটে এটি প্রায় ৫০ গ্রাম। লেবেল পড়ার সময় 'added sugar' এবং 'sucrose' শব্দগুলো লক্ষ্য করুন।";
     const condNote = hasDiabetes
       ? language === "en"
-        ? " As someone managing diabetes, keeping sugar intake in check is especially important — always consult your doctor for specific targets."
-        : " ডায়াবেটিস নিয়ন্ত্রণের ক্ষেত্রে চিনির পরিমাণ সীমিত রাখা বিশেষভাবে জরুরি — নির্দিষ্ট মাত্রার জন্য অবশ্যই আপনার চিকিৎসকের পরামর্শ নিন।"
+        ? " As someone managing diabetes, keeping sugar intake in check is especially important, always consult your doctor for specific targets."
+        : " ডায়াবেটিস নিয়ন্ত্রণের ক্ষেত্রে চিনির পরিমাণ সীমিত রাখা বিশেষভাবে জরুরি, নির্দিষ্ট মাত্রার জন্য অবশ্যই আপনার চিকিৎসকের পরামর্শ নিন।"
       : "";
     return { text: `${base}${condNote}` };
   }
@@ -107,8 +107,8 @@ export function generateNouriResponse(
         : "WHO প্রতিদিন ৫ গ্রামের কম লবণ গ্রহণের পরামর্শ দেয়। ইনস্ট্যান্ট নুডলস ও প্যাকেটজাত স্ন্যাকসে সোডিয়ামের পরিমাণ বেশি থাকতে পারে। বিভিন্ন ব্র্যান্ডের লেবেলে সোডিয়ামের মাত্রা তুলনা করুন।";
     const condNote = hasHypertension
       ? language === "en"
-        ? " Managing sodium is especially relevant for hypertension — your doctor can give you a personalized target."
-        : " উচ্চ রক্তচাপের ক্ষেত্রে সোডিয়াম নিয়ন্ত্রণ বিশেষভাবে গুরুত্বপূর্ণ — আপনার চিকিৎসক আপনার জন্য ব্যক্তিগত লক্ষ্য নির্ধারণ করে দিতে পারবেন।"
+        ? " Managing sodium is especially relevant for hypertension, your doctor can give you a personalized target."
+        : " উচ্চ রক্তচাপের ক্ষেত্রে সোডিয়াম নিয়ন্ত্রণ বিশেষভাবে গুরুত্বপূর্ণ, আপনার চিকিৎসক আপনার জন্য ব্যক্তিগত লক্ষ্য নির্ধারণ করে দিতে পারবেন।"
       : "";
     return { text: `${base}${condNote}` };
   }
@@ -141,8 +141,8 @@ export function generateNouriResponse(
     return {
       text:
         language === "en"
-          ? "Understanding food ingredients helps you make informed choices. Common additives like E-numbers serve specific purposes — some are natural (like E300 = Vitamin C), while others are synthetic. The key is knowing what a long ingredient list signals about processing level."
-          : "খাবারের উপাদান সম্পর্কে জানলে সঠিক সিদ্ধান্ত নেওয়া সহজ হয়। E-number-এর মতো অ্যাডিটিভগুলো নির্দিষ্ট কাজে ব্যবহৃত হয় — কিছু প্রাকৃতিক (যেমন E300 = ভিটামিন সি), আবার কিছু কৃত্রিম। দীর্ঘ উপাদান-তালিকা সাধারণত বেশি প্রক্রিয়াজাতকরণের ইঙ্গিত দেয়।",
+          ? "Understanding food ingredients helps you make informed choices. Common additives like E-numbers serve specific purposes, some are natural (like E300 = Vitamin C), while others are synthetic. The key is knowing what a long ingredient list signals about processing level."
+          : "খাবারের উপাদান সম্পর্কে জানলে সঠিক সিদ্ধান্ত নেওয়া সহজ হয়। E-number-এর মতো অ্যাডিটিভগুলো নির্দিষ্ট কাজে ব্যবহৃত হয়, কিছু প্রাকৃতিক (যেমন E300 = ভিটামিন সি), আবার কিছু কৃত্রিম। দীর্ঘ উপাদান-তালিকা সাধারণত বেশি প্রক্রিয়াজাতকরণের ইঙ্গিত দেয়।",
       cards: [
         {
           type: "action",
@@ -225,8 +225,8 @@ export function generateNouriResponse(
   return {
     text:
       language === "en"
-        ? "I'm Nouri, your NutriScan nutrition guide! I can help you understand ingredients, explain food scores, suggest healthier alternatives, and answer general nutrition questions. What would you like to know? [Note: I provide general nutrition information, not medical advice — always consult a healthcare professional for health decisions.]"
-        : "আমি নৌরি, আপনার NutriScan পুষ্টি গাইড! আমি উপাদান বুঝতে, খাবারের স্কোর ব্যাখ্যা করতে, স্বাস্থ্যকর বিকল্প খুঁজতে এবং সাধারণ পুষ্টি প্রশ্নের উত্তর দিতে পারি। আপনি কী জানতে চান? [দ্রষ্টব্য: আমি সাধারণ পুষ্টি-তথ্য দিই, চিকিৎসা পরামর্শ নয় — স্বাস্থ্যবিষয়ক সিদ্ধান্তের জন্য সর্বদা চিকিৎসকের পরামর্শ নিন।]",
+        ? "I'm Nouri, your NutriScan nutrition guide! I can help you understand ingredients, explain food scores, suggest healthier alternatives, and answer general nutrition questions. What would you like to know? [Note: I provide general nutrition information, not medical advice, always consult a healthcare professional for health decisions.]"
+        : "আমি নৌরি, আপনার NutriScan পুষ্টি গাইড! আমি উপাদান বুঝতে, খাবারের স্কোর ব্যাখ্যা করতে, স্বাস্থ্যকর বিকল্প খুঁজতে এবং সাধারণ পুষ্টি প্রশ্নের উত্তর দিতে পারি। আপনি কী জানতে চান? [দ্রষ্টব্য: আমি সাধারণ পুষ্টি-তথ্য দিই, চিকিৎসা পরামর্শ নয়, স্বাস্থ্যবিষয়ক সিদ্ধান্তের জন্য সর্বদা চিকিৎসকের পরামর্শ নিন।]",
   };
 }
 
@@ -238,54 +238,38 @@ export function getSuggestedQuestions(
   profile: HealthProfileSnap,
 ): string[] {
   const suggestions: string[] = [];
+  const en = language === "en";
+  const has = (list: string[], v: string) => list.some((x) => x.toLowerCase().includes(v));
+  // Each one maps to a single catalog lookup, so the first tap gives real products and numbers.
+  if (has(profile.healthConditions, "diabetes"))
+    suggestions.push(en ? "Which drinks suit me with diabetes?" : "ডায়াবেটিসে কোন পানীয় ভালো?");
+  if (has(profile.healthConditions, "blood-pressure") || has(profile.healthConditions, "heart") || profile.nutritionGoals.includes("reduce-sodium"))
+    suggestions.push(en ? "Which snacks are lowest in salt?" : "কোন স্ন্যাকসে লবণ সবচেয়ে কম?");
+  if (profile.nutritionGoals.includes("reduce-sugar") && !has(profile.healthConditions, "diabetes"))
+    suggestions.push(en ? "Which drinks have the least sugar?" : "কোন পানীয়তে চিনি সবচেয়ে কম?");
+  if (profile.nutritionGoals.includes("increase-protein"))
+    suggestions.push(en ? "Which snack has the most protein?" : "কোন স্ন্যাকসে প্রোটিন সবচেয়ে বেশি?");
+  if (profile.nutritionGoals.includes("less-processed"))
+    suggestions.push(en ? "Which chips have the fewest additives?" : "কোন চিপসে অ্যাডিটিভ সবচেয়ে কম?");
 
-  if (profile.nutritionGoals.includes("increase-protein")) {
-    suggestions.push(
-      language === "en"
-        ? "What are good protein sources in Bangladesh?"
-        : "বাংলাদেশে প্রোটিনের ভালো উৎস কী কী?",
-    );
-  }
-
-  if (
-    profile.healthConditions.some((c) => c.toLowerCase().includes("diabetes")) ||
-    profile.nutritionGoals.includes("reduce-sugar")
-  ) {
-    suggestions.push(
-      language === "en"
-        ? "How much added sugar is too much per day?"
-        : "প্রতিদিন কতটুকু যোগ করা চিনি খাওয়া নিরাপদ?",
-    );
-  }
-
-  if (
-    profile.healthConditions.some((c) => c.toLowerCase().includes("hypertension")) ||
-    profile.nutritionGoals.includes("reduce-sodium")
-  ) {
-    suggestions.push(
-      language === "en"
-        ? "How do I watch sodium in packaged foods?"
-        : "প্যাকেটজাত খাবারে সোডিয়াম কীভাবে বুঝব?",
-    );
-  }
-
+  // Specific to the catalog, so a first tap shows real products and real numbers.
   const defaults =
     language === "en"
       ? [
+          "Which mango drink has the least sugar?",
+          "Which chanachur has the fewest additives?",
+          "Which biscuits use hydrogenated fat?",
+          "Is 7up better than Max Cola?",
           "How does NutriScan calculate food scores?",
-          "What should I check when buying snacks?",
-          "How does Halal Mode verify products?",
-          "Can you suggest better food alternatives?",
-          "How do I read E-numbers on ingredients?",
-          "How much fiber do I need daily?",
+          "Are preservatives in juice harmful?",
         ]
       : [
-          "NutriScan কীভাবে খাবারের স্কোর হিসাব করে?",
-          "নাস্তা বা বিস্কুট কেনার সময় কী দেখব?",
-          "হালাল মোড কীভাবে পণ্য যাচাই করে?",
-          "আরও ভালো খাবারের বিকল্প কীভাবে পাব?",
-          "উপাদানে E-number মানে কী?",
-          "প্রতিদিন কতটুকু আঁশ বা ফাইবার প্রয়োজন?",
+          "কোন আমের পানীয়তে চিনি সবচেয়ে কম?",
+          "কোন চানাচুরে অ্যাডিটিভ সবচেয়ে কম?",
+          "কোন বিস্কুটে হাইড্রোজেনেটেড ফ্যাট আছে?",
+          "সেভেন আপ কি ম্যাক্স কোলার চেয়ে ভালো?",
+          "নিউট্রিস্ক্যান কীভাবে স্কোর হিসাব করে?",
+          "জুসের প্রিজারভেটিভ কি ক্ষতিকর?",
         ];
 
   for (const item of defaults) {
@@ -295,5 +279,5 @@ export function getSuggestedQuestions(
     }
   }
 
-  return suggestions.slice(0, 6);
+  return suggestions.slice(0, 4);
 }

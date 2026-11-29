@@ -9,6 +9,7 @@ import {
   estimateEnergyKcal,
   estimateFreeSugar,
 } from "../nqss/estimate";
+import { assessIngredientQuality } from "../nqss/ingredient-quality";
 import { childLabel, halalLabel } from "../nqss/labels";
 import type {
   CareIngredient,
@@ -59,7 +60,15 @@ const GROUPS: Record<string, GroupRule> = {
     subcategory: "Instant Noodles",
     form: "solid",
   },
+  // Aisles a community product can be filed under when none of the above fits.
+  "Other-Drink": { category: "Beverages", subcategory: "Other Drink", form: "liquid" },
+  "Other-Food": { category: "Other Food", subcategory: "Other Food", form: "solid" },
 };
+
+/** Aisles a food can be filed under, and whether it is a drink (values per 100 ml). */
+export function foodGroups(): { group: string; drink: boolean }[] {
+  return Object.entries(GROUPS).map(([group, r]) => ({ group, drink: r.form === "liquid" }));
+}
 
 const SWEETENER_RE =
   /sugar|syrup|honey|dextrose|glucose|fructose|sucrose|jaggery|molasses/i;
@@ -256,13 +265,24 @@ export function buildProduct(
     SALT_RE.test(ingredientsText);
   if (sodiumDeclaredZero) validation.push("sodium_zero_but_salt_listed");
 
+  // Same idea for trans fat: Codex and many national rules let a label print 0 g when there is
+  // less than 0.5 g. With hydrogenated fat listed, score the upper bound "<0.5", not a true zero.
+  const PHO_RE = /(?<!non[-\s])(partially\s+)?hydrogenated\s+(vegetable\s+)?(fat|oil)|\bdalda\b|vanaspati/i;
+  const transZeroWithPho =
+    !corrected.has("trans_fat_g") &&
+    declared(n.trans_fat_g)?.value === 0 &&
+    PHO_RE.test(ingredientsText.replace(/non[-\s]?hydrogenated/gi, ""));
+  if (transZeroWithPho) validation.push("trans_zero_but_hydrogenated_fat_listed");
+
   const values: Record<NutrientField, NutrientValue | null> = {
     energy_kcal:
       dv("energy_kcal") ??
       estimateEnergyKcal(n.total_fat_g, n.total_carbohydrate_g, n.protein_g),
     total_fat_g: dv("total_fat_g"),
     saturated_fat_g: dv("saturated_fat_g"),
-    trans_fat_g: dv("trans_fat_g"),
+    trans_fat_g: transZeroWithPho
+      ? { value: 0.5, operator: "<", provenance: "estimated", method: "trans_upper_bound_hydrogenated_fat_listed" }
+      : dv("trans_fat_g"),
     cholesterol_mg: dv("cholesterol_mg"),
     sodium_mg: sodiumDeclaredZero ? null : dv("sodium_mg"),
     total_carbohydrate_g: dv("total_carbohydrate_g"),
@@ -332,6 +352,7 @@ export function buildProduct(
     fibreG: values.fibre_g,
     proteinG: values.protein_g,
     wholeFood: assessWholeFood(ingredientsText, isPlainDairy),
+    ingredientQuality: assessIngredientQuality(ingredientsText),
   });
 
   return {

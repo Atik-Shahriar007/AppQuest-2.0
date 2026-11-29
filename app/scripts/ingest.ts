@@ -107,13 +107,19 @@ const report = [
   "",
   "## All food scores",
   "",
-  "| Product | Group | Score | Band | Free sugar method |",
-  "| --- | --- | ---: | --- | --- |",
+  "| Product | Group | Score | Band | Nutrient score | Ingredient quality | Main additive concerns | Ceiling | Free sugar method |",
+  "| --- | --- | ---: | --- | ---: | ---: | --- | --- | --- |",
   ...scored
     .sort((a, b) => (b.nqss!.score ?? 0) - (a.nqss!.score ?? 0))
     .map(
       (p) =>
-        `| ${p.name} | ${p.group} | ${p.nqss!.score} | ${p.nqss!.band} | ${p.nutrition?.values.free_sugar_g?.method ?? "declared"} |`,
+        `| ${p.name} | ${p.group} | ${p.nqss!.score} | ${p.nqss!.band} | ${p.nqss!.nutrientScore ?? "-"} | ${p.nqss!.ingredientQuality?.points ?? "-"}/10 | ${
+          (p.nqss!.ingredientQuality?.findings ?? [])
+            .filter((f) => f.points > 0)
+            .slice(0, 4)
+            .map((f) => `${f.name} (-${f.points})`)
+            .join(", ") || "none"
+        } | ${p.nqss!.ceiling && p.nqss!.flags.includes("ceiling_applied") ? p.nqss!.ceiling.reasons.join(", ") : "-"} | ${p.nutrition?.values.free_sugar_g?.method ?? "declared"} |`,
     ),
   "",
 ].join("\n");

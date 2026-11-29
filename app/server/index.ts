@@ -12,6 +12,9 @@ import { db } from "./db/client";
 import { env } from "./env";
 import { runDueReminders } from "./jobs/reminders";
 import { expireOtpRequests, flagStaleCharges, sweepSubscriptions } from "./jobs/reconcile";
+import { nouriStreamRouter } from "./nouri-stream";
+import { communityPhotoRouter } from "./community-photo";
+import { loadCommunityProducts } from "./community";
 import { appRouter } from "./routers";
 import { createContext } from "./trpc";
 
@@ -35,6 +38,8 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use(communityPhotoRouter);
+
 app.get("/api/health", async (_req, res) => {
   let database = false;
   try {
@@ -55,6 +60,8 @@ app.get("/api/health", async (_req, res) => {
 
 // AppLink callbacks: public, no auth middleware, protected by IP allow list + checks inside.
 app.use("/applink", applinkCallbackRouter());
+
+app.use("/api/nouri/stream", nouriStreamRouter());
 
 app.use(
   "/api/trpc",
@@ -81,6 +88,11 @@ app.use(
     },
   }),
 );
+
+// Approved community products join the catalog; the API still starts if the table is missing.
+loadCommunityProducts(db)
+  .then((n) => n && console.log(`[api] ${n} community products in the catalog`))
+  .catch((e) => console.error(`[api] could not load community products: ${e instanceof Error ? e.message : e}`));
 
 const server = createServer(app);
 server.listen(env.PORT, () => {

@@ -86,7 +86,7 @@ export default function CommunityScreen() {
         </View>
         {auth.session ? (
           <>
-            <AppText weight="semibold" style={{ color: palette.green, fontSize: 32, fontVariant: ["tabular-nums"] }}>{num(mine.data?.points ?? 0)}</AppText>
+            <AppText display weight="semibold" style={{ color: palette.green, fontSize: 32, fontVariant: ["tabular-nums"] }}>{num(mine.data?.points ?? 0)}</AppText>
             <AppText style={{ color: palette.green, fontSize: 12 }}>
               {en
                 ? `${mine.data?.approved ?? 0} approved · ${mine.data?.pending ?? 0} waiting for review`

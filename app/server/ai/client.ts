@@ -90,24 +90,24 @@ export class AiUnavailableError extends Error {
   }
 }
 
-export async function complete(
-  tier: ModelTier,
-  body: {
-    messages: ChatMessage[];
-    tools?: ToolDef[];
-    max_tokens: number;
-    response_format?: Record<string, unknown>;
-    temperature?: number;
-    /** Offline jobs may wait longer than the 60 s default used for users. */
-    timeoutMs?: number;
-  },
-): Promise<ChatResponse> {
+type CompleteBody = {
+  messages: ChatMessage[];
+  tools?: ToolDef[];
+  max_tokens: number;
+  response_format?: Record<string, unknown>;
+  temperature?: number;
+  /** Offline jobs may wait longer than the 60 s default used for users. */
+  timeoutMs?: number;
+};
+
+/** POST to OpenRouter with the retry rules shared by streaming and non-streaming calls. */
+async function post(tier: ModelTier, body: CompleteBody, stream: boolean): Promise<Response> {
   const { timeoutMs, ...requestBody } = body;
   if (!env.OPENROUTER_API_KEY) throw new AiUnavailableError("no_key");
   const models = MODELS[tier];
   if (models.length === 0) throw new AiUnavailableError("no_key");
 
-  const send = () =>
+  const send = (list = models) =>
     fetch(ENDPOINT, {
       method: "POST",
       headers: {
@@ -117,9 +117,10 @@ export async function complete(
         "X-OpenRouter-Title": "NutriScan",
       },
       body: JSON.stringify({
-        models,
+        models: list,
         ...requestBody,
         ...(body.tools ? { tool_choice: "auto" } : {}),
+        ...(stream ? { stream: true, usage: { include: true } } : {}),
         provider: {
           require_parameters: true,
           data_collection: env.OPENROUTER_DATA_COLLECTION,
@@ -164,12 +165,23 @@ export async function complete(
     }
   }
   if (res.status === 429) throw new AiUnavailableError("rate_limited");
-  if (res.status === 402) throw new AiUnavailableError("budget"); // out of OpenRouter credits
+  // Out of OpenRouter credits: paid models fail, but the free ones in the list still work.
+  const free = models.filter((m) => m.endsWith(":free"));
+  if (res.status === 402 && free.length && free.length < models.length) {
+    console.warn("[ai] OpenRouter credits used up; using free models only");
+    res = await send(free).catch(() => res);
+  }
+  if (res.status === 402) throw new AiUnavailableError("budget");
   if (!res.ok) {
     const detail = (await res.text().catch(() => "")).slice(0, 300);
     console.error(`[ai] OpenRouter HTTP ${res.status}: ${detail}`);
     throw new AiUnavailableError("upstream");
   }
+  return res;
+}
+
+export async function complete(tier: ModelTier, body: CompleteBody): Promise<ChatResponse> {
+  const res = await post(tier, body, false);
   const data = (await res.json()) as ChatResponse & {
     error?: { message?: string };
   };
@@ -180,6 +192,97 @@ export async function complete(
     throw new AiUnavailableError("upstream");
   }
   return data;
+}
+
+type StreamChunk = {
+  id?: string;
+  model?: string;
+  error?: { message?: string };
+  usage?: Usage;
+  choices?: {
+    finish_reason?: string | null;
+    delta?: {
+      content?: string | null;
+      tool_calls?: { index: number; id?: string; function?: { name?: string; arguments?: string } }[];
+    };
+  }[];
+};
+
+/**
+ * Same as complete(), but streams: `onText` receives each text fragment as it arrives.
+ * Tool-call fragments are assembled, so the return value has the same shape as complete().
+ */
+export async function completeStream(
+  tier: ModelTier,
+  body: CompleteBody,
+  onText: (fragment: string) => void,
+): Promise<ChatResponse> {
+  const res = await post(tier, body, true);
+  if (!res.body) throw new AiUnavailableError("upstream");
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let content = "";
+  let model = "";
+  let id = "";
+  let finish: string | null = null;
+  let usage: Usage | undefined;
+  const calls: ToolCall[] = [];
+
+  const handle = (line: string) => {
+    if (!line.startsWith("data:")) return; // ": OPENROUTER PROCESSING" keep-alives
+    const payload = line.slice(5).trim();
+    if (!payload || payload === "[DONE]") return;
+    let chunk: StreamChunk;
+    try {
+      chunk = JSON.parse(payload);
+    } catch {
+      return;
+    }
+    if (chunk.error) {
+      console.error(`[ai] OpenRouter stream error: ${chunk.error.message ?? "unknown"}`);
+      throw new AiUnavailableError("upstream");
+    }
+    if (chunk.model) model = chunk.model;
+    if (chunk.id) id = chunk.id;
+    if (chunk.usage) usage = chunk.usage;
+    const choice = chunk.choices?.[0];
+    if (!choice) return;
+    if (choice.finish_reason) finish = choice.finish_reason;
+    const delta = choice.delta ?? {};
+    if (delta.content) {
+      content += delta.content;
+      onText(delta.content);
+    }
+    for (const tc of delta.tool_calls ?? []) {
+      const slot = (calls[tc.index] ??= { id: "", type: "function", function: { name: "", arguments: "" } });
+      if (tc.id) slot.id = tc.id;
+      if (tc.function?.name) slot.function.name += tc.function.name;
+      if (tc.function?.arguments) slot.function.arguments += tc.function.arguments;
+    }
+  };
+
+  for await (const part of res.body as unknown as AsyncIterable<Uint8Array>) {
+    buffer += decoder.decode(part, { stream: true });
+    let nl: number;
+    while ((nl = buffer.indexOf("\n")) >= 0) {
+      handle(buffer.slice(0, nl).trim());
+      buffer = buffer.slice(nl + 1);
+    }
+  }
+  if (buffer.trim()) handle(buffer.trim());
+
+  const toolCalls = calls.filter(Boolean).map((c, i) => ({ ...c, id: c.id || `call_${i}` }));
+  return {
+    id,
+    model,
+    usage,
+    choices: [
+      {
+        finish_reason: finish,
+        message: { role: "assistant", content: content || null, ...(toolCalls.length ? { tool_calls: toolCalls } : {}) },
+      },
+    ],
+  };
 }
 
 let spendCache: { at: number; month: string; usd: number } | null = null;

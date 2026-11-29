@@ -4,233 +4,243 @@ import { useRouter } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import {
   AppText,
-  Card,
   ChipSelect,
-  DemoNotice,
   PageHeader,
   PrimaryButton,
   Screen,
   SectionHeading,
+  TabSwitcher,
   fontFamily,
   usePalette,
 } from "@/components/nutriscan-ui";
 import type { Language, Localized } from "@/lib/nutriscan-data";
 import { t } from "@/lib/nutriscan-data";
-import { useNutriScan } from "@/lib/nutriscan-state";
+import { useNutriScan, type HealthProfile } from "@/lib/nutriscan-state";
 
-const GENDER_OPTIONS: { value: string; label: Localized }[] = [
-  { value: "male", label: { en: "Male", bn: "পুরুষ" } },
-  { value: "female", label: { en: "Female", bn: "নারী" } },
-  { value: "prefer-not-to-say", label: { en: "Prefer not to say", bn: "উল্লেখ করতে চাই না" } },
+type Option = { value: string; label: Localized };
+const o = (value: string, en: string, bn: string): Option => ({ value, label: { en, bn } });
+
+const GENDER_OPTIONS: Option[] = [
+  o("male", "Male", "পুরুষ"),
+  o("female", "Female", "নারী"),
+  o("prefer-not-to-say", "Prefer not to say", "উল্লেখ করতে চাই না"),
 ];
 
-const CONDITION_OPTIONS: { value: string; label: Localized }[] = [
-  { value: "diabetes", label: { en: "Diabetes", bn: "ডায়াবেটিস" } },
-  { value: "high-blood-pressure", label: { en: "High Blood Pressure", bn: "উচ্চ রক্তচাপ" } },
-  { value: "heart-disease", label: { en: "Heart Disease", bn: "হৃদরোগ" } },
-  { value: "thyroid", label: { en: "Thyroid Condition", bn: "থাইরয়েড সমস্যা" } },
-  { value: "high-cholesterol", label: { en: "High Cholesterol", bn: "উচ্চ কোলেস্টেরল" } },
-  { value: "asthma", label: { en: "Asthma", bn: "হাঁপানি" } },
-  { value: "kidney-disease", label: { en: "Kidney Disease", bn: "কিডনি রোগ" } },
-  { value: "liver-condition", label: { en: "Liver Condition", bn: "লিভারের সমস্যা" } },
-  { value: "obesity", label: { en: "Obesity", bn: "স্থূলতা" } },
-  { value: "none", label: { en: "None", bn: "কোনোটিই নয়" } },
+const CONDITION_OPTIONS: Option[] = [
+  o("diabetes", "Diabetes", "ডায়াবেটিস"),
+  o("high-blood-pressure", "High blood pressure", "উচ্চ রক্তচাপ"),
+  o("heart-disease", "Heart disease", "হৃদরোগ"),
+  o("thyroid", "Thyroid condition", "থাইরয়েড সমস্যা"),
+  o("high-cholesterol", "High cholesterol", "উচ্চ কোলেস্টেরল"),
+  o("asthma", "Asthma", "হাঁপানি"),
+  o("kidney-disease", "Kidney disease", "কিডনি রোগ"),
+  o("liver-condition", "Liver condition", "লিভারের সমস্যা"),
+  o("obesity", "Obesity", "স্থূলতা"),
+  o("none", "None", "কোনোটিই নয়"),
 ];
 
-const DIETARY_OPTIONS: { value: string; label: Localized }[] = [
-  { value: "vegetarian", label: { en: "Vegetarian", bn: "নিরামিষভোজী" } },
-  { value: "vegan", label: { en: "Vegan", bn: "ভেগান" } },
-  { value: "gluten-free", label: { en: "Gluten-free", bn: "গ্লুটেন-মুক্ত" } },
-  { value: "dairy-free", label: { en: "Dairy-free", bn: "দুগ্ধ-মুক্ত" } },
-  { value: "halal", label: { en: "Halal", bn: "হালাল" } },
-  { value: "kosher", label: { en: "Kosher", bn: "কোশার" } },
-  { value: "low-carb", label: { en: "Low-carb", bn: "লো-কার্ব" } },
-  { value: "keto", label: { en: "Keto", bn: "কিটো" } },
+const DIETARY_OPTIONS: Option[] = [
+  o("vegetarian", "Vegetarian", "নিরামিষভোজী"),
+  o("vegan", "Vegan", "ভেগান"),
+  o("gluten-free", "Gluten-free", "গ্লুটেন-মুক্ত"),
+  o("dairy-free", "Dairy-free", "দুগ্ধ-মুক্ত"),
+  o("halal", "Halal", "হালাল"),
+  o("kosher", "Kosher", "কোশার"),
+  o("low-carb", "Low-carb", "লো-কার্ব"),
+  o("keto", "Keto", "কিটো"),
 ];
 
-const ALLERGY_OPTIONS: { value: string; label: Localized }[] = [
-  { value: "peanuts", label: { en: "Peanuts", bn: "চিনাবাদাম" } },
-  { value: "tree-nuts", label: { en: "Tree Nuts", bn: "গাছের বাদাম" } },
-  { value: "shellfish", label: { en: "Shellfish", bn: "শেলফিশ" } },
-  { value: "fish", label: { en: "Fish", bn: "মাছ" } },
-  { value: "wheat-gluten", label: { en: "Wheat/Gluten", bn: "গম/গ্লুটেন" } },
-  { value: "eggs", label: { en: "Eggs", bn: "ডিম" } },
-  { value: "milk-dairy", label: { en: "Milk/Dairy", bn: "দুধ/দুগ্ধজাত" } },
-  { value: "soy", label: { en: "Soy", bn: "সয়া" } },
-  { value: "none", label: { en: "None", bn: "কোনোটিই নয়" } },
+const ALLERGY_OPTIONS: Option[] = [
+  o("peanuts", "Peanuts", "চিনাবাদাম"),
+  o("tree-nuts", "Tree nuts", "গাছের বাদাম"),
+  o("shellfish", "Shellfish", "শেলফিশ"),
+  o("fish", "Fish", "মাছ"),
+  o("wheat-gluten", "Wheat or gluten", "গম/গ্লুটেন"),
+  o("eggs", "Eggs", "ডিম"),
+  o("milk-dairy", "Milk or dairy", "দুধ/দুগ্ধজাত"),
+  o("soy", "Soy", "সয়া"),
+  o("none", "None", "কোনোটিই নয়"),
 ];
 
-const INTOLERANCE_OPTIONS: { value: string; label: Localized }[] = [
-  { value: "lactose", label: { en: "Lactose", bn: "ল্যাকটোজ" } },
-  { value: "gluten", label: { en: "Gluten", bn: "গ্লুটেন" } },
-  { value: "fructose", label: { en: "Fructose", bn: "ফ্রুক্টোজ" } },
-  { value: "histamine", label: { en: "Histamine", bn: "হিস্টামিন" } },
-  { value: "none", label: { en: "None", bn: "কোনোটিই নয়" } },
+const INTOLERANCE_OPTIONS: Option[] = [
+  o("lactose", "Lactose", "ল্যাকটোজ"),
+  o("gluten", "Gluten", "গ্লুটেন"),
+  o("fructose", "Fructose", "ফ্রুক্টোজ"),
+  o("histamine", "Histamine", "হিস্টামিন"),
+  o("none", "None", "কোনোটিই নয়"),
+];
+
+// Personal care profile
+const SKIN_TYPE_OPTIONS: Option[] = [
+  o("normal", "Normal", "স্বাভাবিক"),
+  o("oily", "Oily", "তৈলাক্ত"),
+  o("dry", "Dry", "শুষ্ক"),
+  o("combination", "Combination", "মিশ্র"),
+  o("sensitive", "Sensitive", "সংবেদনশীল"),
+];
+
+const SKIN_CONCERN_OPTIONS: Option[] = [
+  o("acne-prone", "Acne-prone", "ব্রণপ্রবণ"),
+  o("eczema-dermatitis", "Eczema / Dermatitis", "একজিমা / ডার্মাটাইটিস"),
+  o("rosacea", "Rosacea", "রোসেশিয়া"),
+  o("psoriasis", "Psoriasis", "সোরিয়াসিস"),
+  o("dark-spots", "Dark spots", "কালো দাগ"),
+  o("fungal-acne", "Fungal acne", "ছত্রাকজনিত ব্রণ"),
+  o("none", "None", "কোনোটিই নয়"),
+];
+
+const ORAL_OPTIONS: Option[] = [
+  o("tooth-sensitivity", "Tooth sensitivity", "দাঁতের সংবেদনশীলতা"),
+  o("bleeding-gums", "Bleeding / sensitive gums", "মাড়ি থেকে রক্ত / সংবেদনশীল মাড়ি"),
+  o("cavity-prone", "Cavity-prone", "ক্যাভিটি-প্রবণ"),
+  o("enamel-erosion", "Enamel erosion", "এনামেল ক্ষয়"),
+  o("dry-mouth", "Dry mouth", "মুখ শুকানো"),
+  o("bad-breath", "Bad breath", "মুখে দুর্গন্ধ"),
+  o("braces-aligners", "Braces / aligners", "ব্রেস / অ্যালাইনার"),
+  o("none", "None", "কোনোটিই নয়"),
+];
+
+const HAIR_OPTIONS: Option[] = [
+  o("oily-scalp", "Oily scalp", "তৈলাক্ত মাথার ত্বক"),
+  o("dry-flaky-scalp", "Dry / flaky scalp", "শুষ্ক / খুশকিযুক্ত ত্বক"),
+  o("dandruff", "Dandruff", "খুশকি"),
+  o("hair-fall", "Hair fall / thinning", "চুল পড়া / পাতলা হওয়া"),
+  o("color-treated", "Colour-treated / damaged", "রং করা / ক্ষতিগ্রস্ত"),
+  o("normal", "Normal", "স্বাভাবিক"),
+  o("none", "None", "কোনোটিই নয়"),
+];
+
+const CARE_SENSITIVITY_OPTIONS: Option[] = [
+  o("fragrance", "Fragrance / Parfum", "সুগন্ধি / পারফিউম"),
+  o("sulfates", "Sulfates (SLS / SLES)", "সালফেট (SLS / SLES)"),
+  o("parabens", "Parabens", "প্যারাবেন"),
+  o("drying-alcohols", "Drying alcohols", "শুষ্ককারী অ্যালকোহল"),
+  o("essential-oils", "Essential oils", "এসেনশিয়াল অয়েল"),
+  o("fluoride", "Fluoride", "ফ্লোরাইড"),
+  o("lanolin", "Lanolin", "ল্যানোলিন"),
+  o("none", "None", "কোনোটিই নয়"),
+];
+
+const CARE_PREFERENCE_OPTIONS: Option[] = [
+  o("halal-certified", "Halal certified", "হালাল সনদপ্রাপ্ত"),
+  o("cruelty-free", "Cruelty-free", "প্রাণীর ওপর পরীক্ষাহীন"),
+  o("vegan", "Vegan", "ভেগান"),
+  o("fragrance-free", "Fragrance-free", "সুগন্ধিমুক্ত"),
+  o("non-comedogenic", "Non-comedogenic", "নন-কমেডোজেনিক"),
+  o("soap-free", "Soap-free", "সাবানমুক্ত"),
+  o("herbal-natural", "Herbal / natural", "ভেষজ / প্রাকৃতিক"),
+  o("none", "None", "কোনোটিই নয়"),
 ];
 
 function toggleWithNone(current: string[], value: string): string[] {
-  if (value === "none") {
-    return current.includes("none") ? [] : ["none"];
-  }
+  if (value === "none") return current.includes("none") ? [] : ["none"];
   const withoutNone = current.filter((item) => item !== "none");
-  return withoutNone.includes(value)
-    ? withoutNone.filter((item) => item !== value)
-    : [...withoutNone, value];
+  return withoutNone.includes(value) ? withoutNone.filter((item) => item !== value) : [...withoutNone, value];
 }
 
-function togglePlain(current: string[], value: string): string[] {
-  return current.includes(value)
-    ? current.filter((item) => item !== value)
-    : [...current, value];
-}
-
-function SelectableChipSection({
+/** One profile question: options, plus a field to add something the list does not have. */
+function ChipField({
   title,
-  baseOptions,
+  options,
   selected,
   onChange,
   placeholder,
   language,
-  exclusiveNone = false,
+  single = false,
+  allowCustom = true,
 }: {
   title: string;
-  baseOptions: { value: string; label: Localized }[];
+  options: Option[];
   selected: string[];
   onChange: (next: string[]) => void;
-  placeholder: string;
+  placeholder?: string;
   language: Language;
-  exclusiveNone?: boolean;
+  single?: boolean;
+  allowCustom?: boolean;
 }) {
   const palette = usePalette();
-  const baseValueSet = new Set(baseOptions.map((opt) => opt.value));
-  const [customItems, setCustomItems] = useState<string[]>(() =>
-    selected.filter((item) => !baseValueSet.has(item)),
-  );
+  const known = new Set(options.map((opt) => opt.value));
+  const [custom, setCustom] = useState<string[]>(() => selected.filter((v) => !known.has(v)));
   const [draft, setDraft] = useState("");
+  const hasNone = known.has("none");
+  const merged = [...options, ...custom.map((v) => ({ value: v, label: { en: v, bn: v } }))];
 
-  const mergedOptions: { value: string; label: Localized }[] = [
-    ...baseOptions,
-    ...customItems.map((item) => ({ value: item, label: { en: item, bn: item } })),
-  ];
-
-  const handleToggle = (val: string) => {
-    onChange(exclusiveNone ? toggleWithNone(selected, val) : togglePlain(selected, val));
+  const toggle = (value: string) => {
+    if (single) onChange(selected.includes(value) ? [] : [value]);
+    else onChange(hasNone ? toggleWithNone(selected, value) : selected.includes(value) ? selected.filter((v) => v !== value) : [...selected, value]);
   };
 
-  const handleAddManual = () => {
+  const add = () => {
     const clean = draft.trim();
     if (!clean) return;
     const lower = clean.toLowerCase();
-
-    const matchedBase = baseOptions.find(
-      (opt) =>
-        opt.value.toLowerCase() === lower ||
-        opt.label.en.toLowerCase() === lower ||
-        opt.label.bn.toLowerCase() === lower,
+    const match = options.find(
+      (opt) => opt.value === lower || opt.label.en.toLowerCase() === lower || opt.label.bn === clean,
     );
-
-    if (matchedBase) {
-      if (!selected.includes(matchedBase.value)) {
-        onChange(
-          exclusiveNone
-            ? toggleWithNone(selected, matchedBase.value)
-            : togglePlain(selected, matchedBase.value),
-        );
-      }
-      setDraft("");
-      return;
-    }
-
-    const matchedCustom = customItems.find((item) => item.toLowerCase() === lower);
-    const targetValue = matchedCustom ?? clean;
-    if (!matchedCustom) {
-      setCustomItems((curr) => [...curr, clean]);
-    }
-    if (!selected.includes(targetValue)) {
-      const baseSelected = exclusiveNone
-        ? selected.filter((item) => item !== "none")
-        : selected;
-      onChange([...baseSelected, targetValue]);
-    }
+    const value = match?.value ?? custom.find((c) => c.toLowerCase() === lower) ?? clean;
+    if (!match && !custom.includes(value)) setCustom((c) => [...c, value]);
+    if (!selected.includes(value)) onChange([...selected.filter((v) => v !== "none"), value]);
     setDraft("");
   };
 
   return (
-    <Card style={{ gap: 12 }}>
-      <SectionHeading title={title} />
-      <ChipSelect
-        options={mergedOptions}
-        selected={selected}
-        onToggle={handleToggle}
-        language={language}
-      />
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          gap: 8,
-          paddingTop: 4,
-          borderTopWidth: 1,
-          borderTopColor: palette.line,
-        }}
-      >
-        <TextInput
-          value={draft}
-          onChangeText={setDraft}
-          onSubmitEditing={handleAddManual}
-          returnKeyType="done"
-          placeholder={placeholder}
-          placeholderTextColor={palette.muted}
+    <View style={{ gap: 10 }}>
+      <AppText weight="semibold" style={{ fontSize: 15 }}>
+        {title}
+      </AppText>
+      <ChipSelect options={merged} selected={selected} onToggle={toggle} language={language} />
+      {allowCustom && placeholder ? (
+        <View
           style={{
-            flex: 1,
-            minHeight: 44,
-            borderWidth: 1,
-            borderColor: palette.line,
-            backgroundColor: palette.paper,
-            borderRadius: 12,
-            paddingHorizontal: 12,
-            paddingVertical: 10,
-            fontSize: 13,
-            color: palette.ink,
-            fontFamily: fontFamily(language, "regular"),
-          }}
-        />
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={language === "en" ? `Add ${title}` : `${title} যোগ করুন`}
-          onPress={handleAddManual}
-          disabled={!draft.trim()}
-          style={({ pressed }) => ({
-            minHeight: 44,
-            paddingHorizontal: 14,
-            borderRadius: 12,
-            backgroundColor: draft.trim() ? palette.greenSoft : palette.neutralSoft,
-            borderWidth: 1,
-            borderColor: draft.trim() ? palette.green : palette.line,
             flexDirection: "row",
             alignItems: "center",
-            justifyContent: "center",
-            gap: 5,
-            opacity: pressed ? 0.8 : 1,
-          })}
+            gap: 4,
+            borderRadius: 8,
+            borderWidth: 1,
+            borderColor: palette.line,
+            backgroundColor: palette.card,
+            paddingLeft: 12,
+            paddingRight: 4,
+          }}
         >
-          <MaterialCommunityIcons
-            name="plus"
-            size={17}
-            color={draft.trim() ? palette.green : palette.muted}
-          />
-          <AppText
-            weight="semibold"
+          <TextInput
+            value={draft}
+            onChangeText={setDraft}
+            onSubmitEditing={add}
+            returnKeyType="done"
+            placeholder={placeholder}
+            placeholderTextColor={palette.muted}
             style={{
-              fontSize: 12,
-              color: draft.trim() ? palette.green : palette.muted,
+              flex: 1,
+              minHeight: 44,
+              fontSize: 14,
+              color: palette.ink,
+              fontFamily: fontFamily(language, "regular"),
             }}
+          />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={language === "en" ? `Add to ${title}` : `${title}-এ যোগ করুন`}
+            onPress={add}
+            disabled={!draft.trim()}
+            style={({ pressed }) => ({
+              minHeight: 36,
+              paddingHorizontal: 10,
+              borderRadius: 6,
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 4,
+              opacity: !draft.trim() ? 0.4 : pressed ? 0.7 : 1,
+            })}
           >
-            {language === "en" ? "Add" : "যোগ"}
-          </AppText>
-        </Pressable>
-      </View>
-    </Card>
+            <MaterialCommunityIcons name="plus" size={16} color={palette.green} />
+            <AppText weight="semibold" style={{ fontSize: 13, color: palette.green }}>
+              {language === "en" ? "Add" : "যোগ"}
+            </AppText>
+          </Pressable>
+        </View>
+      ) : null}
+    </View>
   );
 }
 
@@ -238,215 +248,234 @@ export default function HealthProfileScreen() {
   const router = useRouter();
   const palette = usePalette();
   const { language, profile, demoAccount, updateProfile, healthProfile, setHealthProfile } = useNutriScan();
+  const en = language === "en";
 
+  const [tab, setTab] = useState<"food" | "care">("food");
+  const [draft, setDraft] = useState<HealthProfile>(() => ({
+    ...healthProfile,
+    gender: healthProfile.gender || "prefer-not-to-say",
+    country: healthProfile.country || "Bangladesh",
+    skinType: healthProfile.skinType ?? "",
+    skinConcerns: healthProfile.skinConcerns ?? [],
+    oralConcerns: healthProfile.oralConcerns ?? [],
+    hairConcerns: healthProfile.hairConcerns ?? [],
+    careSensitivities: healthProfile.careSensitivities ?? [],
+    carePreferences: healthProfile.carePreferences ?? [],
+  }));
   const [displayName, setDisplayName] = useState(profile.displayName || demoAccount.name);
-  const [age, setAge] = useState(healthProfile.age);
-  const [gender, setGender] = useState(healthProfile.gender || "prefer-not-to-say");
-  const [country, setCountry] = useState(healthProfile.country || "Bangladesh");
-  const [conditions, setConditions] = useState<string[]>(healthProfile.healthConditions);
-  const [dietary, setDietary] = useState<string[]>(healthProfile.dietaryRestrictions);
-  const [allergies, setAllergies] = useState<string[]>(healthProfile.foodAllergies);
-  const [intolerances, setIntolerances] = useState<string[]>(healthProfile.foodIntolerances);
   const [saved, setSaved] = useState(false);
+
+  const set = <K extends keyof HealthProfile>(key: K, value: HealthProfile[K]) => {
+    setDraft((d) => ({ ...d, [key]: value }));
+    setSaved(false);
+  };
 
   const inputStyle = {
     borderWidth: 1,
     borderColor: palette.line,
-    backgroundColor: palette.paper,
-    borderRadius: 12,
-    paddingHorizontal: 13,
-    paddingVertical: 11,
-    fontSize: 13,
+    backgroundColor: palette.card,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    minHeight: 44,
+    fontSize: 14,
     color: palette.ink,
     fontFamily: fontFamily(language, "regular"),
   };
 
   const handleSave = () => {
     updateProfile({ displayName: displayName.trim() });
-    setHealthProfile({
-      age: age.trim(),
-      gender,
-      country: country.trim() || "Bangladesh",
-      healthConditions: conditions,
-      dietaryRestrictions: dietary,
-      foodAllergies: allergies,
-      foodIntolerances: intolerances,
-    });
+    setHealthProfile({ ...draft, age: draft.age.trim(), country: draft.country.trim() || "Bangladesh" });
     setSaved(true);
   };
 
+  const label = (text: string) => (
+    <AppText weight="medium" style={{ fontSize: 13, color: palette.muted }}>
+      {text}
+    </AppText>
+  );
+
   return (
-    <Screen contentStyle={{ gap: 16 }}>
-      <PageHeader
-        title={t(language, "healthProfile")}
-        subtitle={language === "en" ? "Personalize your health & dietary context" : "আপনার স্বাস্থ্য ও খাদ্যাভ্যাসের তথ্য সাজান"}
-        back={() => router.back()}
+    <Screen contentStyle={{ gap: 20 }}>
+      <PageHeader title={t(language, "healthProfile")} back={() => router.back()} />
+
+      <TabSwitcher
+        tabs={[
+          { key: "food", label: en ? "Food and health" : "খাদ্য ও স্বাস্থ্য" },
+          { key: "care", label: en ? "Personal care" : "ব্যক্তিগত পরিচর্যা" },
+        ]}
+        activeKey={tab}
+        onSelect={(k) => setTab(k as "food" | "care")}
       />
 
-      <DemoNotice>
-        {language === "en"
-          ? "Saved on this device and, when signed in, to your account so Nouri can personalise answers. Not medical advice."
-          : "এই ডিভাইসে এবং সাইন ইন করলে আপনার অ্যাকাউন্টে সংরক্ষিত, যাতে নৌরি উত্তর ব্যক্তিগত করতে পারে। এটি চিকিৎসা পরামর্শ নয়।"}
-      </DemoNotice>
-
-      <Card style={{ gap: 14 }}>
-        <SectionHeading title={language === "en" ? "Personal Info" : "ব্যক্তিগত তথ্য"} />
-        <View style={{ gap: 6 }}>
-          <AppText weight="medium" style={{ fontSize: 12, color: palette.muted }}>
-            {t(language, "displayName")}
-          </AppText>
-          <TextInput
-            value={displayName}
-            onChangeText={(text) => {
-              setDisplayName(text);
-              setSaved(false);
-            }}
-            placeholder={t(language, "displayNamePlaceholder")}
-            placeholderTextColor={palette.muted}
-            style={inputStyle}
-          />
-        </View>
-
-        <View style={{ gap: 6 }}>
-          <AppText weight="medium" style={{ fontSize: 12, color: palette.muted }}>
-            {language === "en" ? "Age" : "বয়স"}
-          </AppText>
-          <TextInput
-            value={age}
-            onChangeText={(text) => {
-              setAge(text.replace(/[^0-9]/g, ""));
-              setSaved(false);
-            }}
-            keyboardType="number-pad"
-            placeholder="24"
-            placeholderTextColor={palette.muted}
-            style={inputStyle}
-          />
-        </View>
-
-        <View style={{ gap: 6 }}>
-          <AppText weight="medium" style={{ fontSize: 12, color: palette.muted }}>
-            {language === "en" ? "Gender" : "লিঙ্গ"}
-          </AppText>
-          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-            {GENDER_OPTIONS.map((opt) => {
-              const selected = gender === opt.value;
-              return (
-                <Pressable
-                  key={opt.value}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected }}
-                  onPress={() => {
-                    setGender(opt.value);
-                    setSaved(false);
-                  }}
-                  style={({ pressed }) => ({
-                    minHeight: 38,
-                    borderRadius: 100,
-                    paddingHorizontal: 14,
-                    paddingVertical: 8,
-                    borderWidth: 1,
-                    borderColor: selected ? palette.green : palette.line,
-                    backgroundColor: selected ? palette.green : palette.card,
-                    alignItems: "center",
-                    justifyContent: "center",
-                    opacity: pressed ? 0.84 : 1,
-                  })}
-                >
-                  <AppText
-                    weight={selected ? "semibold" : "medium"}
-                    style={{ fontSize: 12, color: selected ? palette.onGreen : palette.ink }}
-                  >
-                    {opt.label[language]}
-                  </AppText>
-                </Pressable>
-              );
-            })}
+      {tab === "food" ? (
+        <>
+          <View style={{ gap: 14 }}>
+            <SectionHeading title={en ? "About you" : "আপনার তথ্য"} />
+            <View style={{ gap: 6 }}>
+              {label(t(language, "displayName"))}
+              <TextInput
+                value={displayName}
+                onChangeText={(v) => {
+                  setDisplayName(v);
+                  setSaved(false);
+                }}
+                placeholder={t(language, "displayNamePlaceholder")}
+                placeholderTextColor={palette.muted}
+                style={inputStyle}
+              />
+            </View>
+            <View style={{ flexDirection: "row", gap: 12 }}>
+              <View style={{ gap: 6, width: 96 }}>
+                {label(en ? "Age" : "বয়স")}
+                <TextInput
+                  value={draft.age}
+                  onChangeText={(v) => set("age", v.replace(/[^0-9]/g, ""))}
+                  keyboardType="number-pad"
+                  placeholder="24"
+                  placeholderTextColor={palette.muted}
+                  style={inputStyle}
+                />
+              </View>
+              <View style={{ gap: 6, flex: 1 }}>
+                {label(en ? "Country" : "দেশ")}
+                <TextInput
+                  value={draft.country}
+                  onChangeText={(v) => set("country", v)}
+                  placeholder="Bangladesh"
+                  placeholderTextColor={palette.muted}
+                  style={inputStyle}
+                />
+              </View>
+            </View>
+            <View style={{ gap: 6 }}>
+              {label(en ? "Gender" : "লিঙ্গ")}
+              <ChipSelect
+                options={GENDER_OPTIONS}
+                selected={[draft.gender]}
+                onToggle={(v) => set("gender", v)}
+                language={language}
+              />
+            </View>
           </View>
-        </View>
 
-        <View style={{ gap: 6 }}>
-          <AppText weight="medium" style={{ fontSize: 12, color: palette.muted }}>
-            {language === "en" ? "Country" : "দেশ"}
+          <View style={{ gap: 20 }}>
+            <SectionHeading title={en ? "Health and diet" : "স্বাস্থ্য ও খাদ্যাভ্যাস"} />
+            <ChipField
+              title={en ? "Health conditions" : "স্বাস্থ্য অবস্থা"}
+              options={CONDITION_OPTIONS}
+              selected={draft.healthConditions}
+              onChange={(v) => set("healthConditions", v)}
+              placeholder={en ? "Add another condition manually..." : "নিজে অন্য কোনো অবস্থা লিখুন..."}
+              language={language}
+            />
+            <ChipField
+              title={en ? "Dietary restrictions" : "খাদ্যতালিকাগত বিধিনিষেধ"}
+              options={DIETARY_OPTIONS}
+              selected={draft.dietaryRestrictions}
+              onChange={(v) => set("dietaryRestrictions", v)}
+              placeholder={en ? "Add another restriction manually..." : "নিজে অন্য কোনো বিধিনিষেধ লিখুন..."}
+              language={language}
+            />
+            <ChipField
+              title={en ? "Food allergies" : "খাবারে অ্যালার্জি"}
+              options={ALLERGY_OPTIONS}
+              selected={draft.foodAllergies}
+              onChange={(v) => set("foodAllergies", v)}
+              placeholder={en ? "Add another allergy manually..." : "নিজে অন্য কোনো অ্যালার্জি লিখুন..."}
+              language={language}
+            />
+            <ChipField
+              title={en ? "Food intolerances" : "খাদ্য অসহিষ্ণুতা"}
+              options={INTOLERANCE_OPTIONS}
+              selected={draft.foodIntolerances}
+              onChange={(v) => set("foodIntolerances", v)}
+              placeholder={en ? "Add another intolerance manually..." : "নিজে অন্য কোনো অসহিষ্ণুতা লিখুন..."}
+              language={language}
+            />
+          </View>
+        </>
+      ) : (
+        <>
+          <View style={{ gap: 20 }}>
+            <SectionHeading title={en ? "Skin type and conditions" : "ত্বকের ধরন ও অবস্থা"} />
+            <ChipField
+              title={en ? "Skin type" : "ত্বকের ধরন"}
+              options={SKIN_TYPE_OPTIONS}
+              selected={draft.skinType ? [draft.skinType] : []}
+              onChange={(v) => set("skinType", v[0] ?? "")}
+              language={language}
+              single
+              allowCustom={false}
+            />
+            <ChipField
+              title={en ? "Skin concerns" : "ত্বকের সমস্যা"}
+              options={SKIN_CONCERN_OPTIONS}
+              selected={draft.skinConcerns}
+              onChange={(v) => set("skinConcerns", v)}
+              placeholder={en ? "Add another skin condition manually..." : "নিজে অন্য কোনো ত্বকের সমস্যা লিখুন..."}
+              language={language}
+            />
+          </View>
+
+          <View style={{ gap: 20 }}>
+            <SectionHeading title={en ? "Oral health" : "মুখ ও দাঁতের স্বাস্থ্য"} />
+            <ChipField
+              title={en ? "Oral concerns" : "মুখের সমস্যা"}
+              options={ORAL_OPTIONS}
+              selected={draft.oralConcerns}
+              onChange={(v) => set("oralConcerns", v)}
+              placeholder={en ? "Add another oral concern manually..." : "নিজে অন্য কোনো মুখের সমস্যা লিখুন..."}
+              language={language}
+            />
+          </View>
+
+          <View style={{ gap: 20 }}>
+            <SectionHeading title={en ? "Hair and scalp" : "চুল ও মাথার ত্বক"} />
+            <ChipField
+              title={en ? "Hair and scalp concerns" : "চুল ও মাথার ত্বকের সমস্যা"}
+              options={HAIR_OPTIONS}
+              selected={draft.hairConcerns}
+              onChange={(v) => set("hairConcerns", v)}
+              placeholder={en ? "Add another scalp/hair concern manually..." : "নিজে অন্য কোনো চুল/ত্বকের সমস্যা লিখুন..."}
+              language={language}
+            />
+          </View>
+
+          <View style={{ gap: 20 }}>
+            <SectionHeading title={en ? "Ingredients and preferences" : "উপাদান ও পছন্দ"} />
+            <ChipField
+              title={en ? "Ingredient sensitivities" : "উপাদানে সংবেদনশীলতা"}
+              options={CARE_SENSITIVITY_OPTIONS}
+              selected={draft.careSensitivities}
+              onChange={(v) => set("careSensitivities", v)}
+              placeholder={en ? "Add another sensitivity manually..." : "নিজে অন্য কোনো সংবেদনশীলতা লিখুন..."}
+              language={language}
+            />
+            <ChipField
+              title={en ? "Personal care preferences" : "ব্যক্তিগত পরিচর্যার পছন্দ"}
+              options={CARE_PREFERENCE_OPTIONS}
+              selected={draft.carePreferences}
+              onChange={(v) => set("carePreferences", v)}
+              placeholder={en ? "Add another preference manually..." : "নিজে অন্য কোনো পছন্দ লিখুন..."}
+              language={language}
+            />
+          </View>
+          <AppText style={{ fontSize: 13, lineHeight: 19, color: palette.muted }}>
+            {en
+              ? "Shampoo, soap and toothpaste pages flag ingredients that match your sensitivities. Nouri uses this profile too."
+              : "শ্যাম্পু, সাবান ও টুথপেস্টের পাতায় আপনার সংবেদনশীল উপাদান চিহ্নিত হবে। নৌরিও এই প্রোফাইল ব্যবহার করে।"}
           </AppText>
-          <TextInput
-            value={country}
-            onChangeText={(text) => {
-              setCountry(text);
-              setSaved(false);
-            }}
-            placeholder="Bangladesh"
-            placeholderTextColor={palette.muted}
-            style={inputStyle}
-          />
-        </View>
-      </Card>
+        </>
+      )}
 
-      <SelectableChipSection
-        title={language === "en" ? "Health Conditions" : "স্বাস্থ্য অবস্থা"}
-        baseOptions={CONDITION_OPTIONS}
-        selected={conditions}
-        onChange={(next) => {
-          setConditions(next);
-          setSaved(false);
-        }}
-        placeholder={language === "en" ? "Add another condition manually..." : "নিজে অন্য কোনো অবস্থা লিখুন..."}
-        language={language}
-        exclusiveNone
-      />
-
-      <SelectableChipSection
-        title={language === "en" ? "Dietary Restrictions" : "খাদ্যতালিকাগত বিধিনিষেধ"}
-        baseOptions={DIETARY_OPTIONS}
-        selected={dietary}
-        onChange={(next) => {
-          setDietary(next);
-          setSaved(false);
-        }}
-        placeholder={language === "en" ? "Add another restriction manually..." : "নিজে অন্য কোনো বিধিনিষেধ লিখুন..."}
-        language={language}
-      />
-
-      <SelectableChipSection
-        title={language === "en" ? "Food Allergies" : "খাবারে অ্যালার্জি"}
-        baseOptions={ALLERGY_OPTIONS}
-        selected={allergies}
-        onChange={(next) => {
-          setAllergies(next);
-          setSaved(false);
-        }}
-        placeholder={language === "en" ? "Add another allergy manually..." : "নিজে অন্য কোনো অ্যালার্জি লিখুন..."}
-        language={language}
-        exclusiveNone
-      />
-
-      <SelectableChipSection
-        title={language === "en" ? "Food Intolerances" : "খাদ্য অসহিষ্ণুতা"}
-        baseOptions={INTOLERANCE_OPTIONS}
-        selected={intolerances}
-        onChange={(next) => {
-          setIntolerances(next);
-          setSaved(false);
-        }}
-        placeholder={language === "en" ? "Add another intolerance manually..." : "নিজে অন্য কোনো অসহিষ্ণুতা লিখুন..."}
-        language={language}
-        exclusiveNone
-      />
-
-      <PrimaryButton
-        title={language === "en" ? "Save Health Profile" : "স্বাস্থ্য প্রোফাইল সংরক্ষণ করুন"}
-        icon="content-save-outline"
-        onPress={handleSave}
-      />
-
-      {saved ? (
-        <Card style={{ flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: palette.greenSoft }}>
-          <MaterialCommunityIcons name="check-circle" size={20} color={palette.green} />
-          <AppText weight="semibold" style={{ color: palette.green, fontSize: 13 }}>
-            {language === "en" ? "Health profile saved on this device." : "স্বাস্থ্য প্রোফাইল এই ডিভাইসে সংরক্ষিত হয়েছে।"}
-          </AppText>
-        </Card>
-      ) : null}
+      <View style={{ gap: 8 }}>
+        <PrimaryButton title={saved ? (en ? "Saved" : "সংরক্ষিত") : en ? "Save profile" : "প্রোফাইল সংরক্ষণ করুন"} onPress={handleSave} />
+        <AppText style={{ fontSize: 12, lineHeight: 18, color: palette.muted, textAlign: "center" }}>
+          {en
+            ? "Kept on this device and in your account when signed in. Not medical advice."
+            : "এই ডিভাইসে এবং সাইন ইন করলে অ্যাকাউন্টে থাকে। এটি চিকিৎসা পরামর্শ নয়।"}
+        </AppText>
+      </View>
     </Screen>
   );
 }

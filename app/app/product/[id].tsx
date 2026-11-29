@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { IngredientQualityPanel } from "@/components/ingredient-quality-panel";
+import { careFlags, hasCareProfile } from "@/lib/care-match";
 import { Image, Pressable, View } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -315,6 +317,7 @@ export default function ProductDetailScreen() {
     setProductReaction,
     compareIds,
     addToCompare,
+    healthProfile,
   } = useNutriScan();
   const [expandedRows, setExpandedRows] = useState<string[]>([]);
   const [expandedIngredients, setExpandedIngredients] = useState<number[]>([]);
@@ -338,6 +341,7 @@ export default function ProductDetailScreen() {
       </Screen>
     );
   }
+  const careMatches = product.category !== "food" ? careFlags(product.ingredients.map((i) => i.en), healthProfile) : [];
   if (halalMode && !isHalalEligible(product)) {
     return (
       <Screen contentStyle={{ gap: 16 }}>
@@ -417,25 +421,26 @@ export default function ProductDetailScreen() {
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-between",
-        backgroundColor: palette.neutralSoft,
+        borderBottomWidth: 1,
+        borderBottomColor: palette.ink,
         paddingHorizontal: 13,
         paddingVertical: 8,
       }}
     >
       <AppText weight="semibold" style={{ fontSize: 12, color: palette.muted }}>
-        {language === "en" ? "NUTRIENT" : "পুষ্টি উপাদান"}
+        {language === "en" ? "Nutrient" : "পুষ্টি উপাদান"}
       </AppText>
       <AppText weight="semibold" style={{ fontSize: 12, color: palette.muted }}>
         {nutritionTab === "100g"
           ? product.catalog?.nutrition?.basis === "per_100ml"
             ? language === "en"
-              ? "PER 100 ML"
+              ? "Per 100 ml"
               : "প্রতি ১০০ মি.লি."
             : language === "en"
-              ? "PER 100 G"
+              ? "Per 100 g"
               : "প্রতি ১০০ গ্রাম"
           : language === "en"
-            ? "PER SERVING (EST.)"
+            ? "Per serving (est.)"
             : "প্রতি পরিবেশন (আনুমানিক)"}
       </AppText>
     </View>
@@ -459,12 +464,9 @@ export default function ProductDetailScreen() {
             onPress={() => toggleFavorite(product.id)}
             hitSlop={6}
             style={({ pressed }) => ({
-              width: 34,
-              height: 34,
-              borderRadius: 12,
-              backgroundColor: palette.card,
-              borderWidth: 1,
-              borderColor: palette.line,
+              width: 36,
+              height: 36,
+              borderRadius: 8,
               alignItems: "center",
               justifyContent: "center",
               opacity: pressed ? 0.72 : 1,
@@ -491,7 +493,7 @@ export default function ProductDetailScreen() {
           style={{
             width: 128,
             height: 144,
-            borderRadius: 17,
+            borderRadius: 8,
             backgroundColor: palette.photo,
             overflow: "hidden",
             alignItems: "center",
@@ -508,20 +510,12 @@ export default function ProductDetailScreen() {
           <AppText style={{ color: palette.muted, fontSize: 12 }}>
             {productBrand(product, language)}
           </AppText>
-          <AppText weight="semibold" style={{ fontSize: 18, lineHeight: 24 }}>
+          <AppText display weight="semibold" style={{ fontSize: 21, lineHeight: 27 }}>
             {productName(product, language)}
           </AppText>
           <AppText style={{ color: palette.muted, fontSize: 12 }}>
             {product.size[language]}
           </AppText>
-          {product.description ? (
-            <AppText
-              numberOfLines={2}
-              style={{ color: palette.muted, fontSize: 12, lineHeight: 16 }}
-            >
-              {product.description[language]}
-            </AppText>
-          ) : null}
           <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
             <MaterialCommunityIcons
               name="barcode-scan"
@@ -532,14 +526,38 @@ export default function ProductDetailScreen() {
               {product.barcode}
             </AppText>
           </View>
-          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
-            <Pill tone="green">
-              {categoryLabel(product.category, language)}
-            </Pill>
-            <Pill tone="amber">{t(language, "sample")}</Pill>
-          </View>
         </View>
       </Card>
+
+      {product.community ? (
+        <View
+          accessibilityRole="text"
+          style={{
+            flexDirection: "row",
+            gap: 10,
+            alignItems: "flex-start",
+            padding: 12,
+            borderRadius: 10,
+            backgroundColor: product.community === "pending" ? palette.amberSoft : palette.neutralSoft,
+          }}
+        >
+          <MaterialCommunityIcons
+            name={product.community === "pending" ? "clock-outline" : "account-check-outline"}
+            size={18}
+            color={product.community === "pending" ? palette.amberInk : palette.muted}
+            style={{ marginTop: 1 }}
+          />
+          <AppText style={{ flex: 1, fontSize: 13, lineHeight: 19, color: product.community === "pending" ? palette.amberInk : palette.ink }}>
+            {product.community === "pending"
+              ? language === "en"
+                ? "Pending review. Only you can see this product until the NutriScan team checks it against the photos. The score uses the values you entered."
+                : "পর্যালোচনার অপেক্ষায়। NutriScan টিম ছবির সাথে মিলিয়ে না দেখা পর্যন্ত শুধু আপনি এই পণ্যটি দেখতে পাবেন। স্কোর আপনার দেওয়া মান থেকে হিসাব করা।"
+              : language === "en"
+                ? "Added by a NutriScan user and checked by the team against the package photos."
+                : "একজন ব্যবহারকারী যোগ করেছেন, টিম প্যাকেটের ছবির সাথে মিলিয়ে দেখেছে।"}
+          </AppText>
+        </View>
+      ) : null}
 
       {product.category === "food" ? (
         <SecondaryButton
@@ -568,8 +586,6 @@ export default function ProductDetailScreen() {
             flexDirection: "row",
             alignItems: "flex-start",
             gap: 10,
-            backgroundColor: palette.greenSoft,
-            borderColor: palette.line,
           }}
         >
           <MaterialCommunityIcons
@@ -599,7 +615,7 @@ export default function ProductDetailScreen() {
             <ScoreRing score={product.score} size={88} />
             <View style={{ flex: 1, gap: 4 }}>
               <AppText style={{ color: palette.muted, fontSize: 12 }}>
-                {language === "en" ? "NQSS Score" : "NQSS স্কোর"}
+                {language === "en" ? "NQSS score" : "NQSS স্কোর"}
               </AppText>
               <AppText weight="semibold" style={{ fontSize: 18 }}>
                 {scoreCategoryLabel(product.score, language)}
@@ -620,7 +636,7 @@ export default function ProductDetailScreen() {
               borderTopColor: palette.line,
             }}
           >
-            {product.factors.map((factor) => {
+            {product.factors.filter((f) => f.label.en !== "Ingredient quality").map((factor) => {
               const val = factor.value ?? 0;
               const barColor =
                 val >= 75
@@ -649,7 +665,7 @@ export default function ProductDetailScreen() {
                       weight="semibold"
                       style={{ fontSize: 12, color: barColor }}
                     >
-                      {factor.value ?? "—"}
+                      {factor.value ?? "-"}
                     </AppText>
                   </View>
                   <View
@@ -663,7 +679,7 @@ export default function ProductDetailScreen() {
                     <View
                       style={{
                         height: "100%",
-                        width: `${Math.max(4, Math.min(100, val))}%`,
+                        width: factor.value === null ? 0 : `${Math.max(4, Math.min(100, val))}%`,
                         borderRadius: 4,
                         backgroundColor: barColor,
                       }}
@@ -727,7 +743,7 @@ export default function ProductDetailScreen() {
               >
                 {t(language, "methodNote")}
               </AppText>
-              {product.factors.map((factor) => (
+              {product.factors.filter((f) => f.label.en !== "Ingredient quality").map((factor) => (
                 <View key={factor.label.en} style={{ gap: 2 }}>
                   <AppText weight="semibold" style={{ fontSize: 12 }}>
                     {factor.label[language]} · {factor.weight}
@@ -817,7 +833,7 @@ export default function ProductDetailScreen() {
                       {
                         key: "serving",
                         label:
-                          language === "en" ? "Per Serving" : "প্রতি পরিবেশন",
+                          language === "en" ? "Per serving" : "প্রতি পরিবেশন",
                       },
                     ]
                   : []),
@@ -945,7 +961,7 @@ export default function ProductDetailScreen() {
             </View>
           ) : null}
         </>
-      ) : (
+      ) : product.factors.length === 0 ? null : (
         <View style={{ gap: 7 }}>
           <SectionHeading title={t(language, "viewAssessment")} />
           <Card style={{ paddingHorizontal: 13, paddingVertical: 1, gap: 0 }}>
@@ -972,6 +988,40 @@ export default function ProductDetailScreen() {
           </Card>
         </View>
       )}
+
+      {product.category === "food" && product.catalog?.nqss ? (
+        <IngredientQualityPanel nqss={product.catalog.nqss} language={language} />
+      ) : null}
+
+      {product.category !== "food" ? (
+        <View style={{ gap: 10 }}>
+          <SectionHeading title={language === "en" ? "For your profile" : "আপনার প্রোফাইল অনুযায়ী"} />
+          {!hasCareProfile(healthProfile) ? (
+            <Pressable accessibilityRole="button" onPress={() => router.push("/account/health-profile" as any)} style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}>
+              <AppText style={{ fontSize: 14, lineHeight: 20 }}>
+                {language === "en" ? "Add your skin, hair and oral care profile to see which ingredients matter for you. " : "কোন উপাদান আপনার জন্য গুরুত্বপূর্ণ জানতে ত্বক, চুল ও মুখের যত্নের প্রোফাইল যোগ করুন। "}
+                <AppText weight="semibold" style={{ fontSize: 14, color: palette.green }}>
+                  {language === "en" ? "Set up" : "যোগ করুন"}
+                </AppText>
+              </AppText>
+            </Pressable>
+          ) : careMatches.length === 0 ? (
+            <AppText style={{ fontSize: 14, lineHeight: 20 }}>
+              {language === "en" ? "Nothing in the ingredient list matches your sensitivities or preferences." : "উপাদান তালিকায় আপনার সংবেদনশীলতা বা পছন্দের সঙ্গে মেলে এমন কিছু নেই।"}
+            </AppText>
+          ) : (
+            careMatches.map((f) => (
+              <View key={f.key} style={{ flexDirection: "row", gap: 10, paddingVertical: 8, borderTopWidth: 1, borderTopColor: palette.line }}>
+                <MaterialCommunityIcons name="alert-outline" size={18} color={palette.clay} style={{ marginTop: 1 }} />
+                <View style={{ flex: 1, gap: 2 }}>
+                  <AppText weight="semibold" style={{ fontSize: 14 }}>{language === "en" ? f.en : f.bn}</AppText>
+                  <AppText style={{ fontSize: 13, lineHeight: 19, color: palette.muted }}>{f.ingredients.join(", ")}</AppText>
+                </View>
+              </View>
+            ))
+          )}
+        </View>
+      ) : null}
 
       <View style={{ gap: 7 }}>
         <SectionHeading title={t(language, "ingredients")} />
@@ -1063,8 +1113,8 @@ export default function ProductDetailScreen() {
                         }}
                       >
                         {language === "en"
-                          ? "May be an allergen for sensitive individuals — verify the exact pack."
-                          : "সংবেদনশীল ব্যক্তিদের জন্য এটি অ্যালার্জেন হতে পারে — প্যাকেট যাচাই করুন।"}
+                          ? "May be an allergen for sensitive individuals, verify the exact pack."
+                          : "সংবেদনশীল ব্যক্তিদের জন্য এটি অ্যালার্জেন হতে পারে, প্যাকেট যাচাই করুন।"}
                       </AppText>
                     ) : null}
                   </View>
@@ -1223,7 +1273,7 @@ export default function ProductDetailScreen() {
               />
               <AppText weight="medium" style={{ flex: 1, fontSize: 12 }}>
                 {language === "en"
-                  ? "Find Better Alternatives"
+                  ? "Find better alternatives"
                   : "আরও ভালো বিকল্প খুঁজুন"}
               </AppText>
               <MaterialCommunityIcons

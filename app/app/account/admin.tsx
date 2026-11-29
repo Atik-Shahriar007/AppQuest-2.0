@@ -21,6 +21,123 @@ import {
 import { products } from "@/lib/nutriscan-data";
 import { useNutriScan } from "@/lib/nutriscan-state";
 import { trpc } from "@/lib/trpc";
+import { dataFromPayload } from "@/shared/catalog/community";
+import type { NutrientField } from "@/shared/catalog/types";
+
+const FIELDS: [NutrientField, string][] = [
+  ["energy_kcal", "Energy kcal"],
+  ["total_fat_g", "Fat g"],
+  ["saturated_fat_g", "Saturated fat g"],
+  ["trans_fat_g", "Trans fat g"],
+  ["sodium_mg", "Sodium mg"],
+  ["total_carbohydrate_g", "Carbohydrate g"],
+  ["total_sugar_g", "Sugars g"],
+  ["added_sugar_g", "Added sugar g"],
+  ["fibre_g", "Fibre g"],
+  ["protein_g", "Protein g"],
+];
+
+type Contribution = {
+  id: number;
+  name: string;
+  brand: string | null;
+  barcode: string;
+  status: string;
+  payload: Record<string, unknown>;
+};
+
+/**
+ * Photos next to the values they should match. The reviewer fixes any misread value, sees the
+ * score update, then approves: the product goes into the catalog for everyone at once.
+ */
+function ReviewPanel({ contribution: c, onDone }: { contribution: Contribution; onDone: (message: string) => void }) {
+  const palette = usePalette();
+  const original = useMemo(() => dataFromPayload(c.payload), [c.payload]);
+  const [name, setName] = useState(c.name);
+  const [brand, setBrand] = useState(c.brand ?? "");
+  const [values, setValues] = useState<Partial<Record<NutrientField, string>>>(() =>
+    Object.fromEntries(Object.entries(original.values).map(([k, v]) => [k, String(v)])),
+  );
+  const [ingredients, setIngredients] = useState(original.ingredients);
+  const [note, setNote] = useState("");
+  const product = { ...original, ingredients, values: Object.fromEntries(Object.entries(values).filter(([, v]) => v?.trim())) };
+  const preview = trpc.community.preview.useQuery(
+    { name, brand: brand || null, product: { ...product, netQuantity: original.netQuantity ?? null } },
+    { enabled: original.kind === "food", placeholderData: (p) => p },
+  );
+  const review = trpc.community.admin.reviewContribution.useMutation();
+  const input = { minHeight: 38, borderRadius: 8, borderWidth: 1, borderColor: palette.line, backgroundColor: palette.card, paddingHorizontal: 10, color: palette.ink, fontSize: 13 } as const;
+
+  const decide = async (status: "approved" | "rejected") => {
+    try {
+      await review.mutateAsync({
+        id: c.id,
+        status,
+        note: note || undefined,
+        edits: status === "approved" ? { name, brand: brand || null, data: { ingredients, values: product.values } } : undefined,
+      });
+      onDone(status === "approved" ? `${name} is now in the catalog.` : `${name} was rejected.`);
+    } catch {
+      // The error is shown below the buttons.
+    }
+  };
+
+  return (
+    <View style={{ gap: 10 }}>
+      <View style={{ flexDirection: "row", gap: 8 }}>
+        <Photo id={c.id} side="front" />
+        <Photo id={c.id} side="back" />
+      </View>
+      <TextInput value={name} onChangeText={setName} placeholder="Name" placeholderTextColor={palette.muted} style={input} />
+      <TextInput value={brand} onChangeText={setBrand} placeholder="Brand" placeholderTextColor={palette.muted} style={input} />
+      {original.kind === "food" ? (
+        <>
+          <AppText style={{ fontSize: 12, color: palette.muted }}>
+            {`${original.group}, per 100 ${["Cold-Drink", "Juice", "Dairy", "Energy-Drink", "Other-Drink"].includes(original.group) ? "ml" : "g"}${original.fromOcr ? " · read from the photo" : " · typed"}`}
+          </AppText>
+          {FIELDS.map(([f, label]) => (
+            <View key={f} style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+              <AppText style={{ flex: 1, fontSize: 13 }}>{label}</AppText>
+              <TextInput
+                value={values[f] ?? ""}
+                onChangeText={(v) => setValues((cur) => ({ ...cur, [f]: v }))}
+                keyboardType="decimal-pad"
+                placeholder="-"
+                placeholderTextColor={palette.muted}
+                style={[input, { width: 90, textAlign: "right" }]}
+              />
+            </View>
+          ))}
+        </>
+      ) : null}
+      <TextInput value={ingredients} onChangeText={setIngredients} multiline placeholder="Ingredients" placeholderTextColor={palette.muted} style={[input, { minHeight: 70, paddingTop: 8 }]} />
+      {preview.data?.score != null ? (
+        <AppText style={{ fontSize: 13 }}>
+          {`Score with these values: ${Math.round(preview.data.score)} (${preview.data.band})`}
+          {preview.data.benchmark?.peers ? `, #${preview.data.benchmark.rank} of ${preview.data.benchmark.peers + 1} in ${preview.data.benchmark.group}` : ""}
+        </AppText>
+      ) : null}
+      <TextInput value={note} onChangeText={setNote} placeholder="Note to the contributor (optional)" placeholderTextColor={palette.muted} style={input} />
+      <View style={{ flexDirection: "row", gap: 8 }}>
+        <View style={{ flex: 1 }}>
+          <PrimaryButton title={review.isPending ? "..." : "Approve"} icon="check" disabled={review.isPending} onPress={() => void decide("approved")} />
+        </View>
+        <View style={{ flex: 1 }}>
+          <SecondaryButton title="Reject" icon="close" onPress={() => void decide("rejected")} />
+        </View>
+      </View>
+      {review.error ? (
+        <AppText style={{ fontSize: 13, color: palette.clay }}>
+          {review.error.message === "already_in_catalog"
+            ? "This barcode is already in the product database."
+            : review.error.message === "barcode_taken"
+              ? "Another approved submission already has this barcode."
+              : review.error.message}
+        </AppText>
+      ) : null}
+    </View>
+  );
+}
 
 function Photo({ id, side }: { id: number; side: "front" | "back" }) {
   const q = trpc.community.admin.contributionPhoto.useQuery({ id, side });
@@ -42,9 +159,6 @@ export default function AdminScreen() {
   const utils = trpc.useUtils();
 
   const queue = trpc.community.admin.contributions.useQuery({});
-  const review = trpc.community.admin.reviewContribution.useMutation({
-    onSuccess: () => utils.community.admin.contributions.invalidate(),
-  });
   const recalls = trpc.community.admin.recalls.useQuery();
   const createRecall = trpc.community.admin.createRecall.useMutation({
     onSuccess: () => utils.community.admin.recalls.invalidate(),
@@ -54,7 +168,6 @@ export default function AdminScreen() {
   });
 
   const [openId, setOpenId] = useState<number | null>(null);
-  const [note, setNote] = useState("");
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [shortText, setShortText] = useState("");
@@ -125,52 +238,29 @@ export default function AdminScreen() {
           <AppText
             style={{ fontSize: 12, color: palette.muted }}
           >{`${c.brand ?? ""} · ${c.barcode}`}</AppText>
+          {c.preview.score !== null ? (
+            <AppText style={{ fontSize: 13, color: palette.muted }}>
+              {en ? "Score " : "স্কোর "}
+              <AppText weight="semibold" style={{ fontSize: 13 }}>
+                {Math.round(c.preview.score)}
+              </AppText>
+              {c.preview.benchmark?.peers
+                ? en
+                  ? ` · #${c.preview.benchmark.rank} of ${c.preview.benchmark.peers + 1} in ${c.preview.benchmark.group}`
+                  : ` · ${c.preview.benchmark.group}-এ ${c.preview.benchmark.peers + 1}টির মধ্যে #${c.preview.benchmark.rank}`
+                : ""}
+            </AppText>
+          ) : null}
           {openId === c.id ? (
-            <View style={{ gap: 8 }}>
-              <View style={{ flexDirection: "row", gap: 8 }}>
-                <Photo id={c.id} side="front" />
-                <Photo id={c.id} side="back" />
-              </View>
-              <TextInput
-                value={note}
-                onChangeText={setNote}
-                placeholder={
-                  en
-                    ? "Note to the contributor (optional)"
-                    : "অবদানকারীর জন্য নোট (ঐচ্ছিক)"
-                }
-                placeholderTextColor={palette.muted}
-                style={input}
-              />
-              <View style={{ flexDirection: "row", gap: 8 }}>
-                <View style={{ flex: 1 }}>
-                  <PrimaryButton
-                    title={en ? "Approve" : "অনুমোদন"}
-                    icon="check"
-                    onPress={() =>
-                      review.mutate({
-                        id: c.id,
-                        status: "approved",
-                        note: note || undefined,
-                      })
-                    }
-                  />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <SecondaryButton
-                    title={en ? "Reject" : "বাতিল"}
-                    icon="close"
-                    onPress={() =>
-                      review.mutate({
-                        id: c.id,
-                        status: "rejected",
-                        note: note || undefined,
-                      })
-                    }
-                  />
-                </View>
-              </View>
-            </View>
+            <ReviewPanel
+              contribution={c}
+              onDone={(msg) => {
+                setOpenId(null);
+                setMessage(msg);
+                void utils.community.admin.contributions.invalidate();
+                void utils.catalog.community.invalidate();
+              }}
+            />
           ) : null}
         </Card>
       ))}

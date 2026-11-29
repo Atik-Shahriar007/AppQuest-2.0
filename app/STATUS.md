@@ -26,7 +26,42 @@ approval or decision only the team can provide.
 | Reconciliation jobs | Done | Integration test |
 | Deployment kit | Done | Docker image built and health-checked locally |
 
-Tests: `pnpm test` (unit) and with `TEST_DATABASE_URL` set (integration), 62 passing.
+Tests: `pnpm test` (unit) and with `TEST_DATABASE_URL` set (integration), 103 passing.
+
+## 29 Nov changes
+
+- **NQSS v1.1**: new Ingredient Quality component (methodology section 4.9) applied as a 0.8-1.0
+  multiplier, plus score ceilings (section 6.3). All 65 foods recalculated; per-product breakdown in
+  `data/validation-report.md`. Product pages list every additive with its deduction and reason.
+- **Nouri**: answers stream (`POST /api/nouri/stream`, server-sent events) with live status while it
+  searches the catalog; Markdown is rendered (no raw `**`); product cards and follow-up questions
+  come with each answer. Needs migration `0003_nouri_message_data` (`pnpm db:migrate`).
+- **Personal care profile** (Health profile, second tab): skin, oral, hair, ingredient sensitivities
+  and preferences. Personal care product pages flag matching ingredients; Nouri sees the profile.
+- **UI pass** on the shared kit, Home, Discover, Profile, Product and Nouri per the AI-slop review.
+- **Nouri answer quality** (second pass):
+  - DeepSeek V4.1 Flash is now the first model, with the free models as fallback. They take over
+    automatically when credits run out (HTTP 402). Measured cost: about 0.001 USD per answer.
+  - New `rank_products` tool for "most protein", "least sugar" and "fewest additives" questions:
+    one call instead of many searches.
+  - Tools now return per-pack amounts, sugar in teaspoons, low/medium/high levels using UK FSA
+    thresholds, and profile notes (diabetes, blood pressure, allergens, vegetarian).
+    See `server/ai/nouri-facts.ts`.
+  - The model writes the follow-up questions (`[[next]]` line, `shared/nouri-text.ts`).
+  - Product cards match the product names the answer puts in bold.
+  - The doctor line appears only when the user's own message raises a health issue.
+  - `pnpm tsx scripts/nouri-eval.ts [models] [question numbers]` replays 9 test questions.
+- **Community products**: users add a missing product with front and back photos. The label
+  is read by a vision model, the user checks it, sees the score and its rank in the aisle, and
+  sends it for review. It is visible only to the sender until a team member approves it in
+  Team tools (where values can be corrected). Approval adds it to the global catalog at once
+  (`community_products` table, `server/community.ts`). Needs migration `0004_community_products`.
+- **Label reading** now uses Gemini 3.5 Flash Lite first: the free model returned no numbers.
+- **Display font** Fraunces for headings and scores. Language and theme moved from the header
+  to the top of Settings; the header has notifications and a Settings button.
+- **Onboarding** (`app/onboarding.tsx`): welcome with a real score card and a language switch,
+  then how you shop (Child Safe, Halal, goals), health conditions and allergies (optional), account
+  (Google or email, or skip), and a summary that ends on "Scan your first pack".
 
 ## Team steps, in order
 
@@ -40,7 +75,9 @@ Tests: `pnpm test` (unit) and with `TEST_DATABASE_URL` set (integration), 62 pas
    - Authentication -> Email: turn off "Confirm email" for the showcase, or add custom SMTP.
    - Authentication -> Providers -> Google: add a Google OAuth client (optional).
    - Add `nutriscan://auth-callback` and the web URL to the allowed redirect URLs.
-4. **OpenRouter**: buy 10 USD of credits once (free models: 1000 requests/day instead of 50).
+4. **OpenRouter**: buy 10 USD of credits once (free models: 1000 requests/day instead of 50). The
+   current key is capped at 0.25 USD, roughly 200 DeepSeek answers; after that Nouri falls back to
+   the free models. Copy the new model order from `.env.example` into the VPS `.env`.
    Decide `OPENROUTER_DATA_COLLECTION` for production: `deny` (privacy, paid fallback answers)
    or `allow` (free models, users must be told messages may be stored).
 5. **Content review**: ingredient drafts (`shared/catalog/ingredients.draft.json`) and the 30+

@@ -4,6 +4,14 @@ import { z } from "zod";
 import { AlertError, approveRecall, createRecall } from "../alerts";
 import { getProduct } from "../catalog";
 import {
+  checkBarcode,
+  pendingProductsFor,
+  previewContribution,
+  reviewContribution,
+  ReviewError,
+} from "../community";
+import { NUTRIENT_FIELDS } from "../../shared/catalog/community";
+import {
   contributionPhotos,
   contributions,
   profiles,
@@ -20,6 +28,18 @@ const labelValues = z.record(
   z.string().max(40),
   z.union([z.number(), z.string().max(20), z.null()]),
 );
+const kind = z.enum(["food", "personal_care", "home_care"]);
+/** What the user reviewed: aisle, label values per 100 g/ml, ingredients, pack size. */
+const productData = z.object({
+  kind: kind.default("food"),
+  group: z.string().max(40).default("Other-Food"),
+  ingredients: z.string().max(4000).default(""),
+  values: z
+    .partialRecord(z.enum(NUTRIENT_FIELDS as [string, ...string[]]), z.union([z.number(), z.string().max(20), z.null()]))
+    .default({}),
+  netQuantity: z.string().max(40).nullable().optional(),
+});
+const barcodeInput = z.string().regex(/^\d{8,14}$/);
 
 export const communityRouter = router({
   submitContribution: protectedProcedure
@@ -34,6 +54,8 @@ export const communityRouter = router({
         /** True when the values came from label OCR and the user reviewed them. */
         fromOcr: z.boolean().default(false),
         category: z.enum(["food", "personalCare", "household"]).default("food"),
+        /** New shape (replaces category / nutritionPer100 / ingredients when present). */
+        product: productData.optional(),
         /** Front and back package photos, base64 JPEG/PNG/WebP, about 1.5 MB each at most. */
         photos: z
           .array(
@@ -62,7 +84,13 @@ export const communityRouter = router({
           code: "TOO_MANY_REQUESTS",
           message: "Daily contribution limit reached.",
         });
-      const { barcode, name, brand, photos, ...payload } = input;
+      const known = await checkBarcode(ctx.db, input.barcode, ctx.user.id);
+      if (known.state === "in_catalog")
+        throw new TRPCError({ code: "CONFLICT", message: "already_in_catalog" });
+      if (known.state !== "new")
+        throw new TRPCError({ code: "CONFLICT", message: "already_pending" });
+      const { barcode, name, brand, photos, product, ...legacy } = input;
+      const payload = product ? { ...product, fromOcr: input.fromOcr } : legacy;
       return ctx.db.transaction(async (tx) => {
         const [row] = await tx
           .insert(contributions)
@@ -87,6 +115,18 @@ export const communityRouter = router({
         return row;
       });
     }),
+  /** Is this barcode already in the catalog or waiting for review? Asked before taking photos. */
+  checkBarcode: publicProcedure
+    .input(z.object({ code: barcodeInput }))
+    .query(({ ctx, input }) => checkBarcode(ctx.db, input.code, ctx.user?.id ?? null)),
+  /** Score and aisle comparison for values the user is reviewing. Nothing is saved. */
+  preview: publicProcedure
+    .input(z.object({ name: z.string().max(120), brand: z.string().max(80).nullable().default(null), product: productData }))
+    .query(({ input }) =>
+      previewContribution({ id: 0, barcode: "00000000", name: input.name || "New product", brand: input.brand, payload: input.product }),
+    ),
+  /** The user's own submissions still waiting for review, as catalog products. */
+  myPendingProducts: protectedProcedure.query(({ ctx }) => pendingProductsFor(ctx.db, ctx.user.id)),
   myContributions: protectedProcedure.query(({ ctx }) =>
     ctx.db
       .select()
@@ -155,16 +195,17 @@ export const communityRouter = router({
           })
           .default({}),
       )
-      .query(({ ctx, input }) =>
-        ctx.db
+      .query(async ({ ctx, input }) => {
+        const rows = await ctx.db
           .select()
           .from(contributions)
           .where(
             input.status ? eq(contributions.status, input.status) : undefined,
           )
           .orderBy(desc(contributions.createdAt))
-          .limit(100),
-      ),
+          .limit(100);
+        return rows.map((r) => ({ ...r, preview: previewContribution(r) }));
+      }),
     contributionPhoto: adminProcedure
       .input(
         z.object({ id: z.number().int(), side: z.enum(["front", "back"]) }),
@@ -183,26 +224,33 @@ export const communityRouter = router({
           ? { mimeType: p.mimeType, base64: p.data.toString("base64") }
           : null;
       }),
+    /**
+     * Approve (optionally with corrections), reject or mark in review. Approval puts the product
+     * into the global catalog straight away; rejecting an approved one takes it out.
+     */
     reviewContribution: adminProcedure
       .input(
         z.object({
           id: z.number().int(),
           status: z.enum(["in_review", "approved", "rejected"]),
           note: z.string().max(500).optional(),
+          edits: z
+            .object({
+              name: z.string().min(2).max(120).optional(),
+              brand: z.string().max(80).nullable().optional(),
+              data: productData.partial().optional(),
+            })
+            .optional(),
         }),
       )
       .mutation(async ({ ctx, input }) => {
-        const [row] = await ctx.db
-          .update(contributions)
-          .set({
-            status: input.status,
-            reviewerNote: input.note ?? null,
-            updatedAt: new Date(),
-          })
-          .where(eq(contributions.id, input.id))
-          .returning();
-        if (!row) throw new TRPCError({ code: "NOT_FOUND" });
-        return row;
+        try {
+          return await reviewContribution(ctx.db, input, ctx.user.id);
+        } catch (e) {
+          if (e instanceof ReviewError)
+            throw new TRPCError({ code: e.code === "not_found" ? "NOT_FOUND" : "CONFLICT", message: e.code });
+          throw e;
+        }
       }),
     recalls: adminProcedure.query(({ ctx }) =>
       ctx.db.select().from(recalls).orderBy(desc(recalls.createdAt)),

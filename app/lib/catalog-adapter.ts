@@ -58,6 +58,7 @@ const COMPONENT_LABEL: Record<ComponentKey, Localized> = {
   fibre: L("Dietary fibre", "খাদ্যআঁশ"),
   protein: L("Protein", "প্রোটিন"),
   wholeFood: L("Whole-food ingredients", "পূর্ণ খাদ্য উপাদান"),
+  ingredientQuality: L("Ingredient quality", "উপাদানের মান"),
 };
 
 const BAND_LABEL = {
@@ -181,6 +182,10 @@ const METHOD_NOTE: Record<string, Localized> = {
     "Only natural milk sugar, no added sugar listed.",
     "শুধু দুধের প্রাকৃতিক চিনি; যোগ করা চিনি নেই।",
   ),
+  trans_upper_bound_hydrogenated_fat_listed: L(
+    "The label says 0 g trans fat but lists hydrogenated fat, so up to 0.5 g is assumed.",
+    "লেবেলে ০ গ্রাম ট্রান্স ফ্যাট লেখা কিন্তু হাইড্রোজেনেটেড ফ্যাট আছে, তাই সর্বোচ্চ ০.৫ গ্রাম ধরা হয়েছে।",
+  ),
   carbohydrate_upper_bound_sugar_declared_zero: L(
     "The label says 0 g sugar but lists sugar, so carbohydrate is used as an upper estimate.",
     "লেবেলে ০ গ্রাম চিনি লেখা কিন্তু উপাদানে চিনি আছে, তাই শর্করাকে সর্বোচ্চ অনুমান ধরা হয়েছে।",
@@ -254,7 +259,15 @@ function servingAmount(p: CatalogProduct): number | null {
   return m ? Number(m[1]) : null;
 }
 
-function toProduct(p: CatalogProduct): Product {
+/** Approved community products use their front photo, served by the API at `apiBase`. */
+function imageFor(p: CatalogProduct, apiBase?: string) {
+  if (p.community?.status === "approved" && apiBase) {
+    return { uri: `${apiBase}/api/community/photo/${p.community.contributionId}` };
+  }
+  return (p.imageKey && productImages[p.imageKey]) || placeholderImage;
+}
+
+export function toProduct(p: CatalogProduct, opts: { apiBase?: string } = {}): Product {
   const isFood = p.kind === "food";
   const basis =
     p.nutrition?.basis === "per_100ml"
@@ -279,7 +292,8 @@ function toProduct(p: CatalogProduct): Product {
     brand: same(p.brand),
     size: same(p.netQuantity ?? ""),
     description,
-    image: (p.imageKey && productImages[p.imageKey]) || placeholderImage,
+    image: imageFor(p, opts.apiBase),
+    community: p.community?.status,
     ingredients: p.ingredients.map(same),
     ingredientExplanations: p.careIngredients
       ? p.careIngredients.map((i) => same(i.purpose ?? ""))
@@ -359,4 +373,4 @@ function toProduct(p: CatalogProduct): Product {
   };
 }
 
-export const catalogProducts: Product[] = snapshot.products.map(toProduct);
+export const catalogProducts: Product[] = snapshot.products.map((p) => toProduct(p));

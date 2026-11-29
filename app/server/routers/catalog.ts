@@ -1,6 +1,7 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { allProducts, betterAlternatives, catalogVersion, findByBarcode, getProduct, groups, searchProducts } from "../catalog";
+import { allProducts, betterAlternatives, catalogVersion, communityProducts, findByBarcode, getProduct, groups, searchProducts } from "../catalog";
+import { foodGroups } from "../../shared/catalog/build";
 import { gateAdvancedCompare } from "../premium/access";
 import { protectedProcedure, publicProcedure, router } from "../trpc";
 
@@ -8,6 +9,10 @@ const modes = z.object({ halalMode: z.boolean().optional(), childSafeMode: z.boo
 
 export const catalogRouter = router({
   version: publicProcedure.query(() => catalogVersion),
+  /** Approved community products; the app adds them to its bundled catalog. */
+  community: publicProcedure.query(() => communityProducts()),
+  /** Aisles a new food can be filed under. */
+  foodGroups: publicProcedure.query(() => foodGroups()),
   groups: publicProcedure.query(() => groups()),
   list: publicProcedure
     .input(z.object({ group: z.string().optional(), kind: z.enum(["food", "personal_care", "home_care"]).optional() }).default({}))
@@ -39,7 +44,7 @@ export const catalogRouter = router({
       if (products.length < 2) throw new TRPCError({ code: "BAD_REQUEST", message: "Pick at least two products." });
       const gate = await gateAdvancedCompare(ctx.db, ctx.user.id);
       if (!gate.allowed) throw new TRPCError({ code: "FORBIDDEN", message: "premium_required" });
-      const keys = ["freeSugar", "sodium", "saturatedFat", "transFat", "energy", "fibre", "protein", "wholeFood"] as const;
+      const keys = ["freeSugar", "sodium", "saturatedFat", "transFat", "energy", "fibre", "protein", "wholeFood", "ingredientQuality"] as const;
       const rows = keys.map((key) => {
         const cells = products.map((p) => {
           const c = p.nqss?.components.find((x) => x.key === key);

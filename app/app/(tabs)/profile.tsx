@@ -10,7 +10,6 @@ import {
   PremiumBadge,
   Screen,
   SectionHeading,
-  SecondaryButton,
   usePalette,
 } from "@/components/nutriscan-ui";
 import { t } from "@/lib/nutriscan-data";
@@ -44,14 +43,14 @@ function MenuRow({
         flexDirection: "row",
         alignItems: "center",
         gap: 12,
-        paddingVertical: 12,
-        minHeight: 56,
+        paddingVertical: 10,
+        minHeight: 52,
         opacity: pressed && onPress ? 0.82 : 1,
       })}
     >
       <IconTile icon={icon} tone={tone} />
       <View style={{ flex: 1, gap: 2 }}>
-        <AppText weight="semibold" style={{ fontSize: 13 }}>
+        <AppText weight="medium" style={{ fontSize: 15 }}>
           {title}
         </AppText>
         {subtitle ? (
@@ -98,61 +97,26 @@ export default function ProfileHubScreen() {
     .map((part) => part[0]?.toUpperCase() ?? "")
     .join("");
 
-  const quickActions = [
-    {
-      key: "health-profile",
-      icon: "account-heart-outline" as const,
-      tint: palette.greenSoft,
-      iconColor: palette.green,
-      label: t(language, "healthProfile"),
-      onPress: () => router.push("/account/health-profile"),
-    },
-    {
-      key: "nutrition-goals",
-      icon: "target-account" as const,
-      tint: palette.amberSoft,
-      iconColor: palette.amberInk,
-      label: t(language, "nutritionGoals"),
-      onPress: () => router.push("/account/nutrition-goals"),
-    },
-    {
-      key: "favorites",
-      icon: "star-outline" as const,
-      tint: palette.amberSoft,
-      iconColor: palette.amberInk,
-      label: language === "en" ? "Favorites" : "পছন্দের পণ্য",
-      onPress: () => router.push("/(tabs)/history"),
-    },
-    {
-      key: "history",
-      icon: "history" as const,
-      tint: palette.greenSoft,
-      iconColor: palette.green,
-      label: t(language, "history"),
-      onPress: () => router.push("/(tabs)/history"),
-    },
-  ];
-
   return (
     <Screen contentStyle={{ gap: 18 }}>
       <PageHeader title={t(language, "profile")} />
 
-      <Card style={{ gap: 14 }}>
+      <View style={{ gap: 12 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
           <View
             style={{
               width: 60,
               height: 60,
               borderRadius: 30,
-              backgroundColor: palette.greenSoft,
+              backgroundColor: palette.neutralSoft,
               alignItems: "center",
               justifyContent: "center",
             }}
           >
             {initials ? (
-              <AppText
+              <AppText display
                 weight="semibold"
-                style={{ fontSize: 20, color: palette.green }}
+                style={{ fontSize: 20, color: palette.ink }}
               >
                 {initials}
               </AppText>
@@ -185,81 +149,31 @@ export default function ProfileHubScreen() {
             ) : null}
           </View>
         </View>
-        <SecondaryButton
-          title={language === "en" ? "Edit Profile" : "প্রোফাইল সম্পাদনা"}
-          icon="account-edit-outline"
-          onPress={() => router.push("/account/health-profile")}
-          style={{ minHeight: 44 }}
-        />
-        {auth.session ? (
-          <SecondaryButton
-            title={language === "en" ? "Sign out" : "সাইন আউট"}
-            icon="logout"
-            onPress={() => {
-              void auth.signOut();
-            }}
-            style={{ minHeight: 44 }}
-          />
-        ) : (
-          <SecondaryButton
-            title={
-              language === "en"
-                ? "Sign in or create account"
-                : "সাইন ইন বা অ্যাকাউন্ট খুলুন"
-            }
-            icon="login"
-            onPress={() => router.push("/onboarding")}
-            style={{ minHeight: 44 }}
-          />
-        )}
-      </Card>
-
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
-        {quickActions.map((item) => (
-          <Pressable
-            key={item.key}
-            accessibilityRole="button"
-            accessibilityLabel={item.label}
-            onPress={item.onPress}
-            style={({ pressed }) => ({
-              width: "48%",
-              flexGrow: 1,
-              minHeight: 88,
-              borderRadius: 18,
-              padding: 12,
-              backgroundColor: palette.card,
-              borderWidth: 1,
-              borderColor: palette.line,
-              justifyContent: "space-between",
-              opacity: pressed ? 0.86 : 1,
-            })}
-          >
-            <View
-              style={{
-                width: 36,
-                height: 36,
-                borderRadius: 12,
-                backgroundColor: item.tint,
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <MaterialCommunityIcons
-                name={item.icon}
-                size={20}
-                color={item.iconColor}
-              />
-            </View>
-            <AppText weight="semibold" style={{ fontSize: 12 }}>
-              {item.label}
+        <View style={{ flexDirection: "row", gap: 20 }}>
+          <Pressable accessibilityRole="button" onPress={() => router.push("/account/health-profile")} style={({ pressed }) => ({ minHeight: 36, justifyContent: "center", opacity: pressed ? 0.7 : 1 })}>
+            <AppText weight="semibold" style={{ fontSize: 14, color: palette.green }}>
+              {language === "en" ? "Edit profile" : "প্রোফাইল সম্পাদনা"}
             </AppText>
           </Pressable>
-        ))}
+          {auth.session ? (
+            <Pressable accessibilityRole="button" onPress={() => void auth.signOut()} style={({ pressed }) => ({ minHeight: 36, justifyContent: "center", opacity: pressed ? 0.7 : 1 })}>
+              <AppText weight="semibold" style={{ fontSize: 14, color: palette.muted }}>
+                {language === "en" ? "Sign out" : "সাইন আউট"}
+              </AppText>
+            </Pressable>
+          ) : (
+            <Pressable accessibilityRole="button" onPress={() => router.push("/onboarding")} style={({ pressed }) => ({ minHeight: 36, justifyContent: "center", opacity: pressed ? 0.7 : 1 })}>
+              <AppText weight="semibold" style={{ fontSize: 14, color: palette.green }}>
+                {language === "en" ? "Sign in or create account" : "সাইন ইন বা অ্যাকাউন্ট খুলুন"}
+              </AppText>
+            </Pressable>
+          )}
+        </View>
       </View>
 
       <View style={{ gap: 8 }}>
         <SectionHeading
-          title={language === "en" ? "My Health" : "আমার স্বাস্থ্য"}
+          title={language === "en" ? "My health" : "আমার স্বাস্থ্য"}
         />
         <Card style={{ paddingVertical: 4, gap: 0 }}>
           <MenuRow
@@ -267,8 +181,8 @@ export default function ProfileHubScreen() {
             title={t(language, "healthProfile")}
             subtitle={
               language === "en"
-                ? "Conditions, allergies & dietary needs"
-                : "স্বাস্থ্য অবস্থা, অ্যালার্জি ও খাদ্যাভ্যাস"
+                ? "Food, skin, hair and oral care"
+                : "খাদ্য, ত্বক, চুল ও মুখের যত্ন"
             }
             onPress={() => router.push("/account/health-profile")}
           />
@@ -276,22 +190,14 @@ export default function ProfileHubScreen() {
           <MenuRow
             icon="target-account"
             title={t(language, "nutritionGoals")}
-            subtitle={
-              language === "en"
-                ? "Daily nutrition focus"
-                : "দৈনিক পুষ্টির লক্ষ্য"
-            }
+            
             onPress={() => router.push("/account/nutrition-goals")}
           />
           <View style={{ height: 1, backgroundColor: palette.line }} />
           <MenuRow
             icon="food-apple-outline"
             title={t(language, "viewFoodPreferences")}
-            subtitle={
-              language === "en"
-                ? "Foods & ingredients to avoid"
-                : "এড়িয়ে চলার খাবার ও উপাদান"
-            }
+            
             onPress={() => router.push("/account/preferences")}
           />
         </Card>
@@ -299,48 +205,35 @@ export default function ProfileHubScreen() {
 
       <View style={{ gap: 8 }}>
         <SectionHeading
-          title={language === "en" ? "My Stuff" : "আমার তালিকা"}
+          title={language === "en" ? "My stuff" : "আমার তালিকা"}
         />
         <Card style={{ paddingVertical: 4, gap: 0 }}>
           <MenuRow
             icon="star-outline"
             title={language === "en" ? "Favorites" : "পছন্দের পণ্য"}
-            subtitle={language === "en" ? "Saved products" : "সংরক্ষিত পণ্য"}
+            
             onPress={() => router.push("/(tabs)/history")}
           />
           <View style={{ height: 1, backgroundColor: palette.line }} />
           <MenuRow
             icon="history"
             title={t(language, "history")}
-            subtitle={
-              language === "en"
-                ? "Your recent barcode scans"
-                : "আপনার সাম্প্রতিক স্ক্যান"
-            }
+            
             onPress={() => router.push("/(tabs)/history")}
           />
           <View style={{ height: 1, backgroundColor: palette.line }} />
           <MenuRow
             icon="lightbulb-on-outline"
-            title={language === "en" ? "Tips for Me" : "আমার জন্য টিপস"}
-            subtitle={
-              language === "en"
-                ? "Saved & personalized tips"
-                : "সংরক্ষিত ও ব্যক্তিগত টিপস"
-            }
+            title={language === "en" ? "Tips for me" : "আমার জন্য টিপস"}
             onPress={() => router.push("/account/tips")}
           />
           <View style={{ height: 1, backgroundColor: palette.line }} />
           <MenuRow
             icon="calendar-clock-outline"
             title={
-              language === "en" ? "Expiry Reminders" : "মেয়াদের রিমাইন্ডার"
+              language === "en" ? "Expiry reminders" : "মেয়াদের রিমাইন্ডার"
             }
-            subtitle={
-              language === "en"
-                ? "Track product best-before dates"
-                : "পণ্যের মেয়াদ শেষের তারিখ দেখুন"
-            }
+            
             onPress={() => router.push("/account/expiry-reminders")}
           />
         </Card>
@@ -352,11 +245,7 @@ export default function ProfileHubScreen() {
           <MenuRow
             icon="compare-horizontal"
             title={t(language, "compareProducts")}
-            subtitle={
-              language === "en"
-                ? "Compare 2 food products side by side"
-                : "পাশাপাশি ২টি খাবার পণ্য তুলনা করুন"
-            }
+            
             right={
               compareIds.length > 0 ? (
                 <Pill tone="green">{compareIds.length}/2</Pill>
@@ -371,8 +260,8 @@ export default function ProfileHubScreen() {
             title={t(language, "premium")}
             subtitle={
               language === "en"
-                ? "Unlock advanced insights"
-                : "উন্নত বিশ্লেষণ আনলক করুন"
+                ? "BDT 29 a month. More Nouri messages and full comparisons"
+                : "মাসে ২৯ টাকা। আরও নৌরি বার্তা ও পূর্ণ তুলনা"
             }
             onPress={() => router.push("/account/premium")}
           />
@@ -425,21 +314,21 @@ export default function ProfileHubScreen() {
           <MenuRow
             icon="lightbulb-on-outline"
             title={t(language, "openNutriFacts")}
-            subtitle={t(language, "nutriFactsSubtitle")}
+            
             onPress={() => router.push("/(tabs)/nutrifacts")}
           />
           <View style={{ height: 1, backgroundColor: palette.line }} />
           <MenuRow
             icon="podium-gold"
             title={t(language, "community")}
-            subtitle={t(language, "leaderboardBody")}
+            
             onPress={() => router.push("/(tabs)/community")}
           />
           <View style={{ height: 1, backgroundColor: palette.line }} />
           <MenuRow
             icon="camera-plus-outline"
             title={t(language, "contribute")}
-            subtitle={t(language, "contributeTitle")}
+            
             onPress={() => router.push("/(tabs)/contribute")}
           />
         </Card>
@@ -451,23 +340,21 @@ export default function ProfileHubScreen() {
           <MenuRow
             icon="cog-outline"
             title={language === "en" ? "Settings" : "সেটিংস"}
-            subtitle={
-              language === "en" ? "Language, theme & data" : "ভাষা, থিম ও ডেটা"
-            }
+            
             onPress={() => router.push("/account/settings")}
           />
           <View style={{ height: 1, backgroundColor: palette.line }} />
           <MenuRow
             icon="heart-outline"
             title={t(language, "support")}
-            subtitle={t(language, "supportBody")}
+            
             onPress={() => router.push("/(tabs)/support")}
           />
           <View style={{ height: 1, backgroundColor: palette.line }} />
           <MenuRow
             icon="information-outline"
             title={language === "en" ? "About" : "সম্পর্কে"}
-            subtitle="NutriScan 1.0 · Nutrition guide, not medical advice"
+            subtitle={language === "en" ? "A nutrition guide, not medical advice" : "পুষ্টি নির্দেশিকা, চিকিৎসা পরামর্শ নয়"}
             right={<View />}
           />
         </Card>
@@ -481,7 +368,7 @@ export default function ProfileHubScreen() {
           paddingBottom: 8,
         }}
       >
-        NutriScan prototype · v1.0 · Demo only
+        NutriScan · NQSS v1.1
       </AppText>
     </Screen>
   );

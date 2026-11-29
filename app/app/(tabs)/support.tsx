@@ -18,7 +18,7 @@ export default function SupportScreen() {
           <View style={{ width: 46, height: 46, borderRadius: 16, backgroundColor: "rgba(255,255,255,0.14)", alignItems: "center", justifyContent: "center" }}><MaterialCommunityIcons name="heart-outline" size={24} color={palette.white} /></View>
           <Pill tone="amber">{t(language, "voluntary")}</Pill>
         </View>
-        <AppText weight="semibold" style={{ color: palette.white, fontSize: 24, lineHeight: 33 }}>{t(language, "supportTitle")}</AppText>
+        <AppText display weight="semibold" style={{ color: palette.white, fontSize: 24, lineHeight: 33 }}>{t(language, "supportTitle")}</AppText>
         <AppText style={{ color: palette.onGreen, fontSize: 12, lineHeight: 19 }}>{t(language, "supportBody")}</AppText>
       </Card>
       <Card style={{ gap: 12 }}>

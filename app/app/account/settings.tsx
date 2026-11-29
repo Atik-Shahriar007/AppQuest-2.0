@@ -5,7 +5,6 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import {
   AppText,
   Card,
-  DemoNotice,
   PageHeader,
   PrimaryButton,
   Screen,
@@ -50,48 +49,6 @@ export default function SettingsScreen() {
   >(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
-  const optionRow = (
-    label: string,
-    selected: boolean,
-    onPress: () => void,
-    icon: keyof typeof MaterialCommunityIcons.glyphMap,
-  ) => (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ selected }}
-      onPress={onPress}
-      style={({ pressed }) => ({
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 12,
-        paddingVertical: 13,
-        paddingHorizontal: 14,
-        borderRadius: 14,
-        borderWidth: 1,
-        borderColor: selected ? palette.green : palette.line,
-        backgroundColor: selected ? palette.greenSoft : palette.card,
-        opacity: pressed ? 0.85 : 1,
-      })}
-    >
-      <MaterialCommunityIcons
-        name={icon}
-        size={20}
-        color={selected ? palette.green : palette.muted}
-      />
-      <AppText
-        weight={selected ? "semibold" : "medium"}
-        style={{ flex: 1, fontSize: 13 }}
-      >
-        {label}
-      </AppText>
-      <MaterialCommunityIcons
-        name={selected ? "check-circle" : "circle-outline"}
-        size={20}
-        color={selected ? palette.green : palette.muted}
-      />
-    </Pressable>
-  );
-
   const handleConfirm = () => {
     if (confirmAction === "history") {
       clearHistory();
@@ -131,40 +88,28 @@ export default function SettingsScreen() {
         back={() => router.back()}
       />
 
-      <View style={{ gap: 8 }}>
-        <SectionHeading title={language === "en" ? "Language" : "ভাষা"} />
-        <View style={{ gap: 8 }}>
-          {optionRow(
-            "English",
-            language === "en",
-            () => setLanguage("en"),
-            "translate",
-          )}
-          {optionRow(
-            "বাংলা",
-            language === "bn",
-            () => setLanguage("bn"),
-            "translate",
-          )}
-        </View>
-      </View>
-
-      <View style={{ gap: 8 }}>
-        <SectionHeading title={language === "en" ? "Appearance" : "থিম"} />
-        <View style={{ gap: 8 }}>
-          {optionRow(
-            language === "en" ? "Light" : "লাইট",
-            appearance === "light",
-            () => setAppearance("light"),
-            "weather-sunny",
-          )}
-          {optionRow(
-            language === "en" ? "Dark" : "ডার্ক",
-            appearance === "dark",
-            () => setAppearance("dark"),
-            "weather-night",
-          )}
-        </View>
+      {/* First on the screen: the two settings people look for most. */}
+      <View style={{ gap: 4 }}>
+        <SettingSwitch
+          icon="translate"
+          label={language === "en" ? "Language" : "ভাষা"}
+          options={[
+            { value: "en", label: "English" },
+            { value: "bn", label: "বাংলা" },
+          ]}
+          value={language}
+          onChange={(v) => setLanguage(v as "en" | "bn")}
+        />
+        <SettingSwitch
+          icon={appearance === "dark" ? "weather-night" : "weather-sunny"}
+          label={language === "en" ? "Appearance" : "থিম"}
+          options={[
+            { value: "light", label: language === "en" ? "Light" : "লাইট" },
+            { value: "dark", label: language === "en" ? "Dark" : "ডার্ক" },
+          ]}
+          value={appearance}
+          onChange={(v) => setAppearance(v as "light" | "dark")}
+        />
       </View>
 
       <View style={{ gap: 8 }}>
@@ -359,7 +304,7 @@ export default function SettingsScreen() {
             style={{ flexDirection: "row", justifyContent: "space-between" }}
           >
             <AppText style={{ color: palette.muted, fontSize: 12 }}>
-              {language === "en" ? "App Version" : "অ্যাপ সংস্করণ"}
+              {language === "en" ? "App version" : "অ্যাপ সংস্করণ"}
             </AppText>
             <AppText weight="semibold" style={{ fontSize: 12 }}>
               NutriScan 1.0 (AppQuest 2.0 build)
@@ -370,7 +315,7 @@ export default function SettingsScreen() {
             style={{ flexDirection: "row", justifyContent: "space-between" }}
           >
             <AppText style={{ color: palette.muted, fontSize: 12 }}>
-              {language === "en" ? "Build Note" : "বিল্ড নোট"}
+              {language === "en" ? "Build note" : "বিল্ড নোট"}
             </AppText>
             <AppText weight="semibold" style={{ fontSize: 12 }}>
               {language === "en"
@@ -391,8 +336,62 @@ export default function SettingsScreen() {
           </View>
         </Card>
       </View>
-
-      <DemoNotice />
     </Screen>
+  );
+}
+
+function SettingSwitch({
+  icon,
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  icon: keyof typeof MaterialCommunityIcons.glyphMap;
+  label: string;
+  options: { value: string; label: string }[];
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  const palette = usePalette();
+  return (
+    <View
+      style={{
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 12,
+        paddingVertical: 12,
+        borderBottomWidth: 1,
+        borderBottomColor: palette.line,
+      }}
+    >
+      <MaterialCommunityIcons name={icon} size={20} color={palette.muted} />
+      <AppText weight="medium" style={{ flex: 1, fontSize: 15 }}>
+        {label}
+      </AppText>
+      <View
+        accessibilityRole="radiogroup"
+        accessibilityLabel={label}
+        style={{ flexDirection: "row", borderRadius: 8, borderWidth: 1, borderColor: palette.line, overflow: "hidden" }}
+      >
+        {options.map((o) => {
+          const on = o.value === value;
+          return (
+            <Pressable
+              key={o.value}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: on }}
+              accessibilityLabel={o.label}
+              onPress={() => onChange(o.value)}
+              style={{ minWidth: 72, minHeight: 36, paddingHorizontal: 12, alignItems: "center", justifyContent: "center", backgroundColor: on ? palette.ink : "transparent" }}
+            >
+              <AppText weight="medium" style={{ fontSize: 14, color: on ? palette.paper : palette.ink }}>
+                {o.label}
+              </AppText>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
   );
 }

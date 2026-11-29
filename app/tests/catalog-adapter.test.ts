@@ -64,3 +64,43 @@ describe("catalog adapter", async () => {
     expect(p.gradeLabel?.en).toContain("(estimated)");
   });
 });
+
+describe("community products in the app", async () => {
+  const { toProduct, catalogProducts } = await import("../lib/catalog-adapter");
+  const data = await import("../lib/nutriscan-data");
+  const { productFromContribution } = await import("../shared/catalog/community");
+  const make = (barcode: string, status: "approved" | "pending") =>
+    productFromContribution({
+      id: 42,
+      barcode,
+      name: "Test Guava Drink",
+      brand: "Test Foods",
+      status,
+      data: { kind: "food", group: "Juice", ingredients: "Water, sugar, guava", values: { total_sugar_g: "12", sodium_mg: "10", energy_kcal: "50" } },
+    });
+
+  it("uses the API photo for approved products and marks the status", () => {
+    const approved = toProduct(make("8941100000017", "approved"), { apiBase: "http://api.test" });
+    expect(approved.community).toBe("approved");
+    expect(approved.image).toEqual({ uri: "http://api.test/api/community/photo/42" });
+    expect(approved.score).toEqual(expect.any(Number));
+    const pending = toProduct(make("8941100000024", "pending"), { apiBase: "http://api.test" });
+    expect(pending.community).toBe("pending");
+    expect(pending.image).not.toEqual(expect.objectContaining({ uri: expect.any(String) }));
+  });
+
+  it("adds community products to the shared list, replaces them on update and never shadows a bundled barcode", () => {
+    const base = catalogProducts.length;
+    const p = toProduct(make("8941100000017", "approved"));
+    data.setCommunityProducts([p]);
+    expect(data.products.length).toBe(base + 1);
+    expect(data.productById(p.id)?.name.en).toBe("Test Guava Drink");
+    expect(data.productByBarcode("8941100000017")?.id).toBe(p.id);
+
+    const clash = toProduct({ ...make(catalogProducts[0].barcode, "approved"), id: "community-clash" });
+    data.setCommunityProducts([clash]);
+    expect(data.products.length).toBe(base);
+    expect(data.productById(p.id)).toBeUndefined();
+    data.setCommunityProducts([]);
+  });
+});

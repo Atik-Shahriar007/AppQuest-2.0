@@ -33,6 +33,7 @@ const base = (over: Partial<NqssInput>): NqssInput => ({
   fibreG: d(0),
   proteinG: d(0),
   wholeFood: { level: "none", points: 0, matched: [], provenance: "declared" },
+  ingredientQuality: null,
   ...over,
 });
 
@@ -152,6 +153,7 @@ describe("bands and rules", () => {
       fibreG: null,
       proteinG: d(3),
       wholeFood: null,
+      ingredientQuality: null,
     });
     expect(r.status).toBe("withheld");
     expect(r.score).toBeNull();

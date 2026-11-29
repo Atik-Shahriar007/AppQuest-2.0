@@ -164,20 +164,20 @@ export default function ExpiryRemindersScreen() {
   return (
     <Screen contentStyle={{ gap: 16 }}>
       <PageHeader
-        title={language === "en" ? "Expiry Reminders" : "মেয়াদের রিমাইন্ডার"}
+        title={language === "en" ? "Expiry reminders" : "মেয়াদের রিমাইন্ডার"}
         back={() => router.back()}
       />
 
       <Card style={{ gap: 12 }}>
         <SectionHeading
-          title={language === "en" ? "Add Reminder" : "রিমাইন্ডার যোগ করুন"}
+          title={language === "en" ? "Add reminder" : "রিমাইন্ডার যোগ করুন"}
         />
         <View style={{ gap: 6 }}>
           <AppText
             weight="medium"
             style={{ fontSize: 12, color: palette.muted }}
           >
-            {language === "en" ? "Product Name" : "পণ্যের নাম"}
+            {language === "en" ? "Product name" : "পণ্যের নাম"}
           </AppText>
           <TextInput
             value={productName}
@@ -248,14 +248,14 @@ export default function ExpiryRemindersScreen() {
         ) : null}
 
         <PrimaryButton
-          title={language === "en" ? "Add Reminder" : "রিমাইন্ডার যোগ করুন"}
+          title={language === "en" ? "Add reminder" : "রিমাইন্ডার যোগ করুন"}
           icon="calendar-plus"
           onPress={handleAdd}
         />
       </Card>
 
       <SectionHeading
-        title={language === "en" ? "Your Reminders" : "আপনার রিমাইন্ডারসমূহ"}
+        title={language === "en" ? "Your reminders" : "আপনার রিমাইন্ডারসমূহ"}
       />
 
       {expiryReminders.length === 0 ? (
@@ -291,7 +291,7 @@ export default function ExpiryRemindersScreen() {
                         tone: "amber",
                         label:
                           language === "en"
-                            ? "Expiring Soon"
+                            ? "Expiring soon"
                             : "শীঘ্রই মেয়াদ শেষ",
                       }
                     : diff === 0
@@ -299,7 +299,7 @@ export default function ExpiryRemindersScreen() {
                           tone: "amber",
                           label:
                             language === "en"
-                              ? "Expires Today"
+                              ? "Expires today"
                               : "আজ মেয়াদ শেষ",
                         }
                       : {

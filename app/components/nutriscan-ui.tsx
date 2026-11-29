@@ -24,6 +24,9 @@ import {
 } from "@/lib/nutriscan-data";
 import type { Language, Localized, Product } from "@/lib/nutriscan-data";
 import { useNutriScan } from "@/lib/nutriscan-state";
+import { useRouter } from "expo-router";
+import { useAuth } from "@/lib/auth";
+import { trpc } from "@/lib/trpc";
 
 const nutriScanMark = require("../assets/images/nutriscan-mark.png");
 
@@ -106,24 +109,24 @@ const createStyles = (colors: Palette) =>
       maxWidth: 520,
       alignSelf: "center",
       paddingHorizontal: 20,
-      paddingTop: 12,
+      paddingTop: 8,
       paddingBottom: 32,
-      gap: 20,
+      gap: 16,
     },
     staticContent: {
       width: "100%",
       maxWidth: 520,
       alignSelf: "center",
       paddingHorizontal: 20,
-      paddingTop: 12,
+      paddingTop: 8,
       paddingBottom: 32,
     },
-    header: { gap: 16 },
+    header: { gap: 12 },
     brandRow: { flexDirection: "row", alignItems: "center", gap: 8 },
     brandMark: {
-      height: 40,
-      width: 40,
-      borderRadius: 12,
+      height: 32,
+      width: 32,
+      borderRadius: 8,
       backgroundColor: colors.brandMark,
       alignItems: "center",
       justifyContent: "center",
@@ -131,17 +134,14 @@ const createStyles = (colors: Palette) =>
     },
     brandImage: {
       position: "absolute",
-      width: 40,
-      height: 40,
-      borderRadius: 12,
+      width: 32,
+      height: 32,
+      borderRadius: 8,
     },
     backButton: {
       width: 36,
       height: 36,
-      borderRadius: 10,
-      backgroundColor: colors.card,
-      borderWidth: 1,
-      borderColor: colors.line,
+      borderRadius: 8,
       alignItems: "center",
       justifyContent: "center",
     },
@@ -159,10 +159,7 @@ const createStyles = (colors: Palette) =>
     smallHeaderButton: {
       width: 36,
       height: 36,
-      borderRadius: 10,
-      backgroundColor: colors.card,
-      borderWidth: 1,
-      borderColor: colors.line,
+      borderRadius: 8,
       alignItems: "center",
       justifyContent: "center",
     },
@@ -170,27 +167,30 @@ const createStyles = (colors: Palette) =>
       minWidth: 40,
       height: 36,
       paddingHorizontal: 8,
-      borderRadius: 10,
-      backgroundColor: colors.card,
-      borderWidth: 1,
-      borderColor: colors.line,
+      borderRadius: 8,
       alignItems: "center",
       justifyContent: "center",
     },
-    pageHeading: { gap: 4, marginTop: 4 },
+    pageHeading: { gap: 4, marginTop: 0 },
     pageTitle: {
-      fontSize: 28,
-      lineHeight: 32,
+      fontSize: 24,
+      lineHeight: 30,
       letterSpacing: 0,
       color: colors.ink,
     },
     pageSubtitle: { color: colors.muted, fontSize: 13, lineHeight: 20 },
-    sectionHeading: { flexDirection: "row", alignItems: "center", gap: 12 },
+    // Signature: the heavy rule of a printed nutrition-facts panel marks each section.
+    sectionHeading: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 12,
+      borderTopWidth: 3,
+      borderTopColor: colors.ink,
+      paddingTop: 8,
+    },
     card: {
-      borderWidth: 1,
-      borderColor: colors.line,
       backgroundColor: colors.card,
-      borderRadius: 16,
+      borderRadius: 10,
       padding: 16,
       gap: 12,
     },
@@ -198,13 +198,13 @@ const createStyles = (colors: Palette) =>
       alignSelf: "flex-start",
       flexDirection: "row",
       alignItems: "center",
-      paddingHorizontal: 10,
-      paddingVertical: 4,
-      borderRadius: 100,
+      paddingHorizontal: 6,
+      paddingVertical: 2,
+      borderRadius: 4,
     },
     primaryButton: {
       minHeight: 48,
-      borderRadius: 10,
+      borderRadius: 8,
       backgroundColor: colors.green,
       flexDirection: "row",
       alignItems: "center",
@@ -214,7 +214,7 @@ const createStyles = (colors: Palette) =>
     },
     secondaryButton: {
       minHeight: 44,
-      borderRadius: 10,
+      borderRadius: 8,
       borderWidth: 1,
       borderColor: colors.line,
       backgroundColor: colors.card,
@@ -233,26 +233,28 @@ const createStyles = (colors: Palette) =>
       borderTopColor: colors.line,
     },
     productPhotoFrame: {
-      width: 60,
-      height: 60,
-      borderRadius: 12,
+      width: 56,
+      height: 56,
+      borderRadius: 6,
       alignItems: "center",
       justifyContent: "center",
       overflow: "hidden",
     },
-    productPhoto: { width: 52, height: 52 },
+    productPhoto: { width: 50, height: 50 },
     demoNotice: {
       flexDirection: "row",
       alignItems: "flex-start",
-      gap: 8,
-      padding: 12,
+      gap: 10,
+      paddingHorizontal: 14,
+      paddingVertical: 11,
       borderRadius: 12,
-      backgroundColor: colors.amberSoft,
+      borderWidth: 1,
+      borderColor: colors.line,
+      backgroundColor: colors.card,
     },
     iconTile: {
-      width: 40,
-      height: 40,
-      borderRadius: 12,
+      width: 24,
+      height: 24,
       alignItems: "center",
       justifyContent: "center",
     },
@@ -285,19 +287,34 @@ export const fontFamily = (
         : "NotoSansBengali_400Regular";
 };
 
+/**
+ * Display face for headlines and big figures: Fraunces, a warm serif that reads like the printed
+ * name on a pack. Bangla has no Fraunces glyphs, so it keeps Noto Sans Bengali, one step bolder.
+ */
+export const displayFamily = (language: Language, weight: "regular" | "medium" | "semibold" | "bold" = "semibold") =>
+  language === "bn" ? "NotoSansBengali_700Bold" : weight === "bold" ? "Fraunces_700Bold" : "Fraunces_600SemiBold";
+
 export function AppText({
   children,
   style,
   weight = "regular",
+  display = false,
   ...props
-}: TextProps & { weight?: "regular" | "medium" | "semibold" | "bold" }) {
+}: TextProps & {
+  weight?: "regular" | "medium" | "semibold" | "bold";
+  /** Headline or big number: uses the display face. */
+  display?: boolean;
+}) {
   const { language } = useNutriScan();
   const colors = usePalette();
   return (
     <Text
       {...props}
       style={[
-        { color: colors.ink, fontFamily: fontFamily(language, weight) },
+        {
+          color: colors.ink,
+          fontFamily: display ? displayFamily(language, weight) : fontFamily(language, weight),
+        },
         style,
       ]}
     >
@@ -336,6 +353,50 @@ export function Screen({
   );
 }
 
+/**
+ * Top-right of every main screen: notifications and settings. Language and theme live at the
+ * top of Settings, one tap away.
+ */
+function HeaderActions() {
+  const { language } = useNutriScan();
+  const colors = usePalette();
+  const router = useRouter();
+  const auth = useAuth();
+  const notifications = trpc.me.notifications.useQuery(undefined, { enabled: Boolean(auth.session), staleTime: 60_000, refetchInterval: 60_000 });
+  const unread = (notifications.data ?? []).filter((n) => !n.readAt).length;
+  const en = language === "en";
+  const button = (
+    icon: keyof typeof MaterialCommunityIcons.glyphMap,
+    label: string,
+    onPress: () => void,
+    dot = false,
+  ) => (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      hitSlop={4}
+      style={({ pressed }) => ({ width: 40, height: 40, alignItems: "center", justifyContent: "center", opacity: pressed ? 0.7 : 1 })}
+    >
+      <MaterialCommunityIcons name={icon} size={22} color={colors.ink} />
+      {dot ? (
+        <View style={{ position: "absolute", top: 9, right: 9, width: 8, height: 8, borderRadius: 4, backgroundColor: colors.clay, borderWidth: 1.5, borderColor: colors.paper }} />
+      ) : null}
+    </Pressable>
+  );
+  return (
+    <View style={{ flexDirection: "row", marginRight: -8 }}>
+      {button(
+        "bell-outline",
+        unread ? (en ? `Notifications, ${unread} unread` : `বিজ্ঞপ্তি, ${unread}টি না পড়া`) : en ? "Notifications" : "বিজ্ঞপ্তি",
+        () => router.push("/account/notifications" as never),
+        unread > 0,
+      )}
+      {button("cog-outline", en ? "Settings, language and theme" : "সেটিংস, ভাষা ও থিম", () => router.push("/account/settings"))}
+    </View>
+  );
+}
+
 export function PageHeader({
   title,
   subtitle,
@@ -347,16 +408,28 @@ export function PageHeader({
   right?: React.ReactNode;
   back?: () => void;
 }) {
-  const { language, setLanguage, appearance, setAppearance } = useNutriScan();
+  const { language } = useNutriScan();
   const colors = usePalette();
   const styles = useUiStyles();
-  const nextAppearance = appearance === "dark" ? "light" : "dark";
-  const themeLabel =
-    language === "en"
-      ? `Switch to ${nextAppearance} mode`
-      : nextAppearance === "dark"
-        ? "ডার্ক মোড চালু করুন"
-        : "লাইট মোড চালু করুন";
+  if (back) {
+    return (
+      <View style={[styles.brandRow, { marginLeft: -8, minHeight: 44 }]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={language === "en" ? "Go back" : "ফিরে যান"}
+          onPress={back}
+          hitSlop={6}
+          style={({ pressed }) => [styles.backButton, { opacity: pressed ? 0.72 : 1 }]}
+        >
+          <MaterialCommunityIcons name="arrow-left" size={20} color={colors.ink} />
+        </Pressable>
+        <AppText display weight="semibold" numberOfLines={1} style={{ flex: 1, fontSize: 20, lineHeight: 26 }}>
+          {title}
+        </AppText>
+        {right}
+      </View>
+    );
+  }
   return (
     <View style={styles.header}>
       <View style={styles.brandRow}>
@@ -386,59 +459,17 @@ export function PageHeader({
           />
         </View>
         <View style={{ flex: 1, minWidth: 44 }}>
-          <AppText weight="semibold" style={{ fontSize: 18 }}>
+          <AppText weight="semibold" style={{ fontSize: 17 }}>
             {t(language, "brand")}
           </AppText>
-          <AppText style={{ color: colors.muted, fontSize: 12 }}>
-            {t(language, "tagline")}
-          </AppText>
         </View>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={
-            language === "en" ? "Switch language" : "ভাষা পরিবর্তন করুন"
-          }
-          onPress={() => setLanguage(language === "en" ? "bn" : "en")}
-          hitSlop={6}
-          style={({ pressed }) => [
-            styles.languageToggle,
-            { opacity: pressed ? 0.72 : 1 },
-          ]}
-        >
-          <AppText
-            weight="semibold"
-            style={{ fontSize: 12, color: colors.green }}
-          >
-            {language === "en" ? "বাংলা" : "EN"}
-          </AppText>
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={themeLabel}
-          accessibilityState={{ selected: appearance === "dark" }}
-          onPress={() => setAppearance(nextAppearance)}
-          hitSlop={6}
-          style={({ pressed }) => [
-            styles.smallHeaderButton,
-            { opacity: pressed ? 0.72 : 1 },
-          ]}
-        >
-          <MaterialCommunityIcons
-            name={appearance === "dark" ? "weather-sunny" : "weather-night"}
-            size={18}
-            color={colors.green}
-          />
-        </Pressable>
-        {right}
+        {right ?? <HeaderActions />}
       </View>
       {title ? (
         <View style={styles.pageHeading}>
-          <AppText weight="semibold" style={styles.pageTitle}>
+          <AppText display weight="semibold" style={styles.pageTitle}>
             {title}
           </AppText>
-          {subtitle ? (
-            <AppText style={styles.pageSubtitle}>{subtitle}</AppText>
-          ) : null}
         </View>
       ) : null}
     </View>
@@ -458,7 +489,7 @@ export function SectionHeading({
   const styles = useUiStyles();
   return (
     <View style={styles.sectionHeading}>
-      <AppText weight="semibold" style={{ fontSize: 16, flex: 1 }}>
+      <AppText display weight="semibold" style={{ fontSize: 18, lineHeight: 24, flex: 1 }}>
         {title}
       </AppText>
       {action && onAction ? (
@@ -621,12 +652,7 @@ export function ProductRow({
   const { language } = useNutriScan();
   const colors = usePalette();
   const styles = useUiStyles();
-  const tint =
-    product.category === "food"
-      ? colors.greenSoft
-      : product.category === "personalCare"
-        ? colors.amberSoft
-        : colors.claySoft;
+  const tint = colors.photo;
   return (
     <Pressable
       accessibilityRole="button"
@@ -669,25 +695,26 @@ export function ProductRow({
 }
 
 export function DemoNotice({ children }: { children?: React.ReactNode }) {
-  const { language } = useNutriScan();
   const colors = usePalette();
   const styles = useUiStyles();
+  if (!children) return null;
   return (
     <View style={styles.demoNotice}>
       <MaterialCommunityIcons
         name="information-outline"
         size={16}
-        color={colors.amberInk}
+        color={colors.muted}
+        style={{ marginTop: 1 }}
       />
       <AppText
         style={{
           flex: 1,
-          color: colors.amberInk,
+          color: colors.muted,
           fontSize: 12,
-          lineHeight: 16,
+          lineHeight: 18,
         }}
       >
-        {children ?? t(language, "demoNote")}
+        {children}
       </AppText>
     </View>
   );
@@ -708,15 +735,9 @@ export function IconTile({
       : tone === "clay"
         ? colors.clay
         : colors.green;
-  const backgroundColor =
-    tone === "amber"
-      ? colors.amberSoft
-      : tone === "clay"
-        ? colors.claySoft
-        : colors.greenSoft;
   return (
-    <View style={[styles.iconTile, { backgroundColor }]}>
-      <MaterialCommunityIcons name={icon} size={21} color={color} />
+    <View style={styles.iconTile}>
+      <MaterialCommunityIcons name={icon} size={20} color={color} />
     </View>
   );
 }
@@ -745,12 +766,12 @@ export function ChipSelect({
             onPress={() => onToggle(option.value)}
             style={({ pressed }) => ({
               minHeight: 36,
-              borderRadius: 100,
+              borderRadius: 6,
               paddingVertical: 8,
-              paddingHorizontal: 14,
+              paddingHorizontal: 12,
               borderWidth: 1,
               borderColor: isSelected ? colors.green : colors.line,
-              backgroundColor: isSelected ? colors.green : colors.card,
+              backgroundColor: isSelected ? colors.greenSoft : colors.card,
               alignItems: "center",
               justifyContent: "center",
               opacity: pressed ? 0.84 : 1,
@@ -759,8 +780,8 @@ export function ChipSelect({
             <AppText
               weight={isSelected ? "semibold" : "medium"}
               style={{
-                fontSize: 12,
-                color: isSelected ? colors.onGreen : colors.ink,
+                fontSize: 13,
+                color: isSelected ? colors.green : colors.ink,
               }}
             >
               {option.label[language]}
@@ -796,10 +817,9 @@ export function ToggleCard({
         flexDirection: "row",
         alignItems: "center",
         gap: 12,
-        backgroundColor: value ? activeBg : colors.card,
       }}
     >
-      <IconTile icon={icon} tone={tone} />
+      <MaterialCommunityIcons name={icon} size={20} color={value ? activeColor : colors.muted} />
       <View style={{ flex: 1, gap: 4 }}>
         <AppText weight="semibold" style={{ fontSize: 14 }}>
           {title}
@@ -855,7 +875,7 @@ export function ScoreRing({
           backgroundColor: colors.card,
         }}
       >
-        <AppText
+        <AppText display
           weight="semibold"
           style={{
             fontSize: Math.round(size * 0.28),
@@ -902,8 +922,8 @@ export function TabSwitcher({
       style={{
         flexDirection: "row",
         backgroundColor: colors.neutralSoft,
-        borderRadius: 12,
-        padding: 4,
+        borderRadius: 8,
+        padding: 3,
         gap: 4,
       }}
     >
@@ -918,8 +938,8 @@ export function TabSwitcher({
             style={({ pressed }) => [
               {
                 flex: 1,
-                minHeight: 40,
-                borderRadius: 8,
+                minHeight: 38,
+                borderRadius: 6,
                 alignItems: "center",
                 justifyContent: "center",
                 paddingHorizontal: 12,
@@ -972,18 +992,7 @@ export function EmptyState({
         gap: 12,
       }}
     >
-      <View
-        style={{
-          width: 48,
-          height: 48,
-          borderRadius: 24,
-          backgroundColor: colors.greenSoft,
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <MaterialCommunityIcons name={icon} size={24} color={colors.green} />
-      </View>
+      <MaterialCommunityIcons name={icon} size={28} color={colors.muted} />
       <AppText weight="semibold" style={{ fontSize: 14, textAlign: "center" }}>
         {title}
       </AppText>

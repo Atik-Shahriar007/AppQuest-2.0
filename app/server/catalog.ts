@@ -6,9 +6,39 @@ import snapshotJson from "../shared/catalog/catalog.snapshot.json";
 import type { CatalogProduct, CatalogSnapshot } from "../shared/catalog/types";
 
 const snapshot = snapshotJson as unknown as CatalogSnapshot;
-const products = snapshot.products;
-const byId = new Map(products.map((p) => [p.id, p]));
-const byBarcode = new Map(products.filter((p) => p.barcode).map((p) => [p.barcode, p]));
+const base = snapshot.products;
+// Approved community products are layered on top of the snapshot (setCommunityProducts).
+let products: CatalogProduct[] = base;
+let byId = new Map(products.map((p) => [p.id, p]));
+let byBarcode = new Map(products.filter((p) => p.barcode).map((p) => [p.barcode, p]));
+
+/**
+ * Replace the approved community products. A barcode already in the product database always
+ * wins, so a community record can never change a reviewed catalog product.
+ */
+export function setCommunityProducts(list: CatalogProduct[]) {
+  const extra = list.filter((p) => !findInBaseCatalog(p.barcode));
+  products = [...base, ...extra];
+  byId = new Map(products.map((p) => [p.id, p]));
+  byBarcode = new Map(products.filter((p) => p.barcode).map((p) => [p.barcode, p]));
+}
+
+export function communityProducts(): CatalogProduct[] {
+  return products.filter((p) => p.community);
+}
+
+/** Exact barcode, tolerating a missing or extra leading zero (UPC-A vs EAN-13). */
+function lookup<T>(m: Map<string, T>, raw: string): T | undefined {
+  const code = raw.replace(/\D/g, "");
+  if (!code) return undefined;
+  return m.get(code) ?? m.get(`0${code}`) ?? (code.startsWith("0") ? m.get(code.slice(1)) : undefined);
+}
+const baseByBarcode = new Map(base.filter((p) => p.barcode).map((p) => [p.barcode, p]));
+
+/** A product from the fixed product database with this barcode (community products excluded). */
+export function findInBaseCatalog(raw: string): CatalogProduct | undefined {
+  return lookup(baseByBarcode, raw);
+}
 
 export const catalogVersion = {
   generatedAt: snapshot.generatedAt,
@@ -24,11 +54,8 @@ export function getProduct(id: string): CatalogProduct | undefined {
   return byId.get(id);
 }
 
-/** Exact barcode, tolerating a missing or extra leading zero (UPC-A vs EAN-13). */
 export function findByBarcode(raw: string): CatalogProduct | undefined {
-  const code = raw.replace(/\D/g, "");
-  if (!code) return undefined;
-  return byBarcode.get(code) ?? byBarcode.get(`0${code}`) ?? (code.startsWith("0") ? byBarcode.get(code.slice(1)) : undefined);
+  return lookup(byBarcode, raw);
 }
 
 export type Modes = { halalMode?: boolean; childSafeMode?: boolean };

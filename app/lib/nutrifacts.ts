@@ -15,7 +15,7 @@ const whoSugars = "WHO · Sugars intake guideline";
 export const dailyTips: SourcedFact[] = [
   {
     title: { en: "Build meals around variety", bn: "খাবারে বৈচিত্র্য রাখুন" },
-    body: { en: "A balanced diet includes a variety of foods, including vegetables, fruits, legumes, nuts and whole grains. Needs vary by age and health.", bn: "সুষম খাদ্যে নানা ধরনের খাবার থাকে—যেমন শাকসবজি, ফল, ডাল, বাদাম ও পূর্ণশস্য। বয়স ও স্বাস্থ্যের সঙ্গে প্রয়োজন বদলায়।" },
+    body: { en: "A balanced diet includes a variety of foods, including vegetables, fruits, legumes, nuts and whole grains. Needs vary by age and health.", bn: "সুষম খাদ্যে নানা ধরনের খাবার থাকে, যেমন শাকসবজি, ফল, ডাল, বাদাম ও পূর্ণশস্য। বয়স ও স্বাস্থ্যের সঙ্গে প্রয়োজন বদলায়।" },
     sourceTitle: whoHealthyDiet,
     sourceUrl: healthyDietUrl,
   },
@@ -27,7 +27,7 @@ export const dailyTips: SourcedFact[] = [
   },
   {
     title: { en: "Notice free sugars", bn: "মুক্ত শর্করার দিকে খেয়াল রাখুন" },
-    body: { en: "Sugars in fruit juice, honey and syrups count as free sugars. Check both ingredients and the nutrition panel when comparing packaged drinks.", bn: "ফলের রস, মধু ও সিরাপের শর্করা মুক্ত শর্করার মধ্যে পড়ে। প্যাকেটের পানীয় তুলনা করলে উপাদান ও পুষ্টি—দুই লেবেলই দেখুন।" },
+    body: { en: "Sugars in fruit juice, honey and syrups count as free sugars. Check both ingredients and the nutrition panel when comparing packaged drinks.", bn: "ফলের রস, মধু ও সিরাপের শর্করা মুক্ত শর্করার মধ্যে পড়ে। প্যাকেটের পানীয় তুলনা করলে উপাদান ও পুষ্টি, দুই লেবেলই দেখুন।" },
     sourceTitle: whoHealthyDiet,
     sourceUrl: healthyDietUrl,
   },

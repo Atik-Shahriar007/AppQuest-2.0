@@ -2,7 +2,8 @@ import { TRPCError } from "@trpc/server";
 import { and, count, desc, eq, gte } from "drizzle-orm";
 import { z } from "zod";
 import { AiUnavailableError } from "../ai/client";
-import { chat } from "../ai/nouri";
+import { chat, type NouriEvent } from "../ai/nouri";
+import type { Db } from "../db/client";
 import { previewScore, readLabel } from "../ai/ocr";
 import { aiUsage, nouriConversations, nouriMessages, userMemories } from "../db/schema";
 import { gateNouriMessage, getAccess, startOfDhakaDay } from "../premium/access";
@@ -34,29 +35,36 @@ async function usedToday(ctx: { db: import("../db/client").Db; user: { id: strin
   return Number(row?.n ?? 0);
 }
 
+export const sendInput = z.object({
+  conversationId: z.string().uuid().optional(),
+  message: z.string().trim().min(1).max(1500),
+  deep: z.boolean().default(false),
+  productId: z.string().max(80).optional(),
+});
+
+/** Limits and Premium checks, then the answer. Shared by the tRPC call and the streaming route. */
+export async function sendNouri(
+  db: Db,
+  userId: string,
+  input: z.infer<typeof sendInput>,
+  emit?: (e: NouriEvent) => void,
+) {
+  const ctx = { db, user: { id: userId } };
+  if (input.deep) {
+    const access = await getAccess(db, userId);
+    if (!access.premium) throw new TRPCError({ code: "FORBIDDEN", message: "premium_required" });
+    if ((await usedToday(ctx, "nouri_message", "deep")) >= DEEP_PER_DAY) {
+      throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "deep_limit" });
+    }
+  }
+  const gate = await gateNouriMessage(db, userId);
+  if (!gate.allowed) throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "daily_limit" });
+  const reply = await chat(db, userId, input, emit).catch(aiError);
+  return { ...reply, usedPass: gate.usedPass };
+}
+
 export const nouriRouter = router({
-  send: protectedProcedure
-    .input(
-      z.object({
-        conversationId: z.string().uuid().optional(),
-        message: z.string().trim().min(1).max(1500),
-        deep: z.boolean().default(false),
-        productId: z.string().max(80).optional(),
-      }),
-    )
-    .mutation(async ({ ctx, input }) => {
-      if (input.deep) {
-        const access = await getAccess(ctx.db, ctx.user.id);
-        if (!access.premium) throw new TRPCError({ code: "FORBIDDEN", message: "premium_required" });
-        if ((await usedToday(ctx, "nouri_message", "deep")) >= DEEP_PER_DAY) {
-          throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "deep_limit" });
-        }
-      }
-      const gate = await gateNouriMessage(ctx.db, ctx.user.id);
-      if (!gate.allowed) throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "daily_limit" });
-      const reply = await chat(ctx.db, ctx.user.id, input).catch(aiError);
-      return { ...reply, usedPass: gate.usedPass };
-    }),
+  send: protectedProcedure.input(sendInput).mutation(({ ctx, input }) => sendNouri(ctx.db, ctx.user.id, input)),
 
   conversations: protectedProcedure.query(({ ctx }) =>
     ctx.db

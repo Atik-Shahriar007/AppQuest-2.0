@@ -32,6 +32,7 @@ import {
   productName,
   products,
   t,
+  useCatalogVersion,
 } from "@/lib/nutriscan-data";
 import type { Product } from "@/lib/nutriscan-data";
 import {
@@ -254,13 +255,16 @@ export default function CompareProductsScreen() {
   const [pickingSlot, setPickingSlot] = useState<0 | 1 | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
+  const catalogVersion = useCatalogVersion();
   const foodCatalog = useMemo(() => {
     const foodOnly = products.filter((p) => p.category === "food");
     return filterProductsByChildSafe(
       filterProductsByHalal(foodOnly, halalMode),
       childSafeMode,
     );
-  }, [halalMode, childSafeMode]);
+    // catalogVersion: community products arrive after the first render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [halalMode, childSafeMode, catalogVersion]);
 
   const filteredCatalog = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -367,10 +371,10 @@ export default function CompareProductsScreen() {
     const slotTitle =
       pickingSlot === 0
         ? language === "en"
-          ? "Select Product A"
+          ? "Select product A"
           : "পণ্য ক নির্বাচন করুন"
         : language === "en"
-          ? "Select Product B"
+          ? "Select product B"
           : "পণ্য খ নির্বাচন করুন";
 
     return (
@@ -637,10 +641,10 @@ export default function CompareProductsScreen() {
               action={{
                 label: !productA
                   ? language === "en"
-                    ? "Choose Product A"
+                    ? "Choose product A"
                     : "পণ্য ক বাছুন"
                   : language === "en"
-                    ? "Choose Product B"
+                    ? "Choose product B"
                     : "পণ্য খ বাছুন",
                 onPress: () => setPickingSlot(!productA ? 0 : 1),
               }}
@@ -652,7 +656,7 @@ export default function CompareProductsScreen() {
               <SectionHeading
                 title={
                   language === "en"
-                    ? "Quick Compare Ideas"
+                    ? "Quick compare ideas"
                     : "দ্রুত তুলনার উদাহরণ"
                 }
               />
@@ -685,8 +689,8 @@ export default function CompareProductsScreen() {
                       </AppText>
                       <AppText style={{ fontSize: 12, color: palette.muted }}>
                         {language === "en"
-                          ? `NQSS ${pairA.score ?? "—"} vs ${pairB.score ?? "—"}`
-                          : `NQSS ${pairA.score ?? "—"} বনাম ${pairB.score ?? "—"}`}
+                          ? `NQSS ${pairA.score ?? "-"} vs ${pairB.score ?? "-"}`
+                          : `NQSS ${pairA.score ?? "-"} বনাম ${pairB.score ?? "-"}`}
                       </AppText>
                     </View>
                     <MaterialCommunityIcons
@@ -707,7 +711,7 @@ export default function CompareProductsScreen() {
             <SectionHeading
               title={
                 language === "en"
-                  ? "NQSS Score Comparison"
+                  ? "NQSS score Comparison"
                   : "NQSS স্কোরের তুলনা"
               }
               action={
@@ -768,7 +772,7 @@ export default function CompareProductsScreen() {
                             size={11}
                             color={palette.green}
                           />{" "}
-                          {language === "en" ? "Higher Score" : "বেশি স্কোর"}
+                          {language === "en" ? "Higher score" : "বেশি স্কোর"}
                         </Pill>
                       ) : null}
                     </View>
@@ -787,7 +791,7 @@ export default function CompareProductsScreen() {
                 >
                   <AppText weight="semibold" style={{ fontSize: 12 }}>
                     {language === "en"
-                      ? "NQSS Weighted Breakdown"
+                      ? "NQSS weighted breakdown"
                       : "NQSS ওজনভিত্তিক বিভাজন"}
                   </AppText>
                   {factorRows.map((factor) => {
@@ -825,7 +829,7 @@ export default function CompareProductsScreen() {
                                     : palette.ink,
                               }}
                             >
-                              {factor.scoreA ?? "—"}
+                              {factor.scoreA ?? "-"}
                             </AppText>
                             {" vs "}
                             <AppText
@@ -838,7 +842,7 @@ export default function CompareProductsScreen() {
                                     : palette.ink,
                               }}
                             >
-                              {factor.scoreB ?? "—"}
+                              {factor.scoreB ?? "-"}
                             </AppText>
                           </AppText>
                         </View>
@@ -956,7 +960,7 @@ export default function CompareProductsScreen() {
             <View style={{ gap: 8 }}>
               <SectionHeading
                 title={
-                  language === "en" ? "Comparison Summary" : "তুলনার সারাংশ"
+                  language === "en" ? "Comparison summary" : "তুলনার সারাংশ"
                 }
               />
               <Card
@@ -1314,7 +1318,7 @@ export default function CompareProductsScreen() {
               <SectionHeading
                 title={
                   language === "en"
-                    ? "Ingredients & Additives"
+                    ? "Ingredients & additives"
                     : "উপাদান ও অ্যাডিটিভ তুলনা"
                 }
               />
@@ -1473,7 +1477,7 @@ export default function CompareProductsScreen() {
           <View style={{ gap: 10 }}>
             <View style={{ flexDirection: "row", gap: 8 }}>
               <SecondaryButton
-                title={language === "en" ? "View Product A" : "পণ্য ক দেখুন"}
+                title={language === "en" ? "View product A" : "পণ্য ক দেখুন"}
                 onPress={() =>
                   router.push({
                     pathname: "/product/[id]",
@@ -1483,7 +1487,7 @@ export default function CompareProductsScreen() {
                 style={{ flex: 1 }}
               />
               <SecondaryButton
-                title={language === "en" ? "View Product B" : "পণ্য খ দেখুন"}
+                title={language === "en" ? "View product B" : "পণ্য খ দেখুন"}
                 onPress={() =>
                   router.push({
                     pathname: "/product/[id]",
@@ -1496,7 +1500,7 @@ export default function CompareProductsScreen() {
             <SecondaryButton
               title={
                 language === "en"
-                  ? "Explore Ingredient Explainer"
+                  ? "Explore ingredient explainer"
                   : "উপাদান ব্যাখ্যা দেখুন"
               }
               icon="flask-outline"

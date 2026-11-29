@@ -166,6 +166,30 @@ export const contributionPhotos = pgTable(
   ],
 );
 
+/**
+ * Community products a team member approved: they join the global catalog. Holds the reviewed
+ * label data, not a built product, so scores are always rebuilt with the current engine.
+ * One row per barcode; the contribution keeps the photos and history.
+ */
+export const communityProducts = pgTable(
+  "community_products",
+  {
+    id: serial("id").primaryKey(),
+    contributionId: integer("contribution_id").notNull(),
+    barcode: text("barcode").notNull(),
+    name: text("name").notNull(),
+    brand: text("brand"),
+    data: jsonb("data").$type<Record<string, unknown>>().notNull(),
+    approvedBy: uuid("approved_by").notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    uniqueIndex("community_products_barcode_uq").on(t.barcode),
+    uniqueIndex("community_products_contribution_uq").on(t.contributionId),
+  ],
+);
+
 // ---------- Nouri ----------
 
 export const nouriConversations = pgTable(
@@ -195,6 +219,8 @@ export const nouriMessages = pgTable(
     role: text("role").notNull(), // user | assistant
     /** Plain text shown in the UI. Tool calls are not stored. */
     text: text("text").notNull(),
+    /** Assistant extras: product card ids and follow-up questions. */
+    data: jsonb("data").$type<{ products?: string[]; followups?: string[] }>().notNull().default({}),
     createdAt: createdAt(),
   },
   (t) => [index("nouri_msg_conv_idx").on(t.conversationId, t.id)],

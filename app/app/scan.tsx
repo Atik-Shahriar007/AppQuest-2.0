@@ -348,21 +348,21 @@ export default function ScanScreen() {
 
   const ocrFieldDefs: { key: keyof OcrNutritionValues; label: string }[] = [
     { key: "energy", label: language === "en" ? "Energy" : "শক্তি" },
-    { key: "totalFat", label: language === "en" ? "Total Fat" : "মোট চর্বি" },
+    { key: "totalFat", label: language === "en" ? "Total fat" : "মোট চর্বি" },
     {
       key: "saturatedFat",
-      label: language === "en" ? "Saturated Fat" : "সম্পৃক্ত চর্বি",
+      label: language === "en" ? "Saturated fat" : "সম্পৃক্ত চর্বি",
     },
     { key: "sodium", label: language === "en" ? "Sodium" : "সোডিয়াম" },
     {
       key: "totalCarb",
-      label: language === "en" ? "Total Carb" : "মোট শর্করা",
+      label: language === "en" ? "Total carb" : "মোট শর্করা",
     },
     {
       key: "transFat",
-      label: language === "en" ? "Trans Fat" : "ট্রান্স ফ্যাট",
+      label: language === "en" ? "Trans fat" : "ট্রান্স ফ্যাট",
     },
-    { key: "sugars", label: language === "en" ? "Total Sugars" : "মোট চিনি" },
+    { key: "sugars", label: language === "en" ? "Total sugars" : "মোট চিনি" },
     { key: "fibre", label: language === "en" ? "Fibre" : "আঁশ" },
     { key: "protein", label: language === "en" ? "Protein" : "প্রোটিন" },
   ];
@@ -378,7 +378,7 @@ export default function ScanScreen() {
           { key: "barcode", label: language === "en" ? "Barcode" : "বারকোড" },
           {
             key: "ocr",
-            label: language === "en" ? "Nutrition Label" : "পুষ্টি তালিকা",
+            label: language === "en" ? "Nutrition label" : "পুষ্টি তালিকা",
           },
         ]}
         activeKey={scanTab}
@@ -906,7 +906,7 @@ export default function ScanScreen() {
           {ocrStatus === "idle" ? (
             <PrimaryButton
               title={
-                language === "en" ? "Capture Label" : "লেবেল ক্যাপচার করুন"
+                language === "en" ? "Capture label" : "লেবেল ক্যাপচার করুন"
               }
               icon="camera-outline"
               onPress={() => void handleCaptureLabel()}
@@ -951,7 +951,7 @@ export default function ScanScreen() {
               >
                 <AppText weight="semibold" style={{ fontSize: 14 }}>
                   {language === "en"
-                    ? "Extracted Nutrition Values"
+                    ? "Extracted nutrition values"
                     : "প্রাপ্ত পুষ্টিমান"}
                 </AppText>
                 <Pill tone="green">
@@ -1013,7 +1013,7 @@ export default function ScanScreen() {
               <PrimaryButton
                 title={
                   language === "en"
-                    ? "Save & View Score"
+                    ? "Save & view score"
                     : "সংরক্ষণ ও স্কোর দেখুন"
                 }
                 icon="check-circle-outline"
@@ -1021,7 +1021,7 @@ export default function ScanScreen() {
               />
               <SecondaryButton
                 title={
-                  language === "en" ? "Scan Another" : "আরেকটি স্ক্যান করুন"
+                  language === "en" ? "Scan another" : "আরেকটি স্ক্যান করুন"
                 }
                 icon="refresh"
                 onPress={handleResetOcr}
@@ -1063,7 +1063,7 @@ export default function ScanScreen() {
               />
               <AppText weight="semibold" style={{ fontSize: 16, flex: 1 }}>
                 {language === "en"
-                  ? "Estimated NQSS Score"
+                  ? "Estimated NQSS score"
                   : "আনুমানিক NQSS স্কোর"}
               </AppText>
             </View>
@@ -1085,14 +1085,14 @@ export default function ScanScreen() {
                   : "ভালো পুষ্টি ভারসাম্য"
                 : estimatedScore >= 40
                   ? language === "en"
-                    ? "Moderate — watch sugar/sodium"
-                    : "মাঝারি — চিনি/সোডিয়াম লক্ষ্য রাখুন"
+                    ? "Moderate: watch sugar/sodium"
+                    : "মাঝারি, চিনি/সোডিয়াম লক্ষ্য রাখুন"
                   : language === "en"
-                    ? "Low — high sugar or sodium"
-                    : "কম — অতিরিক্ত চিনি বা সোডিয়াম"}
+                    ? "Low: high sugar or sodium"
+                    : "কম, অতিরিক্ত চিনি বা সোডিয়াম"}
             </Pill>
             <PrimaryButton
-              title={language === "en" ? "Scan Another" : "আরেকটি স্ক্যান করুন"}
+              title={language === "en" ? "Scan another" : "আরেকটি স্ক্যান করুন"}
               icon="refresh"
               onPress={handleResetOcr}
             />

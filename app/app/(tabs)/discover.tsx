@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { scoreTone } from "@/lib/nutrition-utils";
 import { Image, Pressable, ScrollView, TextInput, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -7,7 +6,6 @@ import {
   AppText,
   Card,
   PageHeader,
-  Pill,
   Screen,
   SectionHeading,
   SecondaryButton,
@@ -22,6 +20,7 @@ import {
   productBrand,
   productName,
   t,
+  useCatalogVersion,
 } from "@/lib/nutriscan-data";
 import type { Category } from "@/lib/nutriscan-data";
 import { useNutriScan } from "@/lib/nutriscan-state";
@@ -57,6 +56,7 @@ export default function DiscoverScreen() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (params.category) setCategory(categoryFromParam(params.category));
   }, [params.category]);
+  const catalogVersion = useCatalogVersion();
   const visibleProducts = useMemo(
     () =>
       filterProductsByChildSafe(
@@ -70,7 +70,9 @@ export default function DiscoverScreen() {
           (!query.trim() || words.includes(query.trim().toLocaleLowerCase()))
         );
       }),
-    [category, childSafeMode, halalMode, query],
+    // catalogVersion: community products arrive after the first render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [category, childSafeMode, halalMode, query, catalogVersion],
   );
 
   return (
@@ -101,8 +103,8 @@ export default function DiscoverScreen() {
               style={{ color: palette.amberInk, fontSize: 12, lineHeight: 17 }}
             >
               {language === "en"
-                ? "Child Safe Mode is ON — products scoring below 60 are hidden"
-                : "শিশু-নিরাপদ মোড চালু — ৬০-এর নিচে স্কোর করা পণ্য লুকানো আছে"}
+                ? "Child Safe Mode is ON, products scoring below 60 are hidden"
+                : "শিশু-নিরাপদ মোড চালু, ৬০-এর নিচে স্কোর করা পণ্য লুকানো আছে"}
             </AppText>
           </View>
           <Pressable
@@ -136,7 +138,7 @@ export default function DiscoverScreen() {
       <View
         style={{
           height: 48,
-          borderRadius: 15,
+          borderRadius: 8,
           backgroundColor: palette.card,
           borderWidth: 1,
           borderColor: palette.line,
@@ -167,7 +169,7 @@ export default function DiscoverScreen() {
             flex: 1,
             color: palette.ink,
             fontFamily: fontFamily(language),
-            fontSize: 12,
+            fontSize: 14,
             paddingVertical: 8,
           }}
         />
@@ -210,12 +212,12 @@ export default function DiscoverScreen() {
               onPress={() => setCategory(item)}
               style={({ pressed }) => [
                 {
-                  minHeight: 44,
-                  borderRadius: 100,
+                  minHeight: 40,
+                  borderRadius: 8,
                   borderWidth: 1,
-                  borderColor: active ? palette.green : palette.line,
-                  backgroundColor: active ? palette.green : palette.card,
-                  paddingHorizontal: 14,
+                  borderColor: active ? palette.ink : palette.line,
+                  backgroundColor: active ? palette.ink : "transparent",
+                  paddingHorizontal: 12,
                   alignItems: "center",
                   justifyContent: "center",
                   opacity: pressed ? 0.76 : 1,
@@ -223,10 +225,10 @@ export default function DiscoverScreen() {
               ]}
             >
               <AppText
-                weight="semibold"
+                weight="medium"
                 style={{
-                  color: active ? palette.white : palette.ink,
-                  fontSize: 12,
+                  color: active ? palette.paper : palette.ink,
+                  fontSize: 13,
                 }}
               >
                 {t(language, filterKey(item))}
@@ -252,9 +254,9 @@ export default function DiscoverScreen() {
                 : categoryLabel(category, language)
           }
         />
-        <Pill tone="neutral">
-          {visibleProducts.length} {t(language, "resultCount")}
-        </Pill>
+        <AppText style={{ fontSize: 13, color: palette.muted, fontVariant: ["tabular-nums"], paddingTop: 11 }}>
+          {visibleProducts.length}
+        </AppText>
       </View>
 
       {visibleProducts.length ? (
@@ -285,11 +287,9 @@ export default function DiscoverScreen() {
               style={({ pressed }) => [
                 {
                   width: "48.5%",
-                  borderRadius: 19,
+                  borderRadius: 10,
                   overflow: "hidden",
                   backgroundColor: palette.card,
-                  borderWidth: 1,
-                  borderColor: palette.line,
                   opacity: pressed ? 0.88 : 1,
                 },
               ]}
@@ -304,15 +304,10 @@ export default function DiscoverScreen() {
                 <Image
                   source={product.image}
                   resizeMode="contain"
-                  style={{ width: "100%", height: 142, borderRadius: 14 }}
+                  style={{ width: "100%", height: 132 }}
                 />
-                <View style={{ position: "absolute", left: 12, top: 12 }}>
-                  <Pill tone="neutral">
-                    {categoryLabel(product.category, language)}
-                  </Pill>
-                </View>
               </View>
-              <View style={{ padding: 12, gap: 5 }}>
+              <View style={{ padding: 12, gap: 4 }}>
                 <AppText
                   style={{ color: palette.muted, fontSize: 12, lineHeight: 16 }}
                 >
@@ -321,7 +316,7 @@ export default function DiscoverScreen() {
                 <AppText
                   weight="semibold"
                   numberOfLines={2}
-                  style={{ minHeight: 36, fontSize: 12, lineHeight: 18 }}
+                  style={{ minHeight: 38, fontSize: 14, lineHeight: 19 }}
                 >
                   {productName(product, language)}
                 </AppText>
@@ -337,17 +332,19 @@ export default function DiscoverScreen() {
                   }}
                 >
                   {product.score !== undefined ? (
-                    <Pill tone={scoreTone(product.score)}>
-                      {product.score} · {t(language, "sample")}
-                    </Pill>
+                    <AppText display
+                      weight="semibold"
+                      style={{
+                        fontSize: 18,
+                        fontVariant: ["tabular-nums"],
+                        color: product.score >= 60 ? palette.green : product.score >= 40 ? palette.amberInk : palette.clay,
+                      }}
+                    >
+                      {product.score}
+                    </AppText>
                   ) : (
-                    <Pill tone="neutral">{t(language, "noGrade")}</Pill>
+                    <AppText style={{ fontSize: 12, color: palette.muted }}>{t(language, "noGrade")}</AppText>
                   )}
-                  <MaterialCommunityIcons
-                    name="arrow-up-right"
-                    size={16}
-                    color={palette.green}
-                  />
                 </View>
               </View>
             </Pressable>
@@ -394,32 +391,9 @@ export default function DiscoverScreen() {
         </Card>
       )}
 
-      <SectionHeading title={t(language, "aboutThisSample")} />
-      <Card
-        style={{
-          flexDirection: "row",
-          alignItems: "flex-start",
-          gap: 10,
-          backgroundColor: palette.amberSoft,
-          borderColor: palette.line,
-        }}
-      >
-        <MaterialCommunityIcons
-          name="information-outline"
-          size={18}
-          color={palette.amberInk}
-        />
-        <AppText
-          style={{
-            flex: 1,
-            color: palette.amberInk,
-            fontSize: 12,
-            lineHeight: 17,
-          }}
-        >
-          {t(language, "demoProductCaveat")}
-        </AppText>
-      </Card>
+      <AppText style={{ fontSize: 12, lineHeight: 18, color: palette.muted }}>
+        {t(language, "demoProductCaveat")}
+      </AppText>
     </Screen>
   );
 }

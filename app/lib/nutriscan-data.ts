@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import type { ImageSourcePropType } from "react-native";
 import type { CatalogProduct } from "../shared/catalog/types";
 import { catalogProducts } from "./catalog-adapter";
@@ -62,13 +63,37 @@ export type Product = {
   }[];
   halalEvidence?: HalalEvidence;
   reactionCounts: { likes: number; dislikes: number };
+  /** Added by a user: "approved" is in the catalog, "pending" is only visible to its submitter. */
+  community?: "approved" | "pending";
   /** Full real record: nutrients with provenance, NQSS breakdown, labels. */
   catalog?: CatalogProduct;
 };
 
 const sample = (en: string, bn: string): Localized => ({ en, bn });
 
-export const products: Product[] = catalogProducts;
+/**
+ * Every product the app knows: the bundled catalog plus community products. Community entries
+ * are swapped in place (setCommunityProducts), so modules holding this array see them.
+ */
+export const products: Product[] = [...catalogProducts];
+
+let catalogVersion = 0;
+const listeners = new Set<() => void>();
+export function setCommunityProducts(list: Product[]) {
+  const bundled = new Set(catalogProducts.map((p) => p.barcode));
+  const extra = list.filter((p) => !bundled.has(p.barcode));
+  products.splice(catalogProducts.length, products.length, ...extra);
+  catalogVersion++;
+  listeners.forEach((l) => l());
+}
+/** Changes whenever community products change; add it to memo dependencies over `products`. */
+export function useCatalogVersion(): number {
+  return useSyncExternalStore(
+    (l) => (listeners.add(l), () => listeners.delete(l)),
+    () => catalogVersion,
+    () => catalogVersion,
+  );
+}
 
 export const productById = (id: string | undefined) =>
   products.find((product) => product.id === id);
@@ -129,10 +154,10 @@ const copy = {
   brand: sample("NutriScan", "নিউট্রিস্ক্যান"),
   tagline: sample("Bangladesh label guide", "বাংলাদেশি লেবেল গাইড"),
   prototypeStatus: sample("Bangladesh · packaged food guide", "বাংলাদেশ · প্যাকেটজাত খাবারের গাইড"),
-  homeTitle: sample("Know What You Eat", "আপনি কী খান, জেনে নিন"),
+  homeTitle: sample("Know what you eat", "আপনি কী খান, জেনে নিন"),
   homeSubtitle: sample(
-    "Scan local products, then explore what the label does—and doesn’t—tell you.",
-    "স্থানীয় পণ্য স্ক্যান করুন, তারপর লেবেল কী বলে—আর কী বলে না—দেখুন।",
+    "Scan local products, then explore what the label does, and doesn’t, tell you.",
+    "স্থানীয় পণ্য স্ক্যান করুন, তারপর লেবেল কী বলে, আর কী বলে না, দেখুন।",
   ),
   scan: sample("Scan", "স্ক্যান"),
   discover: sample("Discover", "আবিষ্কার"),
@@ -157,7 +182,7 @@ const copy = {
   sampleCatalog: sample("Explore the catalog", "ক্যাটালগ দেখুন"),
   demoNote: sample("Estimated score", "আনুমানিক স্কোর"),
   demoProductCaveat: sample(
-    "Some values on this product are estimated because the label does not show them. The score is a nutrition indicator, not medical advice. Check the current pack before deciding.",
+    "Scores come from label data, and some values are estimated where the label is silent. A nutrition indicator, not medical advice.",
     "লেবেলে না থাকায় এই পণ্যের কিছু মান অনুমান করা হয়েছে। স্কোরটি পুষ্টির নির্দেশক, চিকিৎসা-পরামর্শ নয়। সিদ্ধান্তের আগে বর্তমান প্যাকেট দেখুন।",
   ),
   viewDetails: sample("View details", "বিস্তারিত দেখুন"),
@@ -173,8 +198,8 @@ const copy = {
     "এই স্কোর কীভাবে হিসাব করা হয়",
   ),
   methodNote: sample(
-    "Scored with NutriScan’s NQSS v1.0 rules from the label, per 100 g or 100 ml. Values marked (est.) are estimated. It is a nutrition indicator, not medical advice or an official assessment.",
-    "লেবেলের তথ্য থেকে প্রতি ১০০ গ্রাম বা ১০০ মি.লি. ভিত্তিতে নিউট্রিস্ক্যানের NQSS v1.0 নিয়মে হিসাব করা। (আনুমানিক) চিহ্নিত মান অনুমান করা। এটি পুষ্টির নির্দেশক, চিকিৎসা-পরামর্শ বা সরকারি মূল্যায়ন নয়।",
+    "NQSS v1.1: nutrients per 100 g or 100 ml, adjusted for additives in the ingredient list. Values marked (est.) are estimated. A nutrition indicator, not medical advice.",
+    "NQSS v1.1: প্রতি ১০০ গ্রাম বা ১০০ মি.লি.-এর পুষ্টি উপাদান, উপাদান তালিকার অ্যাডিটিভ অনুযায়ী সমন্বিত। (আনুমানিক) চিহ্নিত মান অনুমান করা। এটি পুষ্টির নির্দেশক, চিকিৎসা-পরামর্শ নয়।",
   ),
   halal: sample("Halal evidence", "হালাল তথ্য"),
   bstI: sample("BSTI evidence", "BSTI তথ্য"),
@@ -240,8 +265,8 @@ const copy = {
   ),
   leaderboardTitle: sample("Helpful shelf scouts", "সহায়ক পণ্য-তথ্যদাতারা"),
   leaderboardBody: sample(
-    "Demo names and points only—not a live community list. Points never influence product grades or verification.",
-    "ডেমো নাম ও পয়েন্ট—লাইভ কমিউনিটি তালিকা নয়। পয়েন্ট কখনো পণ্যের গ্রেড বা যাচাইকে প্রভাবিত করে না।",
+    "Demo names and points only, not a live community list. Points never influence product grades or verification.",
+    "ডেমো নাম ও পয়েন্ট, লাইভ কমিউনিটি তালিকা নয়। পয়েন্ট কখনো পণ্যের গ্রেড বা যাচাইকে প্রভাবিত করে না।",
   ),
   yourPoints: sample("Your accepted points", "আপনার গৃহীত পয়েন্ট"),
   demoBoard: sample("Demo leaderboard", "ডেমো লিডারবোর্ড"),
@@ -290,7 +315,7 @@ const copy = {
   ),
   unknownBarcodeBody: sample(
     "No product match was found. That does not mean the product is unsafe or safe.",
-    "পণ্যের কোনো মিল পাওয়া যায়নি। এর মানে পণ্যটি নিরাপদ বা অনিরাপদ—কোনোটিই নয়।",
+    "পণ্যের কোনো মিল পাওয়া যায়নি। এর মানে পণ্যটি নিরাপদ বা অনিরাপদ, কোনোটিই নয়।",
   ),
   chooseDemo: sample(
     "Or browse the product catalog",
@@ -364,7 +389,7 @@ const copy = {
     "Save a product from its detail page.",
     "পণ্যের বিবরণ থেকে সেটি পছন্দের তালিকায় রাখুন।",
   ),
-  openProfile: sample("My Profile", "আমার প্রোফাইল"),
+  openProfile: sample("My profile", "আমার প্রোফাইল"),
   profileSubtitle: sample(
     "Edit your local profile",
     "নিজের স্থানীয় প্রোফাইল সম্পাদনা করুন",
@@ -410,7 +435,7 @@ const copy = {
   like: sample("Like", "পছন্দ"),
   dislike: sample("Dislike", "অপছন্দ"),
   undoVote: sample("Remove your vote", "আপনার ভোট সরান"),
-  betterAlternatives: sample("Better Alternatives", "আরও ভালো বিকল্প"),
+  betterAlternatives: sample("Better alternatives", "আরও ভালো বিকল্প"),
   betterAlternativesNote: sample(
     "Products of the same type with a higher NutriScan score, matching your Halal and Child Safe settings. Scores are nutrition indicators, not health or safety rulings.",
     "একই ধরনের পণ্য যাদের নিউট্রিস্ক্যান স্কোর বেশি, আপনার হালাল ও শিশু-নিরাপদ সেটিং মেনে। স্কোর পুষ্টির নির্দেশক, স্বাস্থ্য বা নিরাপত্তার রায় নয়।",
@@ -451,14 +476,14 @@ const copy = {
   home: sample("Home", "হোম"),
   premium: sample("Premium", "প্রিমিয়াম"),
   childSafeMode: sample("Child Safe Mode", "শিশু-নিরাপদ মোড"),
-  healthProfile: sample("Health Profile", "স্বাস্থ্য প্রোফাইল"),
-  nutritionGoals: sample("Nutrition Goals", "পুষ্টির লক্ষ্য"),
+  healthProfile: sample("Health profile", "স্বাস্থ্য প্রোফাইল"),
+  nutritionGoals: sample("Nutrition goals", "পুষ্টির লক্ষ্য"),
   tipOfDay: sample("Tip for You", "আপনার জন্য টিপ"),
-  recentScans: sample("Recent Scans", "সাম্প্রতিক স্ক্যান"),
+  recentScans: sample("Recent scans", "সাম্প্রতিক স্ক্যান"),
   goodMorning: sample("Good morning", "শুভ সকাল"),
   goodAfternoon: sample("Good afternoon", "শুভ বিকেল"),
   goodEvening: sample("Good evening", "শুভ সন্ধ্যা"),
-  compareProducts: sample("Compare Products", "পণ্য তুলনা করুন"),
+  compareProducts: sample("Compare products", "পণ্য তুলনা করুন"),
   addToCompare: sample("Add to Compare", "তুলনায় যোগ করুন"),
 } satisfies Record<string, Localized>;
 

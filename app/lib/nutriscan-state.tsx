@@ -35,6 +35,13 @@ export type HealthProfile = {
   foodIntolerances: string[];
   nutritionGoals: string[];
   avoidFoods: string[];
+  /** Personal care profile: used for shampoo, soap, toothpaste and skin products. */
+  skinType: string;
+  skinConcerns: string[];
+  oralConcerns: string[];
+  hairConcerns: string[];
+  careSensitivities: string[];
+  carePreferences: string[];
 };
 export type ExpiryReminder = {
   id: string;
@@ -51,6 +58,12 @@ export type NouriMessage = {
   role: "user" | "nouri";
   text: string;
   timestamp: string;
+  /** Catalog ids shown as product cards under an answer. */
+  products?: string[];
+  /** Tappable follow-up questions. */
+  followups?: string[];
+  /** An error or notice from the app, not an answer from the model. */
+  notice?: boolean;
 };
 
 type StoredState = {
@@ -121,6 +134,12 @@ const DEFAULT_HEALTH_PROFILE: HealthProfile = {
   foodIntolerances: [],
   nutritionGoals: ["balanced-nutrition"],
   avoidFoods: [],
+  skinType: "",
+  skinConcerns: [],
+  oralConcerns: [],
+  hairConcerns: [],
+  careSensitivities: [],
+  carePreferences: [],
 };
 const AppStateContext = createContext<AppState | null>(null);
 

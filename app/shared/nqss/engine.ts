@@ -1,8 +1,11 @@
 /**
- * NutriScan Nutritional Quality Scoring Standard (NQSS) v1.0 - deterministic engine.
+ * NutriScan Nutritional Quality Scoring Standard (NQSS) v1.1 - deterministic engine.
  *
  * Implements NutriScan-Product-Database/benchmark/food-scoring-methodology.md:
- * - 8 components with the published bands (section 4)
+ * - 8 nutrient and food components with the published bands (section 4)
+ * - Ingredient Quality (section 4.9): 0-10 points applied as a multiplier, so additives lower a
+ *   score but a clean ingredient list can never lift a poor nutrient profile
+ * - score ceilings for a nutrient in its worst band and sweetener-sweetened drinks (section 6.3)
  * - available-weight rescaling for unavailable components (section 6.2)
  * - conservative bound handling for "<x" qualifiers (section 7.6)
  * - round half up to one decimal (section 6.1)
@@ -11,9 +14,11 @@
  */
 
 export const ALGORITHM = "NutriScan NQSS";
-export const ALGORITHM_VERSION = "1.0.0";
+export const ALGORITHM_VERSION = "1.1.0";
 /** Bumped whenever an estimation rule (not a band) changes. */
-export const RULE_SET_VERSION = "2026.11-showcase.1";
+export const RULE_SET_VERSION = "2026.11-showcase.2";
+
+import type { IngredientQualityResult } from "./ingredient-quality";
 
 export type Provenance = "declared" | "estimated" | "corrected";
 
@@ -33,7 +38,8 @@ export type ComponentKey =
   | "energy"
   | "fibre"
   | "protein"
-  | "wholeFood";
+  | "wholeFood"
+  | "ingredientQuality";
 
 export type WholeFoodEvidence = {
   level: "none" | "C" | "B" | "identity";
@@ -54,7 +60,12 @@ export type NqssInput = {
   fibreG: NutrientValue | null;
   proteinG: NutrientValue | null;
   wholeFood: WholeFoodEvidence | null;
+  /** Section 4.9. Null when there is no usable ingredient list. */
+  ingredientQuality: IngredientQualityResult | null;
 };
+
+/** Section 6.3: a cap that applies whatever the other components add up to. */
+export type NqssCeiling = { cap: number; reasons: string[] };
 
 export type ComponentResult = {
   key: ComponentKey;
@@ -79,6 +90,13 @@ export type NqssResult = {
   availableWeight: number;
   components: ComponentResult[];
   flags: string[];
+  /** Additive findings behind the Ingredient Quality points. */
+  ingredientQuality: IngredientQualityResult | null;
+  /** Section 6.1 score before the ingredient multiplier and ceilings. */
+  nutrientScore?: number | null;
+  /** Section 4.9 multiplier, 0.8 to 1. */
+  ingredientFactor?: number;
+  ceiling: NqssCeiling | null;
   withheldReason?: string;
 };
 
@@ -91,7 +109,15 @@ export const MAX_POINTS: Record<ComponentKey, number> = {
   fibre: 15,
   protein: 10,
   wholeFood: 10,
+  /** Not part of the 100-point sum: a 0-10 multiplier input (section 4.9). */
+  ingredientQuality: 10,
 };
+
+/** Section 4.9: the score keeps 80% at 0 points and 100% at 10 points. */
+export const IQ_FLOOR_FACTOR = 0.8;
+export function ingredientQualityFactor(points: number): number {
+  return IQ_FLOOR_FACTOR + ((1 - IQ_FLOOR_FACTOR) * Math.max(0, Math.min(10, points))) / 10;
+}
 
 const LIMITING: ComponentKey[] = ["freeSugar", "sodium", "saturatedFat", "transFat", "energy"];
 
@@ -112,6 +138,9 @@ const ENERGY_BANDS: Bands = [[100, 5], [200, 4], [300, 3], [400, 2], [500, 1], [
 const FIBRE_BANDS: Bands = [[10, 15], [7.5, 13], [5, 11], [2.5, 8], [1, 4], [-Infinity, 0]];
 // Section 4.7
 const PROTEIN_BANDS: Bands = [[20, 10], [12, 9], [8, 7], [5, 5], [2, 3], [-Infinity, 0]];
+
+/** Section 6.3 ceilings. */
+export const CEILING_POOR_NUTRIENT = 59.9;
 
 function lowerIsBetter(value: number, bands: Bands): number {
   for (const [upper, points] of bands) if (value <= upper) return points;
@@ -176,13 +205,13 @@ function beneficialComponent(key: ComponentKey, v: NutrientValue | null, bands: 
 
 function transFatComponent(v: NutrientValue | null): ComponentResult {
   const key: ComponentKey = "transFat";
-  if (!isValid(v)) return { key, max: 10, points: null, input: null, bounded: false, provenance: null };
+  if (!isValid(v)) return { key, max: MAX_POINTS.transFat, points: null, input: null, bounded: false, provenance: null };
   const bounded = v.operator === "<";
-  // Exact zero earns 10. A "<x" bound is scored at its upper bound (we do not know the
+  // Exact zero earns full points. A "<x" bound is scored at its upper bound (we do not know the
   // Bangladeshi label convention for the limit, so we do not award the zero band).
   const x = bounded ? v.value : v.value;
-  const points = !bounded && x === 0 ? 10 : lowerIsBetter(x, TRANS_BANDS);
-  return { key, max: 10, points, input: x, bounded, provenance: v.provenance };
+  const points = !bounded && x === 0 ? MAX_POINTS.transFat : lowerIsBetter(x, TRANS_BANDS);
+  return { key, max: MAX_POINTS.transFat, points, input: x, bounded, provenance: v.provenance };
 }
 
 export function scoreNqss(input: NqssInput): NqssResult {
@@ -213,9 +242,21 @@ export function scoreNqss(input: NqssInput): NqssResult {
           provenance: input.wholeFood.provenance,
         }
       : { key: "wholeFood", max: 10, points: null, input: null, bounded: false, provenance: null },
+    input.ingredientQuality
+      ? {
+          key: "ingredientQuality",
+          max: 10,
+          points: input.ingredientQuality.points,
+          input: input.ingredientQuality.concernCount,
+          bounded: false,
+          provenance: input.ingredientQuality.provenance,
+        }
+      : { key: "ingredientQuality", max: 10, points: null, input: null, bounded: false, provenance: null },
   ];
+  if (input.ingredientQuality) flags.push(...input.ingredientQuality.flags);
 
-  const available = components.filter((c) => c.points !== null);
+  // Ingredient Quality is a multiplier, not part of the weighted sum.
+  const available = components.filter((c) => c.points !== null && c.key !== "ingredientQuality");
   const availableWeight = available.reduce((s, c) => s + c.max, 0);
   const availablePoints = available.reduce((s, c) => s + (c.points ?? 0), 0);
 
@@ -233,14 +274,34 @@ export function scoreNqss(input: NqssInput): NqssResult {
       availableWeight,
       components,
       flags,
+      ingredientQuality: input.ingredientQuality,
+      ceiling: null,
       withheldReason: "Not enough nutrition information to produce a meaningful score.",
     };
   }
 
-  const unrounded = Math.min(100, Math.max(0, (100 * availablePoints) / availableWeight));
+  const nutrientScore = Math.min(100, Math.max(0, (100 * availablePoints) / availableWeight));
+  const factor = input.ingredientQuality ? ingredientQualityFactor(input.ingredientQuality.points) : 1;
+  let unrounded = nutrientScore * factor;
+
+  // Section 6.3 ceilings: clean ingredients or protein cannot lift a product with a nutrient in
+  // its worst band, and a drink sweetened with non-sugar sweeteners cannot rate Good or better.
+  const reasons: string[] = [];
+  for (const key of ["freeSugar", "sodium", "saturatedFat"] as const) {
+    const c = components.find((x) => x.key === key)!;
+    if (c.points === 0) reasons.push(`worst_band:${key}`);
+  }
+  if (input.form === "liquid" && input.ingredientQuality?.flags.includes("contains_non_sugar_sweetener")) {
+    reasons.push("non_sugar_sweetened_beverage");
+  }
+  const ceiling: NqssCeiling | null = reasons.length > 0 ? { cap: CEILING_POOR_NUTRIENT, reasons } : null;
+  if (ceiling && unrounded > ceiling.cap) {
+    unrounded = ceiling.cap;
+    flags.push("ceiling_applied");
+  }
   const score = roundHalfUp1(unrounded);
 
-  const allAvailable = available.length === components.length;
+  const allAvailable = components.every((c) => c.points !== null || c.key === "ingredientQuality");
   const anyEstimatedOrBounded = available.some((c) => c.bounded || c.provenance === "estimated");
   const status: NqssStatus = allAvailable && !anyEstimatedOrBounded ? "complete" : "provisional";
 
@@ -261,5 +322,9 @@ export function scoreNqss(input: NqssInput): NqssResult {
     availableWeight,
     components,
     flags,
+    ingredientQuality: input.ingredientQuality,
+    nutrientScore: roundHalfUp1(nutrientScore),
+    ingredientFactor: factor,
+    ceiling,
   };
 }

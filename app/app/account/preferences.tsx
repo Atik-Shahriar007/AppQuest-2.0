@@ -5,7 +5,6 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import {
   AppText,
   Card,
-  DemoNotice,
   PageHeader,
   Screen,
   SectionHeading,
@@ -77,8 +76,6 @@ export default function PreferencesScreen() {
         back={() => router.back()}
       />
 
-      <DemoNotice />
-
       <ToggleCard
         icon="shield-check-outline"
         title={t(language, "halalMode")}
@@ -142,7 +139,7 @@ export default function PreferencesScreen() {
         <SectionHeading title={language === "en" ? "Notifications" : "বিজ্ঞপ্তি"} />
         <ToggleCard
           icon="bell-outline"
-          title={language === "en" ? "Product & Expiry Alerts" : "পণ্য ও মেয়াদের সতর্কতা"}
+          title={language === "en" ? "Product & expiry alerts" : "পণ্য ও মেয়াদের সতর্কতা"}
           subtitle={
             language === "en"
               ? "Recall alerts and expiry reminders on this device"
