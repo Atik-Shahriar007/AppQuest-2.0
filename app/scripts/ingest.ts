@@ -65,6 +65,7 @@ async function writeImages() {
 // Duplicate barcodes would break scanning and USSD lookups.
 const seen = new Map<string, string>();
 for (const p of products) {
+  if (!p.barcode) continue;
   const other = seen.get(p.barcode);
   if (other) p.validation.push(`duplicate_barcode_with_${other}`);
   seen.set(p.barcode, p.id);

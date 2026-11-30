@@ -152,4 +152,6 @@ export const AISLE_LABEL: Record<string, { en: string; bn: string }> = {
   "Energy-Drink": { en: "Energy and sports drinks", bn: "এনার্জি ও স্পোর্টস ড্রিংক" },
   Juice: { en: "Juice drinks", bn: "জুস" },
   Noodles: { en: "Noodles", bn: "নুডলস" },
+  "Salted Biscuit": { en: "Salted biscuits", bn: "সল্টেড বিস্কুট" },
+  Soup: { en: "Soup mixes", bn: "স্যুপ মিক্স" },
 };

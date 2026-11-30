@@ -107,11 +107,12 @@ describe("catalog after recalculation", () => {
     expect(snap.algorithmVersion).toBe("1.1.0");
     for (const p of foods) {
       expect(p.nqss!.algorithmVersion, p.name).toBe("1.1.0");
-      expect(p.nqss!.ingredientQuality, p.name).not.toBeNull();
+      // A record without an ingredient list gets no ingredient quality result at all.
+      if (p.ingredientsText) expect(p.nqss!.ingredientQuality, p.name).not.toBeNull();
     }
   });
   it("no ingredient code in the catalog is left unclassified", () => {
-    const left = foods.flatMap((p) => p.nqss!.ingredientQuality!.unclassified.map((c) => `${p.name}: ${c}`));
+    const left = foods.flatMap((p) => (p.nqss!.ingredientQuality?.unclassified ?? []).map((c) => `${p.name}: ${c}`));
     expect(left).toEqual([]);
   });
   it("plain milk outranks every sugar-sweetened drink", () => {

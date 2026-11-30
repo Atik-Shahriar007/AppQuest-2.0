@@ -9,7 +9,7 @@ approval or decision only the team can provide.
 | --- | --- | --- |
 | NQSS scoring (all 65 foods) | Done | Methodology worked examples (56, 76, 38.7) reproduced in tests |
 | Data estimates and repairs | Done | Energy, free sugar, `0 g sugar` on sweet drinks, `0 mg sodium` with salt listed; all flagged in `data/validation-report.md` |
-| Catalog in the app (67 products, images) | Done | Browser check, EN and BN |
+| Catalog in the app (140 products, images) | Done | Browser check, EN and BN |
 | Halal / Child Safe / Better Alternatives | Done | Tests (12 halal products, caution items visible) |
 | Sign-in (email) | Done | Real account signed in through the browser; token accepted by the API |
 | Sign-in (Google) | Code done | **team**: enable the Google provider in Supabase |
@@ -26,7 +26,7 @@ approval or decision only the team can provide.
 | Reconciliation jobs | Done | Integration test |
 | Deployment kit | Done | Docker image built and health-checked locally |
 
-Tests: `pnpm test` (unit) and with `TEST_DATABASE_URL` set (integration), 103 passing.
+Tests: `pnpm test` (unit) and with `TEST_DATABASE_URL` set (integration), 107 passing.
 
 ## 29 Nov changes
 

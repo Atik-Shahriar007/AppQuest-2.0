@@ -296,7 +296,7 @@ export function toProduct(p: CatalogProduct, opts: { apiBase?: string } = {}): P
     community: p.community?.status,
     ingredients: p.ingredients.map(same),
     ingredientExplanations: p.careIngredients
-      ? p.careIngredients.map((i) => same(i.purpose ?? ""))
+      ? p.careIngredients.map((i) => same([i.purpose, i.notes].filter(Boolean).join(". ")))
       : p.ingredients.map(explain),
     nutrition:
       isFood && p.nutrition

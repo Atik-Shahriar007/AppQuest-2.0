@@ -26,11 +26,12 @@ export function packSize(
   p: CatalogProduct,
 ): { amount: number; unit: "g" | "ml" } | null {
   const text = p.netQuantity ?? "";
-  const m = /(\d+(?:\.\d+)?)\s*(kg|g|ml|l)?\b/i.exec(text);
+  // A number with a unit wins: in "8 pack (8 x 62g)" the pack is 62 g, not 8.
+  const m = /(\d+(?:\.\d+)?)\s*(kg|g|ml|l)\b/i.exec(text) ?? /(\d+(?:\.\d+)?)()/.exec(text);
   if (!m) return null;
   const n = Number(m[1]);
   const unit = (
-    m[2] ?? (p.nutrition?.basis === "per_100ml" ? "ml" : "g")
+    m[2] || (p.nutrition?.basis === "per_100ml" ? "ml" : "g")
   ).toLowerCase();
   if (unit === "kg") return { amount: n * 1000, unit: "g" };
   if (unit === "l") return { amount: n * 1000, unit: "ml" };

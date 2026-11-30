@@ -60,6 +60,9 @@ const GROUPS: Record<string, GroupRule> = {
     subcategory: "Instant Noodles",
     form: "solid",
   },
+  "Salted Biscuit": { category: "Bakery", subcategory: "Biscuit", form: "solid" },
+  // Dry soup mix: the label's values are per 100 g of powder.
+  Soup: { category: "Instant Food", subcategory: "Soup", form: "solid" },
   // Aisles a community product can be filed under when none of the above fits.
   "Other-Drink": { category: "Beverages", subcategory: "Other Drink", form: "liquid" },
   "Other-Food": { category: "Other Food", subcategory: "Other Food", form: "solid" },
@@ -187,7 +190,7 @@ export function buildProduct(
     kind,
     group: ctx.group,
     rawCategory: String(raw.category ?? ""),
-    netQuantity: (raw.net_weight ?? raw.quantity ?? null) as string | null,
+    netQuantity: (raw.net_weight ?? raw.net_content ?? raw.quantity ?? null) as string | null,
     imageKey: ctx.imageKey,
     halal: halalLabel(halalRaw),
     child: childLabel(childRaw),
@@ -195,9 +198,11 @@ export function buildProduct(
 
   if (kind !== "food") {
     const careIngredients: CareIngredient[] = Array.isArray(raw.ingredients)
-      ? (raw.ingredients as { name?: string; purpose?: string }[]).map((i) => ({
+      ? (raw.ingredients as { name?: string; purpose?: string; concern_level?: string; notes?: string }[]).map((i) => ({
           name: String(i.name ?? "").trim(),
           purpose: i.purpose ? String(i.purpose) : null,
+          ...(i.concern_level ? { concern: String(i.concern_level) } : {}),
+          ...(i.notes ? { notes: String(i.notes) } : {}),
         }))
       : [];
     return {
@@ -219,6 +224,10 @@ export function buildProduct(
           (raw.chemical_information as Record<string, unknown>) ?? null,
         manufacturer: (raw.manufacturer as string) ?? null,
         countryOfOrigin: (raw.country_of_origin as string) ?? null,
+        ...(raw.variant ? { variant: String(raw.variant) } : {}),
+        ...(raw.subcategory ? { type: String(raw.subcategory) } : {}),
+        ...(raw.pack_type ? { packType: String(raw.pack_type) } : {}),
+        ...(raw.product_assessment ? { assessment: raw.product_assessment as Record<string, unknown> } : {}),
       },
       validation,
     };
@@ -234,7 +243,10 @@ export function buildProduct(
     subcategory: ctx.group,
     form: "solid" as const,
   };
-  const ingredientsText = String(raw.ingredients ?? "");
+  // "unknown" is a missing list, not an ingredient: scoring it would reward the product.
+  const listed = String(raw.ingredients ?? "").trim();
+  const ingredientsText = /^(unknown|not (available|specified|listed)|n\/?a|-)?\.?$/i.test(listed) ? "" : listed;
+  if (!ingredientsText) validation.push("missing_ingredients");
   const ingredients = splitIngredients(ingredientsText);
   const hasSweetener = SWEETENER_RE.test(ingredientsText);
   const isDairy = rule.category === "Dairy";

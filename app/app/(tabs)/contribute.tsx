@@ -46,6 +46,8 @@ const AISLE_LABEL: Record<string, L> = {
   "Energy-Drink": { en: "Energy drinks", bn: "এনার্জি ড্রিংক" },
   Juice: { en: "Juice", bn: "জুস" },
   Noodles: { en: "Noodles", bn: "নুডলস" },
+  "Salted Biscuit": { en: "Salted biscuits", bn: "সল্টেড বিস্কুট" },
+  Soup: { en: "Soup", bn: "স্যুপ" },
   "Other-Drink": { en: "Other drink", bn: "অন্য পানীয়" },
   "Other-Food": { en: "Other food", bn: "অন্য খাবার" },
 };

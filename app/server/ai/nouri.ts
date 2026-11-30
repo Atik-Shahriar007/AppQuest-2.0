@@ -196,8 +196,16 @@ function detail(p: CatalogProduct, health?: ServerHealth | null) {
   if (p.kind !== "food") {
     return {
       ...brief(p),
-      ingredients: p.careIngredients,
+      // Notes only where the record raises a concern, to keep the answer prompt small.
+      ingredients: p.careIngredients?.map((i) => ({
+        name: i.name,
+        purpose: i.purpose,
+        concern: i.concern,
+        ...(i.concern && i.concern !== "low" ? { notes: i.notes } : {}),
+      })),
       safety: p.care?.safetyInformation ?? null,
+      assessment: p.care?.assessment ?? null,
+      type: p.care?.type ?? null,
       description: p.care?.description ?? null,
     };
   }

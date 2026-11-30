@@ -109,7 +109,7 @@ export default function HomeScreen() {
       <Animated.View entering={enter(0)}>
         <Hero
           en={en}
-          count={count}
+          count={visibleProducts.filter((p) => p.score !== undefined).length}
           packs={heroPacks}
           onScan={() => router.push("/scan")}
           onOpen={openProduct}

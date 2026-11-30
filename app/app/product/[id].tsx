@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { IngredientQualityPanel } from "@/components/ingredient-quality-panel";
 import { careFlags, hasCareProfile } from "@/lib/care-match";
+import { CareDetailsSection } from "@/components/care-details";
 import { Image, Pressable, View } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -516,16 +517,18 @@ export default function ProductDetailScreen() {
           <AppText style={{ color: palette.muted, fontSize: 12 }}>
             {product.size[language]}
           </AppText>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
-            <MaterialCommunityIcons
-              name="barcode-scan"
-              size={13}
-              color={palette.muted}
-            />
-            <AppText style={{ color: palette.muted, fontSize: 12 }}>
-              {product.barcode}
-            </AppText>
-          </View>
+          {product.barcode ? (
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
+              <MaterialCommunityIcons
+                name="barcode-scan"
+                size={13}
+                color={palette.muted}
+              />
+              <AppText style={{ color: palette.muted, fontSize: 12 }}>
+                {product.barcode}
+              </AppText>
+            </View>
+          ) : null}
         </View>
       </Card>
 
@@ -1023,16 +1026,32 @@ export default function ProductDetailScreen() {
         </View>
       ) : null}
 
+      {product.category !== "food" && product.catalog ? (
+        <CareDetailsSection key={product.id} product={product.catalog} language={language} />
+      ) : null}
+
       <View style={{ gap: 7 }}>
         <SectionHeading title={t(language, "ingredients")} />
         <Card style={{ paddingHorizontal: 13, paddingVertical: 1, gap: 0 }}>
+          {product.ingredients.length === 0 ? (
+            <AppText style={{ color: palette.muted, fontSize: 13, lineHeight: 19, paddingVertical: 12 }}>
+              {language === "en" ? "The ingredient list is not in our record yet." : "উপাদানের তালিকা এখনো আমাদের রেকর্ডে নেই।"}
+            </AppText>
+          ) : null}
           {product.ingredients.map((ingredient, index) => {
             const expanded = expandedIngredients.includes(index);
             const allergen = isAllergenIngredient(ingredient.en, ingredient.bn);
-            const positiveDot = isPositiveIngredient(
-              ingredient.en,
-              ingredient.bn,
-            );
+            // Care records carry the team's own concern rating; food uses the name-based hint.
+            const concern = product.catalog?.careIngredients?.[index]?.concern;
+            const dot = concern
+              ? concern === "low"
+                ? palette.green
+                : concern === "high"
+                  ? palette.clay
+                  : palette.amber
+              : isPositiveIngredient(ingredient.en, ingredient.bn)
+                ? palette.green
+                : palette.amber;
             const explanation =
               product.ingredientExplanations?.[index]?.[language];
 
@@ -1062,9 +1081,7 @@ export default function ProductDetailScreen() {
                       width: 8,
                       height: 8,
                       borderRadius: 4,
-                      backgroundColor: positiveDot
-                        ? palette.green
-                        : palette.amber,
+                      backgroundColor: dot,
                     }}
                   />
                   <AppText weight="medium" style={{ flex: 1, fontSize: 12 }}>

@@ -1,6 +1,6 @@
 /**
  * NutriScan database (Supabase Postgres). Products are NOT stored here: the catalog is a
- * versioned, read-only snapshot loaded into memory (67 products), so user tables reference
+ * versioned, read-only snapshot loaded into memory (140 products), so user tables reference
  * products by their stable text id. Money and entitlement tables are written only by the API.
  */
 import { sql } from "drizzle-orm";

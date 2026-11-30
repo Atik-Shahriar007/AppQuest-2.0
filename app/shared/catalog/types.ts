@@ -32,7 +32,13 @@ export type Nutrition = {
   servingSize: { text: string; provenance: "declared" | "estimated" } | null;
 };
 
-export type CareIngredient = { name: string; purpose: string | null };
+export type CareIngredient = {
+  name: string;
+  purpose: string | null;
+  /** The team's rating in the product record: "low", "moderate" or "high". */
+  concern?: string;
+  notes?: string;
+};
 
 export type CareDetails = {
   description: string | null;
@@ -41,6 +47,11 @@ export type CareDetails = {
   chemicalInformation: Record<string, unknown> | null;
   manufacturer: string | null;
   countryOfOrigin: string | null;
+  variant?: string;
+  /** What it is, e.g. "Oral Care". */
+  type?: string;
+  packType?: string;
+  assessment?: Record<string, unknown>;
 };
 
 export type CatalogProduct = {

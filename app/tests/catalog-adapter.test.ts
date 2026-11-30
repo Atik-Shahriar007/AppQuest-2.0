@@ -9,10 +9,10 @@ vi.mock("../lib/product-images", () => ({
 describe("catalog adapter", async () => {
   const data = await import("../lib/nutriscan-data");
 
-  it("serves all 67 real products with real scores", () => {
-    expect(data.products).toHaveLength(67);
+  it("serves all 140 real products with real scores", () => {
+    expect(data.products).toHaveLength(140);
     const food = data.products.filter((p) => p.category === "food");
-    expect(food).toHaveLength(65);
+    expect(food).toHaveLength(82);
     expect(food.every((p) => typeof p.score === "number")).toBe(true);
     expect(
       data.products
@@ -32,7 +32,7 @@ describe("catalog adapter", async () => {
 
   it("Halal Mode keeps only halal products; Child Safe hides only not-suitable", () => {
     const halal = data.filterProductsByHalal(data.products, true);
-    expect(halal.length).toBe(12);
+    expect(halal.length).toBe(21);
     const childSafe = data.filterProductsByChildSafe(data.products, true);
     expect(childSafe.some((p) => p.catalog?.child.badge === "caution")).toBe(
       true,
@@ -102,5 +102,35 @@ describe("community products in the app", async () => {
     expect(data.products.length).toBe(base);
     expect(data.productById(p.id)).toBeUndefined();
     data.setCommunityProducts([]);
+  });
+});
+
+describe("product database records", async () => {
+  const { snapshot, toProduct } = await import("../lib/catalog-adapter");
+  const { packSize } = await import("../server/ai/nouri-facts");
+  const care = snapshot.products.filter((p) => p.kind !== "food");
+
+  it("covers all three categories", () => {
+    const count = (kind: string) => snapshot.products.filter((p) => p.kind === kind).length;
+    expect([count("food"), count("personal_care"), count("home_care")]).toEqual([82, 51, 7]);
+  });
+
+  it("gives every care product ingredients, a size and no score", () => {
+    for (const p of care) {
+      expect(p.careIngredients!.length, p.name).toBeGreaterThan(0);
+      expect(p.netQuantity, p.name).toBeTruthy();
+      expect(toProduct(p).score, p.name).toBeUndefined();
+    }
+  });
+
+  it("does not treat an unknown ingredient list as a clean one", () => {
+    const p = snapshot.products.find((x) => x.name === "Chocolate Digestive Biscuit" && x.brand === "Haqq's")!;
+    expect(p.ingredients).toEqual([]);
+    expect(p.nqss!.ingredientQuality).toBeNull();
+  });
+
+  it("reads the weight, not the pack count, from a multipack", () => {
+    const p = snapshot.products.find((x) => x.name === "MAGGI 2-Minute Noodles")!;
+    expect(packSize(p)).toEqual({ amount: 62, unit: "g" });
   });
 });
