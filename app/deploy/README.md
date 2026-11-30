@@ -4,6 +4,42 @@ The API must run on a server with a **fixed outgoing IP address**: AppLink only 
 an IP registered on the app (otherwise `E1303`). A small VPS is enough (1 vCPU, 1 GB RAM).
 Serverless platforms with rotating IPs will not work for AppLink.
 
+## Free hosting on Render (current)
+
+`render.yaml` at the repo root sets up both parts on Render's free plan:
+`nutriscan-api` (the API) and `nutriscan-web` (the web app as static files).
+
+1. **Database.** In Supabase: **Connect → Session pooler → URI**. Use the pooler, not the
+   direct connection (Render has no IPv6). Migrations run on every start.
+2. **Blueprint.** render.com → sign in with GitHub → **New → Blueprint** → this repo.
+   Render asks for every secret marked `sync: false`. Copy them from `app/.env`, except
+   `DATABASE_URL` (step 1). Never set `DEV_JWT_SECRET` here.
+3. **Check.** `https://nutriscan-api.onrender.com/api/health` shows `"ok":true`.
+   If Render gave the service another name, update `EXPO_PUBLIC_API_URL` on `nutriscan-web`.
+4. **Keep it awake.** Free services sleep after 15 idle minutes. In GitHub: **Settings →
+   Secrets and variables → Actions → Variables → New**, `API_URL` =
+   `https://nutriscan-api.onrender.com`. The `Keep API awake` workflow then pings it every
+   10 minutes.
+5. **AppLink IPs.** On the API service: **Connect → Outbound** lists Render's outgoing IPs for
+   the region. Register those with AppLink. They are shared with other Render users, so if
+   AppLink accepts only one IP, sending SMS fails with `E1303`, and the VPS route below is
+   the fix. Receiving callbacks works either way.
+
+### AppLink dashboard values
+
+| Field | Value |
+| --- | --- |
+| Message Receiving URL (SMS) | `https://nutriscan-api.onrender.com/applink/sms/receive` |
+| Delivery report URL (if enabled) | `https://nutriscan-api.onrender.com/applink/sms/report` |
+| Subscription Notification URL | `https://nutriscan-api.onrender.com/applink/subscription/notify` |
+| USSD receive URL | `https://nutriscan-api.onrender.com/applink/ussd/receive` |
+| Charging notification URL (CaaS) | `https://nutriscan-api.onrender.com/applink/caas/notify` |
+| Default Sender Address | the shortcode or alias AppLink assigns to the app |
+| Subscription Response Message | `Welcome to NutriScan. You will get food safety alerts and healthier picks by SMS. You can leave any time from the app.` |
+| Un-subscription Response Message | `You have left NutriScan alerts. No more messages or charges. Thank you for using NutriScan.` |
+
+Leave **Enable Delivery Reports** and **OTP API based subscription** off unless you need them.
+
 ## 1. One-time setup
 
 1. Create the VPS (Ubuntu 24.04) and note its public IP. Check the outgoing IP from the VPS:

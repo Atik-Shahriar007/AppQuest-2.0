@@ -1,0 +1,69 @@
+# Render blueprint: Dashboard -> New -> Blueprint -> pick this repo.
+# Free plan. Secrets are marked sync: false, so Render asks for them during setup.
+# Guide: app/deploy/README.md ("Free hosting on Render").
+services:
+  # The API (tRPC, Nouri, AppLink callbacks). Public URL: https://nutriscan-api.onrender.com
+  - type: web
+    name: nutriscan-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: app
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build:server
+    startCommand: node deploy/dist/migrate.mjs && node deploy/dist/server.mjs
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      # Supabase -> Connect -> Session pooler URI (Render has no IPv6, so not the direct one).
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_CHAT_MODELS
+        value: deepseek/deepseek-v4.1-flash,nvidia/nemotron-3.5-super-vl:free,nvidia/nemotron-3-ultra-550b-a55b:free
+      - key: OPENROUTER_DEEP_MODELS
+        value: deepseek/deepseek-v4.1-flash,nvidia/nemotron-3-ultra-550b-a55b:free
+      - key: OPENROUTER_VISION_MODELS
+        value: google/gemini-3.5-flash-lite,nvidia/nemotron-3.5-super-vl:free
+      - key: AI_MONTHLY_BUDGET_USD
+        value: "5"
+      - key: ADMIN_USER_IDS
+        sync: false
+      - key: APPLINK_APP_ID
+        sync: false
+      - key: APPLINK_PASSWORD
+        sync: false
+      - key: APPLINK_SMS_SEND_URL
+        sync: false
+      - key: APPLINK_SUBSCRIPTION_SEND_URL
+        sync: false
+      - key: APPLINK_SUBSCRIPTION_QUERY_BASE_URL
+        sync: false
+      - key: APPLINK_SMS_SHORTCODE
+        sync: false
+
+  # The web app, built once and served as files. Static sites never sleep.
+  - type: web
+    name: nutriscan-web
+    runtime: static
+    rootDir: app
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && CI=1 pnpm build:web
+    staticPublishPath: dist
+    routes:
+      # Product pages and other dynamic routes fall back to the app shell.
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: EXPO_PUBLIC_API_URL
+        value: https://nutriscan-api.onrender.com
+      - key: EXPO_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+        sync: false

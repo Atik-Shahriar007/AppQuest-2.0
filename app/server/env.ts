@@ -15,7 +15,8 @@ const schema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().default(3000),
   /** Public HTTPS origin of this API, used to print callback URLs for AppLink provisioning. */
-  PUBLIC_API_URL: z.string().default("http://localhost:3000"),
+  // On Render the public origin is provided as RENDER_EXTERNAL_URL.
+  PUBLIC_API_URL: z.string().default(process.env.RENDER_EXTERNAL_URL ?? "http://localhost:3000"),
   DATABASE_URL: z.string().min(1),
 
   // Supabase Auth: the API verifies the user's access token against the project's JWKS.
