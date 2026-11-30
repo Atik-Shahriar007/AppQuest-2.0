@@ -1,0 +1,155 @@
+{
+  "product_name": "Lifebuoy Lemon Fresh Soap Bar",
+  "brand": "Lifebuoy",
+  "variant": "Lemon Fresh",
+  "category": "Personal Care",
+  "subcategory": "Bath & Body",
+  "description": "A daily antibacterial bathing soap bar enriched with lemon juice, glycerin, and multivitamins (B3, E, and Vitamin C) to provide 99.9% germ protection, support the skin's natural barrier, and deliver up to 12 hours of lasting lemon freshness.",
+  "net_content": "150 g",
+  "pack_type": "Carton box",
+  "barcode": "8906189774515",
+
+  "ingredients": [
+    {
+      "name": "Sodium Soap (Sodium Palmate, Sodium Palm Kernelate)",
+      "purpose": "Soap base / Surfactant",
+      "concern_level": "low",
+      "notes": "Primary cleansing agent derived from vegetable oils"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the skin, helping prevent dryness and keeping skin soft"
+    },
+    {
+      "name": "Aqua (Water)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Water base for the formulation"
+    },
+    {
+      "name": "Tetrasodium EDTA",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Helps maintain product stability and prevents discoloration"
+    },
+    {
+      "name": "Etidronic Acid",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Helps maintain product stability"
+    },
+    {
+      "name": "Niacinamide (Vitamin B3)",
+      "purpose": "Skin conditioning / Barrier support",
+      "concern_level": "low",
+      "notes": "Supports the skin's natural barrier and helps maintain healthy-looking skin"
+    },
+    {
+      "name": "Tocopheryl Acetate (Vitamin E)",
+      "purpose": "Antioxidant / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Provides antioxidant protection and helps nourish the skin"
+    },
+    {
+      "name": "Sodium Ascorbyl Phosphate (Vitamin C)",
+      "purpose": "Antioxidant / Skin brightening",
+      "concern_level": "low",
+      "notes": "A stable form of Vitamin C that helps brighten skin and provide antioxidant benefits"
+    },
+    {
+      "name": "Citrus Medica Limonum (Lemon) Juice",
+      "purpose": "Key active / Fragrance",
+      "concern_level": "low",
+      "notes": "Provides natural lemon freshness, helps neutralize body odor, and offers a refreshing citrus scent"
+    },
+    {
+      "name": "Parfum (Fragrance)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's scent; potential allergen for very sensitive skin"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Bathing Soap",
+    "intended_use": "Daily bathing to cleanse, protect from germs, and maintain skin freshness",
+    "suitable_for": ["All skin types", "Adults", "Children", "Unisex"],
+    "key_features": [
+      "Provides 99.9% germ protection",
+      "Up to 12 hours of lasting freshness",
+      "Enriched with Vitamin B3, Vitamin E, and Vitamin C",
+      "Contains natural lemon juice for odor neutralization",
+      "Helps support and strengthen the skin's natural barrier",
+      "Activ Silver Formula for advanced germ protection",
+      "Dermatologically tested",
+      "Grade-2 soap with 76% TFM (Total Fatty Matter)"
+    ],
+    "fragrance": "Lemon",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "technology": "Activ Silver Formula",
+      "key_actives": ["Citrus Medica Limonum Juice", "Niacinamide", "Tocopheryl Acetate", "Sodium Ascorbyl Phosphate"],
+      "tfm": "76% (minimum)"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Parfum (Fragrance) – may irritate very sensitive skin"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid direct contact with eyes",
+      "Keep out of reach of children",
+      "If irritation occurs, discontinue use"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "If irritation or rash develops, discontinue use."
+    ],
+    "usage_instructions": "Wet the soap and rub between hands or on a washcloth to create a rich lather. Apply to the body, avoiding the eye area. Rinse thoroughly with water and pat dry. Use daily for best results.",
+    "storage_instructions": "Store in a cool, dry place. Keep the soap dry between uses to extend its life.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_daily_germ_protection_and_freshness",
+    "positive_aspects": [
+      "Provides strong antibacterial protection with Activ Silver Formula",
+      "Enriched with multiple vitamins (B3, E, and C) to support skin health",
+      "Delivers long-lasting lemon freshness (up to 12 hours)",
+      "Contains natural lemon juice for odor neutralization",
+      "Dermatologically tested and suitable for the whole family"
+    ],
+    "potential_concerns": [
+      "Contains fragrance which may irritate very sensitive skin"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation or rash develops"
+    ]
+  },
+
+  "manufacturer": "Unilever Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + retailer listings (Daraz, uShopBD) + official Lifebuoy brand data",
+    "verified": true
+  }
+}

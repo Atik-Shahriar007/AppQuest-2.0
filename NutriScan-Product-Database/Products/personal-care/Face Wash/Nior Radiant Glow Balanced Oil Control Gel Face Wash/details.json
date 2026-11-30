@@ -1,0 +1,208 @@
+{
+  "product_name": "Nior Radiant Glow Balanced Oil Control Gel Face Wash",
+  "brand": "Nior",
+  "variant": "Radiant Glow (Fresh Lemon)",
+  "category": "Personal Care",
+  "subcategory": "Facial Care",
+  "description": "A refreshing gel face wash formulated with a 3-Proven Skin Booster blend of Salicylic Acid, Vitamin B3, and Lemon Extract. It deeply cleanses to remove excess oil, impurities, and pollution, helps minimize pores, defends against acne breakouts, and leaves skin feeling soft, revitalized, and smooth with a balanced, shine-free look.",
+  "net_content": "100 ml",
+  "pack_type": "Plastic tube",
+  "barcode": "8941153900514",
+
+  "ingredients": [
+    {
+      "name": "Aqua (Water)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base for the formulation"
+    },
+    {
+      "name": "Sodium Laureth Sulfate",
+      "purpose": "Primary surfactant / Cleansing agent",
+      "concern_level": "moderate",
+      "notes": "Effective cleanser; EWG notes moderate concerns for irritation and organ system toxicity"
+    },
+    {
+      "name": "Cocamidopropyl Betaine",
+      "purpose": "Secondary surfactant / Foam booster",
+      "concern_level": "low",
+      "notes": "Milder co-surfactant derived from coconut oil; EWG notes moderate allergy/immunotoxicity concerns"
+    },
+    {
+      "name": "Decyl Glucoside",
+      "purpose": "Mild surfactant",
+      "concern_level": "low",
+      "notes": "Gentle, plant-derived cleanser; EWG notes moderate allergy/immunotoxicity concerns"
+    },
+    {
+      "name": "Sodium Cocoyl Glycinate",
+      "purpose": "Mild surfactant",
+      "concern_level": "low",
+      "notes": "A gentle amino acid-derived cleanser suitable for sensitive skin"
+    },
+    {
+      "name": "Acrylates Copolymer",
+      "purpose": "Thickener / Texture enhancer",
+      "concern_level": "low",
+      "notes": "Controls viscosity and gives the product a smooth gel texture"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the skin, helping to prevent dryness after washing"
+    },
+    {
+      "name": "Chlorphenesin",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Widely used preservative considered safe at low concentrations"
+    },
+    {
+      "name": "Salicylic Acid",
+      "purpose": "Key active / Exfoliant / Anti-acne",
+      "concern_level": "moderate",
+      "notes": "A BHA that helps unclog pores, minimizes pore size, and eliminates excess oil; can be drying or irritating to sensitive skin"
+    },
+    {
+      "name": "Vitamin B3 (Niacinamide)",
+      "purpose": "Key active / Skin brightening",
+      "concern_level": "low",
+      "notes": "Helps brighten skin tone, boost hydration, strengthen the skin barrier, and reduce dullness"
+    },
+    {
+      "name": "Phenoxyethanol",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Widely used preservative considered safe at low concentrations"
+    },
+    {
+      "name": "Methylchloroisothiazolinone",
+      "purpose": "Preservative",
+      "concern_level": "moderate",
+      "notes": "A strong preservative that can cause contact dermatitis in some individuals; restricted to low concentrations"
+    },
+    {
+      "name": "Methylisothiazolinone",
+      "purpose": "Preservative",
+      "concern_level": "moderate",
+      "notes": "A strong preservative that can cause contact dermatitis in some individuals; restricted to low concentrations"
+    },
+    {
+      "name": "Lemon Extract",
+      "purpose": "Key active / Botanical extract",
+      "concern_level": "low",
+      "notes": "Helps exfoliate, fights acne, and protects against sun damage; provides a refreshing citrus scent"
+    },
+    {
+      "name": "CI 19140",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic yellow dye (Tartrazine) used for product color"
+    },
+    {
+      "name": "CI 42090",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic blue dye (Brilliant Blue FCF) used for product color"
+    },
+    {
+      "name": "Perfume (Fragrance)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's scent; potential allergen for very sensitive skin"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Gel Face Wash",
+    "intended_use": "Daily facial cleansing for oily and acne-prone skin",
+    "suitable_for": ["Oily Skin", "Acne-Prone Skin", "Combination Skin", "Normal Skin"],
+    "key_features": [
+      "3 Proven Skin Boosters: Salicylic Acid, Vitamin B3, and Lemon Extract",
+      "Salicylic Acid minimizes pores and eliminates excess oil",
+      "Vitamin B3 brightens skin and boosts hydration",
+      "Lemon Extract exfoliates, fights acne, and protects against sun damage",
+      "Gentle Exfoliation: Gently removes impurities for a clearer complexion",
+      "Acne Defense: Prevents and fights breakouts for clearer, blemish-free skin",
+      "Oil Control: Removes excess oil for a clean, shine-free look",
+      "Deep cleanses and removes pollution and dust",
+      "Non-comedogenic (won't clog pores)"
+    ],
+    "fragrance": "Fresh Lemon",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "key_actives": ["Salicylic Acid", "Vitamin B3 (Niacinamide)", "Lemon Extract"],
+      "certifications": ["GMP Certified", "BSTI Approved"],
+      "origin": "Germany (as per label marking 'RM FROM GERMANY')"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low to moderate (due to Salicylic Acid and preservatives)",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [
+      "Fragrance (Parfum)"
+    ],
+    "potential_irritants": [
+      "Salicylic Acid – can be drying or irritating to sensitive skin",
+      "Methylchloroisothiazolinone – potential contact allergen",
+      "Methylisothiazolinone – potential contact allergen",
+      "Fragrance (Parfum) – may irritate very sensitive skin"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation or rash develops",
+      "Not recommended for very sensitive skin or compromised skin barriers"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. In case of contact, rinse thoroughly with water.",
+      "Discontinue use if irritation occurs.",
+      "Store in a cool, dry place, away from direct sunlight.",
+      "Keep out of reach of children."
+    ],
+    "usage_instructions": "Apply a small amount to a damp face and neck, massage gently for 30 seconds, then rinse thoroughly. For best results, use twice daily.",
+    "storage_instructions": "Store in a cool, dry place, away from direct sunlight.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_oily_and_acne-prone_skin",
+    "positive_aspects": [
+      "Contains a proven 3-in-1 blend of Salicylic Acid, Vitamin B3, and Lemon Extract",
+      "Effectively targets excess oil, acne breakouts, and enlarged pores",
+      "Provides gentle exfoliation for a clearer complexion",
+      "Offers deep cleansing to remove pollution and impurities",
+      "Suitable for daily use on oily and acne-prone skin"
+    ],
+    "potential_concerns": [
+      "Contains Salicylic Acid, which may be drying for some skin types",
+      "Contains Methylisothiazolinone (MI) and Methylchloroisothiazolinone (MCI), which are potential contact allergens for sensitive individuals",
+      "Contains fragrance"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use, especially if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Follow with a moisturizer to prevent excessive dryness",
+      "Discontinue use if irritation or rash develops",
+      "Use sun protection during the day as Salicylic Acid can increase sun sensitivity"
+    ]
+  },
+
+  "manufacturer": "Remark HB Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + manufacturer data + retailer listings",
+    "verified": true
+  }
+}

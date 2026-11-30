@@ -1,0 +1,171 @@
+{
+  "product_name": "Dabur Meswak Toothpaste",
+  "brand": "Dabur",
+  "variant": "Meswak Complete Oral Care",
+  "category": "Personal Care",
+  "subcategory": "Oral Care",
+  "description": "A scientifically formulated herbal toothpaste made with pure extract of the Miswak plant (Salvadora persica), traditionally used for centuries for natural oral care. It is designed to provide complete protection for teeth and gums, fighting plaque, tartar, and germs while ensuring fresh breath and strong teeth.",
+  "net_content": "200 g",
+  "pack_type": "Laminated tube in carton box",
+  "barcode": "8902714330072",
+
+  "ingredients": [
+    {
+      "name": "Calcium Carbonate",
+      "purpose": "Mild abrasive / Cleaning agent",
+      "concern_level": "low",
+      "notes": "Gently removes plaque and surface stains"
+    },
+    {
+      "name": "Sorbitol",
+      "purpose": "Humectant / Sweetener",
+      "concern_level": "low",
+      "notes": "Helps retain moisture and provides a sweet taste without sugar"
+    },
+    {
+      "name": "Water (Aqua)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base for the formulation"
+    },
+    {
+      "name": "Silica",
+      "purpose": "Abrasive / Thickening agent",
+      "concern_level": "low",
+      "notes": "Helps remove stains and provides texture"
+    },
+    {
+      "name": "Sodium Lauryl Sulfate",
+      "purpose": "Surfactant / Foaming agent",
+      "concern_level": "moderate",
+      "notes": "Creates foam for cleaning; may cause irritation in individuals with sensitive oral mucosa or mouth ulcers"
+    },
+    {
+      "name": "Flavour",
+      "purpose": "Flavoring agent",
+      "concern_level": "low",
+      "notes": "Provides the characteristic herbal taste"
+    },
+    {
+      "name": "Miswak Extract (Salvadora persica)",
+      "purpose": "Key active ingredient / Anti-bacterial, anti-inflammatory, astringent",
+      "concern_level": "low",
+      "notes": "Helps reduce tartar and plaque, prevents tooth decay, fights germs, and ensures healthy gums"
+    },
+    {
+      "name": "Cellulose Gum",
+      "purpose": "Thickener / Stabilizer",
+      "concern_level": "low",
+      "notes": "Controls viscosity and prevents separation"
+    },
+    {
+      "name": "Carrageenan",
+      "purpose": "Thickener / Binder",
+      "concern_level": "low",
+      "notes": "Helps maintain the texture and stability of the paste"
+    },
+    {
+      "name": "Sodium Silicate",
+      "purpose": "pH adjuster / Binder",
+      "concern_level": "low",
+      "notes": "Helps maintain the pH and consistency of the product"
+    },
+    {
+      "name": "Sodium Saccharin",
+      "purpose": "Artificial sweetener",
+      "concern_level": "low",
+      "notes": "Provides sweetness without calories"
+    },
+    {
+      "name": "Phenyl Carbinol (Benzyl Alcohol)",
+      "purpose": "Preservative / Fragrance",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth and contributes to the fragrance"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Herbal Toothpaste",
+    "intended_use": "Daily brushing for complete oral care, protection against tooth decay, plaque, tartar, and gum problems",
+    "suitable_for": ["Adults", "Daily use", "People with sensitive teeth and gums"],
+    "key_features": [
+      "Made with pure extract of Miswak (Salvadora persica)",
+      "Scientifically proven to reduce tartar and plaque",
+      "Fights germs and bacteria to keep gums healthy",
+      "Helps prevent tooth decay",
+      "Eliminates bad breath",
+      "Ensures strong teeth",
+      "Fluoride-free",
+      "Paraben-free",
+      "No Triclosan",
+      "No Formalin",
+      "Halal Certified"
+    ],
+    "fragrance": "Herbal / Miswak",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "fluoride_content": "Fluoride-free (as per label)",
+      "key_actives": ["Miswak Extract (Salvadora persica)"],
+      "certifications": ["Halal Certified"]
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Sodium Lauryl Sulfate (may cause irritation in individuals with sensitive gums or mouth ulcers)"
+    ],
+    "key_concerns": [
+      "Do not swallow",
+      "Keep out of reach of children",
+      "Not for use by children under 6 years without adult supervision",
+      "If irritation occurs, discontinue use"
+    ],
+    "usage_warnings": [
+      "Do not swallow. Spit out after brushing.",
+      "Keep out of reach of children.",
+      "For children under 6 years, use a pea-sized amount and supervise brushing.",
+      "Consult a dentist if symptoms persist."
+    ],
+    "usage_instructions": "Brush twice a day (morning and evening) for at least two minutes. Minimise swallowing and spit out after brushing. Use as directed on the label.",
+    "storage_instructions": "Store in a cool, dry place. Do not use if the carton seal is broken.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of water. If irritation occurs, seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "If swallowed in large amounts, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_daily_herbal_oral_care",
+    "positive_aspects": [
+      "Contains pure Miswak extract, a traditional and natural ingredient for oral care",
+      "Scientifically proven to reduce tartar and plaque",
+      "Fights germs and bacteria for healthy gums",
+      "Helps prevent tooth decay and eliminates bad breath",
+      "Fluoride-free and paraben-free formula",
+      "Halal certified"
+    ],
+    "potential_concerns": [
+      "Contains sodium lauryl sulfate (SLS), which may cause irritation in some users with sensitive gums or mouth ulcers"
+    ],
+    "recommendations": [
+      "Use as part of a twice-daily brushing routine",
+      "Do not use if you have a known allergy to any ingredient",
+      "Consult a dentist if symptoms persist or worsen"
+    ]
+  },
+
+  "manufacturer": "Dabur Bangladesh Private Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + official Dabur page + retailer listings",
+    "verified": true
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "product_name": "Parachute Advansed Beliphool Coconut Hair Oil",
+  "brand": "Parachute Advansed",
+  "variant": "Beliphool",
+  "category": "Personal Care",
+  "subcategory": "Hair Care",
+  "description": "A lightweight, non-sticky hair oil enriched with the goodness of coconut oil and methi (fenugreek seeds). It deeply nourishes hair from within, promoting thicker and healthier hair, while the soothing fragrance of Beliphool (Jasmine) calms the mind.",
+  "net_content": "300 ml",
+  "pack_type": "Plastic bottle",
+  "barcode": "8941174010971",
+  "ingredients": [
+    {
+      "name": "Coconut Oil (নারিকেল তেল)",
+      "purpose": "Primary emollient / Nourishing base",
+      "concern_level": "low",
+      "notes": "Stimulates hair growth, moisturizes hair, and adds a gorgeous lustre and shine.[reference:0]"
+    },
+    {
+      "name": "Mineral Oil (মিনারেল অয়েল)",
+      "purpose": "Emollient / Moisture sealant",
+      "concern_level": "low",
+      "notes": "Helps lock in moisture and contributes to the non-sticky, lightweight texture."
+    },
+    {
+      "name": "Methi (Fenugreek) Extract (মেথির নির্যাস)",
+      "purpose": "Active botanical / Hair growth promoter",
+      "concern_level": "low",
+      "notes": "Replenishes nutrients in the hair, adds distinct smoothness, and is known for promoting hair growth and thickness.[reference:1]"
+    },
+    {
+      "name": "Beliphool (Jasmine) Fragrance (সুগন্ধি)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides a soothing jasmine perfume that calms the mind; may trigger sensitivity in very reactive scalps.[reference:2]"
+    },
+    {
+      "name": "Vitamin E Acetate (ভিটামিন ই অ্যাসিটেট)",
+      "purpose": "Antioxidant / Conditioning",
+      "concern_level": "low",
+      "notes": "An antioxidant that helps protect hair from oxidative stress and environmental damage, improving texture and shine."
+    }
+  ],
+  "product_information": {
+    "product_type": "Hair Oil",
+    "intended_use": "Regular hair nourishment, promoting thickness and health",
+    "suitable_for": ["All hair types", "Thinning hair", "Hair fall concerns", "Dull hair"],
+    "key_features": [
+      "Enriched with Coconut Oil and Methi (Fenugreek Seeds)",
+      "Nourishes hair from within for thicker and healthier hair",
+      "Lightweight and non-sticky formula",
+      "Infused with the soothing perfume of Beliphool (Jasmine)",
+      "Ideal for regular use",
+      "Shelf Life: 24 months"
+    ],
+    "fragrance": "Beliphool (Jasmine)",
+    "is_fragrance_free": false,
+    "sulfate_free": true,
+    "paraben_free": true,
+    "additional_properties": {
+      "key_actives": ["Coconut Oil", "Methi (Fenugreek) Extract"],
+      "shelf_life": "24 months",
+      "benefits": ["Hair Growth", "Thickness", "Nourishment", "Soothing Fragrance"]
+    }
+  },
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Fragrance – may irritate very sensitive scalps"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid contact with eyes",
+      "Keep out of reach of children"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children."
+    ],
+    "usage_instructions": "Massage a generous amount of oil into the scalp and hair, focusing on the ends. Leave it on for an hour or two (or overnight for deep conditioning). Wash hair with a mild shampoo. Use 2-3 times a week for best results.[reference:3]",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight. Keep the cap tightly closed.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of soap and water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Do not induce vomiting. Rinse mouth with water. Seek medical advice if symptoms occur."
+    }
+  },
+  "product_assessment": {
+    "overall_rating": "good_for_hair_nourishment_and_thickness",
+    "positive_aspects": [
+      "Contains coconut oil and methi (fenugreek), both known for promoting hair health",
+      "Lightweight and non-sticky, suitable for regular use",
+      "Infused with a soothing jasmine fragrance",
+      "Nourishes hair from within to improve thickness and manageability"
+    ],
+    "potential_concerns": [
+      "Contains mineral oil, which some users may prefer to avoid",
+      "Fragrance may irritate very sensitive scalps"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have a sensitive scalp",
+      "Use 2-3 times a week for optimal results",
+      "Follow with a gentle shampoo to remove oil residue"
+    ]
+  },
+  "manufacturer": "Marico Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+  "source": {
+    "type": "product_label_image + retailer listings (Daraz, Chaldal, Rokomari)",
+    "verified": true
+  }
+}

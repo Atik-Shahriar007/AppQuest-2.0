@@ -1,0 +1,152 @@
+{
+  "product_name": "Lux Fresh Glow Tangerine Vitamin C + E Soap Bar",
+  "brand": "Lux",
+  "variant": "Fresh Glow (Tangerine)",
+  "category": "Personal Care",
+  "subcategory": "Bath & Body",
+  "description": "A moisturizing bathing soap bar infused with Vitamin C, Vitamin E, and tangerine extract, designed to cleanse, brighten, and hydrate the skin while providing a refreshing citrus fragrance.",
+  "net_content": "100 g",
+  "pack_type": "Plastic wrapper",
+  "barcode": "8941102469642",
+
+  "ingredients": [
+    {
+      "name": "Sodium Palmate",
+      "purpose": "Soap base / Surfactant",
+      "concern_level": "low",
+      "notes": "Primary cleansing agent derived from palm oil"
+    },
+    {
+      "name": "Sodium Palm Kernelate",
+      "purpose": "Soap base / Surfactant",
+      "concern_level": "low",
+      "notes": "Secondary cleansing agent derived from palm kernel oil"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Helps attract moisture to the skin, preventing dryness"
+    },
+    {
+      "name": "Perfume (Fragrance)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the tangerine scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Titanium Dioxide",
+      "purpose": "Opacifying agent / Colorant",
+      "concern_level": "low",
+      "notes": "Provides white color to the soap bar"
+    },
+    {
+      "name": "Sodium Ascorbyl Phosphate (Vitamin C)",
+      "purpose": "Antioxidant / Skin brightening",
+      "concern_level": "low",
+      "notes": "A stable form of Vitamin C that helps brighten skin and provide antioxidant benefits"
+    },
+    {
+      "name": "Tocopheryl Acetate (Vitamin E)",
+      "purpose": "Antioxidant / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Provides nutritious hydration and protects skin from damage"
+    },
+    {
+      "name": "Tetrasodium EDTA",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Helps maintain product stability"
+    },
+    {
+      "name": "Etidronic Acid",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Helps maintain product stability and prevents discoloration"
+    },
+    {
+      "name": "Citric Acid",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Balances the pH of the formulation"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Bathing Soap",
+    "intended_use": "Daily bathing to cleanse, brighten, and moisturize the skin",
+    "suitable_for": ["All skin types", "Adults", "Unisex"],
+    "key_features": [
+      "Infused with Vitamin C & E",
+      "Tangerine extract for a refreshing scent",
+      "Helps brighten skin and boost glow",
+      "Provides nutritious hydration",
+      "Suitable for daily use"
+    ],
+    "fragrance": "Tangerine",
+    "is_fragrance_free": false,
+    "sulfate_free": true,
+    "paraben_free": true,
+    "additional_properties": {
+      "key_actives": ["Sodium Ascorbyl Phosphate", "Tocopheryl Acetate"],
+      "skin_benefits": ["Brightening", "Hydrating", "Antioxidant protection"]
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Perfume (Fragrance) – may irritate very sensitive skin"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid contact with eyes",
+      "Keep out of reach of children",
+      "If irritation occurs, discontinue use"
+    ],
+    "usage_warnings": [
+      "For external use only. Not edible.",
+      "Keep away from children.",
+      "Store in a cool and dry place.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water."
+    ],
+    "usage_instructions": "Wet the soap and rub between hands or on a washcloth to create lather. Apply to the body, avoiding the eye area. Rinse thoroughly with water and dry.",
+    "storage_instructions": "Store in a cool, dry place. Keep the soap dry between uses to extend its life.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of water. If irritation occurs, seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_daily_brightening",
+    "positive_aspects": [
+      "Contains Vitamin C (Sodium Ascorbyl Phosphate) for skin brightening",
+      "Helps even out skin tone and reduce dark spots",
+      "Refreshing tangerine fragrance",
+      "Gentle cleansing suitable for daily use",
+      "Paraben-free and sulfate-free formula"
+    ],
+    "potential_concerns": [
+      "Contains fragrance which may irritate very sensitive skin"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation or rash develops",
+      "Use daily for best results"
+    ]
+  },
+
+  "manufacturer": "Unilever Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + official brand data + retailer listings",
+    "verified": true
+  }
+}

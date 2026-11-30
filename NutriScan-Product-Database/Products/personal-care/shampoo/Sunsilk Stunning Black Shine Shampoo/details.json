@@ -1,0 +1,210 @@
+{
+  "product_name": "Sunsilk Stunning Black Shine Shampoo",
+  "brand": "Sunsilk",
+  "variant": "Stunning Black Shine",
+  "category": "Personal Care",
+  "subcategory": "Hair Care",
+  "description": "A shampoo co-created with shine expert Jamal Hammadi, enriched with Amla Pearl Complex (Amla + Oil, Pearl Protein & Vitamin E) that nourishes hair from root to tip, reviving black hair and leaving it fuller, beautifully moisturized, and mesmerizingly shiny.",
+  "net_content": "170 ml",
+  "pack_type": "Plastic bottle",
+  "barcode": "8906189772474",
+
+  "ingredients": [
+    {
+      "name": "Water (Aqua)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base of the formulation"
+    },
+    {
+      "name": "Sodium Laureth Sulfate",
+      "purpose": "Primary surfactant / Cleansing agent",
+      "concern_level": "moderate",
+      "notes": "Effective cleanser; may be drying for very sensitive scalps with frequent use"
+    },
+    {
+      "name": "Dimethiconol and TEA-Dodecylbenzenesulfonate",
+      "purpose": "Conditioning / Smoothing agent",
+      "concern_level": "low",
+      "notes": "Provides softness and manageability to hair"
+    },
+    {
+      "name": "Cocamidopropyl Betaine",
+      "purpose": "Secondary surfactant / Foam booster",
+      "concern_level": "low",
+      "notes": "Milder co-surfactant derived from coconut oil"
+    },
+    {
+      "name": "Fragrance (Parfum)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the signature scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Sodium Chloride",
+      "purpose": "Viscosity controller",
+      "concern_level": "low",
+      "notes": "Common salt, adjusts thickness"
+    },
+    {
+      "name": "Carbomer",
+      "purpose": "Thickening agent",
+      "concern_level": "low",
+      "notes": "Controls viscosity and gel texture"
+    },
+    {
+      "name": "Guar Hydroxypropyltrimonium Chloride",
+      "purpose": "Conditioning agent",
+      "concern_level": "low",
+      "notes": "Improves wet combing and softness"
+    },
+    {
+      "name": "Sodium Hydroxide",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Used in small amounts to balance pH"
+    },
+    {
+      "name": "Preservative (e.g., DMDM Hydantoin)",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth"
+    },
+    {
+      "name": "Disodium EDTA",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Helps maintain product stability"
+    },
+    {
+      "name": "Mica and Titanium Dioxide",
+      "purpose": "Opacifying / Pearlescent agents",
+      "concern_level": "low",
+      "notes": "Gives the product its visual appearance"
+    },
+    {
+      "name": "Lysine Hydrochloride",
+      "purpose": "Amino acid / Conditioning",
+      "concern_level": "low",
+      "notes": "Supports hair strength"
+    },
+    {
+      "name": "Ethylhexyl Methoxycinnamate",
+      "purpose": "UV filter",
+      "concern_level": "low",
+      "notes": "Helps protect hair from sun damage"
+    },
+    {
+      "name": "Hydrolyzed Conchiolin Protein (Pearl Extract)",
+      "purpose": "Conditioning / Moisture-binding",
+      "concern_level": "low",
+      "notes": "Key active in the Amla Pearl Complex"
+    },
+    {
+      "name": "Phyllanthus Emblica (Amla) Flower Extract",
+      "purpose": "Antioxidant / Hair conditioning",
+      "concern_level": "low",
+      "notes": "Traditional ingredient known for hair benefits"
+    },
+    {
+      "name": "Prunus Dulcis (Sweet Almond) Oil",
+      "purpose": "Emollient / Conditioning",
+      "concern_level": "low",
+      "notes": "Nourishes and softens hair"
+    },
+    {
+      "name": "Tocopheryl Acetate (Vitamin E)",
+      "purpose": "Antioxidant / Conditioning",
+      "concern_level": "low",
+      "notes": "Protects hair from oxidative stress"
+    },
+    {
+      "name": "Citric Acid",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Balances formula pH"
+    },
+    {
+      "name": "CI 77266",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Gives the shampoo its black color"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Shampoo",
+    "intended_use": "Daily cleansing and shine enhancement for black hair",
+    "suitable_for": ["All hair types", "Dull hair", "Dry hair", "Frizzy hair"],
+    "key_features": [
+      "Enriched with Amla Pearl Complex (Amla + Oil, Pearl Protein & Vitamin E)",
+      "Provides up to 24 hours of long-lasting shine",
+      "Makes hair look fuller, moisturized, and shinier from the first wash",
+      "Co-created with Hollywood shine expert Jamal Hammadi",
+      "Paraben-free"
+    ],
+    "fragrance": "Soothing floral/fruity fragrance",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "technology": "Amla Pearl Complex",
+      "ph_level": "4-9"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Sodium Laureth Sulfate (may irritate very sensitive scalps)",
+      "Fragrance (Parfum)"
+    ],
+    "key_concerns": [
+      "Avoid contact with eyes; if contact occurs, rinse thoroughly with water",
+      "For external use only",
+      "Discontinue if irritation develops"
+    ],
+    "usage_warnings": [
+      "Avoid contact with eyes. If eye contact occurs, rinse immediately with plenty of water.",
+      "Keep out of reach of children.",
+      "Do not swallow."
+    ],
+    "usage_instructions": "Wet hair thoroughly. Apply a generous amount of shampoo and massage gently into the scalp to create a rich lather. Rinse thoroughly with clean water. Repeat if desired. For best results, follow with Sunsilk Stunning Black Shine Conditioner.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of soap and water. If irritation occurs, seek medical advice.",
+      "inhalation": "Move to fresh air. If symptoms persist, seek medical advice.",
+      "ingestion": "Do not induce vomiting. Rinse mouth with water. Seek medical advice immediately."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_hair_shine",
+    "positive_aspects": [
+      "Contains Amla Pearl Complex with Pearl Protein, Amla extract, and Vitamin E for nourishment",
+      "Provides noticeable shine and moisture from the first wash",
+      "Paraben-free formula",
+      "Suitable for daily use on all hair types"
+    ],
+    "potential_concerns": [
+      "Contains sulfates (SLES) which may be drying for very sensitive or damaged hair",
+      "Fragrance may irritate extremely reactive scalps"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Follow with a conditioner to maintain hair softness and maximize shine",
+      "Use as directed; overuse may lead to product buildup on the scalp"
+    ]
+  },
+
+  "manufacturer": "Unilever Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + retailer listing (Rokomari, Daraz) + official Sunsilk page",
+    "verified": true
+  }
+}

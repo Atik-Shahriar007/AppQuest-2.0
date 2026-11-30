@@ -1,0 +1,109 @@
+{
+  "product_name": "Jui Pure Coconut Oil",
+  "brand": "Jui",
+  "variant": "Pure Coconut Oil (Plastic Bottle)",
+  "category": "Personal Care",
+  "subcategory": "Hair Care",
+  "description": "A 100% pure, organic extra-virgin coconut oil extracted from the first crushed coconut without any preservatives, bleaching agents, or artificial additives. Naturally enriched with Vitamin E and multi-vitamins, it deeply nourishes the scalp, strengthens hair roots, and restores natural shine.",
+  "net_content": "200 ml",
+  "pack_type": "Plastic bottle",
+  "barcode": "8941100500477",
+  "ingredients": [
+    {
+      "name": "Coconut Oil (নারিকেল তেল)",
+      "purpose": "Primary emollient / Nourishing base",
+      "concern_level": "low",
+      "notes": "100% pure extra-virgin coconut oil; provides deep nourishment, strengthens hair roots, and locks in moisture."
+    },
+    {
+      "name": "Vitamin E (ভিটামিন-ই)",
+      "purpose": "Antioxidant / Conditioning",
+      "concern_level": "low",
+      "notes": "Naturally occurring in the extracted coconut oil; protects hair from oxidative stress and improves texture and shine."
+    }
+  ],
+  "product_information": {
+    "product_type": "Coconut Hair Oil",
+    "intended_use": "Daily scalp and hair nourishment for stronger roots, reduced dryness, and enhanced shine",
+    "suitable_for": [
+      "All hair types",
+      "Dry and frizzy hair",
+      "Weak hair roots",
+      "Dull hair",
+      "Skin care (as a moisturizer)"
+    ],
+    "key_features": [
+      "100% pure, organic extra-virgin coconut oil",
+      "Extracted from first-crushed coconut without preservatives or bleaching agents",
+      "Naturally enriched with Vitamin E and multi-vitamins",
+      "Strengthens hair roots",
+      "Reduces dry hair and increases shine",
+      "ISO 9001:2015 and ISO 22716:2007 (CGMP) certified",
+      "BSTI approved"
+    ],
+    "fragrance": "Natural coconut aroma (no added fragrance)",
+    "is_fragrance_free": true,
+    "sulfate_free": true,
+    "paraben_free": true,
+    "additional_properties": {
+      "key_actives": ["Coconut Oil", "Vitamin E"],
+      "extraction_method": "First-crushed coconut milk, extra-virgin process",
+      "certifications": ["ISO 9001:2015", "ISO 22716:2007 (CGMP)", "BSTI"],
+      "shelf_life": "24 months"
+    }
+  },
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Coconut oil – may cause sensitivity in individuals with coconut allergy"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid contact with eyes",
+      "Keep out of reach of children",
+      "Discontinue if irritation or rash develops"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "Do not swallow."
+    ],
+    "usage_instructions": "Take a small amount of oil, rub it between your palms, and run your hands through the length of your hair. Massage gently into the scalp. For best results, leave it on overnight and apply 3–4 times a week. Wash off with a mild shampoo.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight. Keep the cap tightly closed. Coconut oil may solidify at low temperatures; warm slightly before use if needed.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of soap and water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Do not induce vomiting. Rinse mouth with water. Seek medical advice if symptoms occur."
+    }
+  },
+  "product_assessment": {
+    "overall_rating": "good_for_hair_nourishment",
+    "positive_aspects": [
+      "100% pure, organic extra-virgin coconut oil with no additives or preservatives",
+      "Naturally enriched with Vitamin E and multi-vitamins",
+      "Strengthens hair roots, reduces dryness, and boosts shine",
+      "Suitable for both hair and skin care",
+      "Manufactured by a trusted Bangladeshi brand with ISO and BSTI certifications"
+    ],
+    "potential_concerns": [
+      "Contains coconut oil, which may not suit individuals with coconut allergies",
+      "Solidifies at cooler temperatures (natural property of coconut oil)"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have a sensitive scalp or skin",
+      "Use 3–4 times a week for optimal results",
+      "Warm the oil slightly if it solidifies in winter",
+      "Follow with a gentle shampoo to remove excess oil"
+    ]
+  },
+  "manufacturer": "Square Toiletries Limited",
+  "country_of_origin": "Bangladesh",
+  "source": {
+    "type": "product_label_image + official Square Toiletries website + retailer listings (cartup.com, Daraz, Rokomari)",
+    "verified": true
+  }
+}

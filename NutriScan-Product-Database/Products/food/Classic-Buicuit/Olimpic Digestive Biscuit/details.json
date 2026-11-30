@@ -1,0 +1,20 @@
+{
+  "product_name": "Digestive High Fiber Biscuit",
+  "brand": "Olympic",
+  "category": "Bakery",
+  "net_weight": "250g",
+  "barcode": "0745114130754",
+  "halal_status": "halal",
+  "child_suitability": "not_suitable",
+  "ingredients": "Wheat Flour, Wheat Bran, Sugar, Edible Vegetable Oils & Fats (Palm), Rice Powder, Skimmed Milk Powder, Malt Extract, Soya Lecithin (E-322), Salt, Leavening Agents [Sodium Bicarbonate: E-500(ii) & Ammonium Bicarbonate: E-503(ii)], Acidity Regulator (E-450), Dough Conditioner (E-223) and Antioxidant (E-319).",
+  "nutrition_per_100g": {
+    "total_fat_g": 19,
+    "saturated_fat_g": 9,
+    "trans_fat_g": "0.5",
+    "cholesterol_mg": 0,
+    "sodium_mg": 410,
+    "total_carbohydrate_g": 68,
+    "total_sugar_g": 18,
+    "protein_g": 8
+  }
+}

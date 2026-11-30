@@ -1,0 +1,20 @@
+{
+  "product_name": "Classic Thai Soup",
+  "brand": "Knorr",
+  "category": "Instant Food",
+  "net_weight": "28g",
+  "barcode": "8941100612019",
+  "halal_status": "halal",
+  "child_suitability": "not_suitable",
+  "ingredients": "Refined Wheat Flour, Sugar, Salt, Soya Protein, Dehydrated Chicken Meat, Hydrolyzed Vegetable Protein, Hydrogenated Vegetable Oil, Flavor Enhancers (627 and 631), Onion Powder, Garlic Powder, Red Chili Flakes, Spices, Acidity Regulator (330), Ginger Bits, Shrimp Powder, Tomato Powder, Dehydrated Leeks, Lemongrass Flavor (Natural Flavor).",
+  "nutrition_per_100g": {
+    "total_fat_g": 3.8,
+    "saturated_fat_g": 3.8,
+    "trans_fat_g": "0.02",
+    "cholesterol_mg": 0,
+    "sodium_mg": 4239,
+    "total_carbohydrate_g": 63.8,
+    "total_sugar_g": 22.9,
+    "protein_g": 10.2
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "product_name": "Pond's Moisturising Body Lotion",
+  "brand": "Pond's",
+  "variant": "Triple Vitamin (B3, E & C)",
+  "category": "Personal Care",
+  "subcategory": "Bath & Body",
+  "description": "A lightweight, non-greasy body lotion formulated with a Triple Vitamin blend (B3, E, and C) that provides 3X deep moisturization. It repairs dry skin, renews damaged cells from within, and delivers up to 24 hours of hydration for soft, smooth, and radiant skin.",
+  "net_content": "200 ml (186 g)",
+  "pack_type": "Plastic bottle",
+  "barcode": "8941100619612",
+
+  "ingredients": [
+    {
+      "name": "Water (Aqua)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base for the formulation"
+    },
+    {
+      "name": "Mineral Oil (Paraffinum Liquidum)",
+      "purpose": "Emollient / Moisturizer",
+      "concern_level": "low",
+      "notes": "Forms a protective barrier on the skin to prevent moisture loss; well-tolerated in cosmetic use"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the skin, helping to keep it hydrated and soft"
+    },
+    {
+      "name": "Cetearyl Alcohol",
+      "purpose": "Emollient / Emulsifier",
+      "concern_level": "low",
+      "notes": "A fatty alcohol that softens the skin and helps stabilize the lotion"
+    },
+    {
+      "name": "Niacinamide (Vitamin B3)",
+      "purpose": "Key active / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Brightens skin, evens out skin tone, and strengthens the skin's moisture barrier"
+    },
+    {
+      "name": "Sodium Cetearyl Sulfate",
+      "purpose": "Emulsifier / Surfactant",
+      "concern_level": "low",
+      "notes": "Helps mix oil and water components in the lotion"
+    },
+    {
+      "name": "Dimethicone",
+      "purpose": "Silicone / Skin protectant",
+      "concern_level": "low",
+      "notes": "Provides a smooth, silky feel and helps lock in moisture without a greasy afterfeel"
+    },
+    {
+      "name": "Glyceryl Stearate",
+      "purpose": "Emulsifier / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Helps soften the skin and improves the texture of the lotion"
+    },
+    {
+      "name": "Paraffin",
+      "purpose": "Emollient / Texture enhancer",
+      "concern_level": "low",
+      "notes": "Adds a protective layer and contributes to the lotion's consistency"
+    },
+    {
+      "name": "Fragrance (Parfum)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's classic scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Microcrystalline Wax",
+      "purpose": "Thickener / Emollient",
+      "concern_level": "low",
+      "notes": "Helps give the lotion its structure and provides a protective barrier"
+    },
+    {
+      "name": "Cellulose Gum",
+      "purpose": "Thickener / Stabilizer",
+      "concern_level": "low",
+      "notes": "Controls viscosity and prevents separation"
+    },
+    {
+      "name": "Disodium EDTA",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Maintains product stability by binding metal ions"
+    },
+    {
+      "name": "Preservatives (e.g., Methylparaben, Propylparaben)",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth; generally safe at cosmetic concentrations"
+    },
+    {
+      "name": "Tocopheryl Acetate (Vitamin E)",
+      "purpose": "Key active / Antioxidant",
+      "concern_level": "low",
+      "notes": "Provides antioxidant protection and helps maintain skin's moisture barrier"
+    },
+    {
+      "name": "Benzophenone-3",
+      "purpose": "UV filter",
+      "concern_level": "low",
+      "notes": "Helps protect the product and skin from UV degradation"
+    },
+    {
+      "name": "BHT",
+      "purpose": "Antioxidant",
+      "concern_level": "low",
+      "notes": "Preserves the product by preventing oxidation"
+    },
+    {
+      "name": "Sodium Ascorbyl Phosphate (Vitamin C)",
+      "purpose": "Key active / Antioxidant",
+      "concern_level": "low",
+      "notes": "A stable Vitamin C derivative that brightens skin and helps reduce dark spots"
+    },
+    {
+      "name": "Simethicone",
+      "purpose": "Antifoaming agent / Skin protectant",
+      "concern_level": "low",
+      "notes": "Helps prevent foam during manufacturing and adds a smooth feel"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Body Lotion",
+    "intended_use": "Daily moisturization for dry skin",
+    "suitable_for": ["Dry Skin", "Normal Skin", "All Skin Types"],
+    "key_features": [
+      "Enriched with Triple Vitamins B3, E & C",
+      "Provides 3X moisturization",
+      "24-hour hydration for lasting softness",
+      "Repairs dry skin and renews damaged cells",
+      "Lightweight & non-greasy formula",
+      "pH balanced formula (pH 5-8)"
+    ],
+    "fragrance": "Classic Pond's scent",
+    "is_fragrance_free": false,
+    "sulfate_free": true,
+    "paraben_free": false,
+    "additional_properties": {
+      "ph_level": "5-8",
+      "key_actives": ["Niacinamide (Vitamin B3)", "Tocopheryl Acetate (Vitamin E)", "Sodium Ascorbyl Phosphate (Vitamin C)"]
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [
+      "Fragrance (Parfum)"
+    ],
+    "potential_irritants": [
+      "Fragrance (Parfum) – may irritate very sensitive skin",
+      "Benzophenone-3 – can cause contact sensitivity in some individuals"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid direct contact with eyes",
+      "Keep out of reach of children",
+      "Discontinue if irritation or rash develops"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "If irritation or rash develops, discontinue use and consult a doctor."
+    ],
+    "usage_instructions": "Apply generously all over the body, focusing on dry areas, after a bath or whenever skin feels dry. Massage gently in circular motions until fully absorbed. For best results, use twice daily as part of your skincare routine.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "excellent_for_dry_skin",
+    "positive_aspects": [
+      "Clinically proven 3X moisturization for deep hydration",
+      "Contains Niacinamide (Vitamin B3) for skin barrier support and brightening",
+      "Enriched with Vitamins E and C for antioxidant protection",
+      "24-hour hydration for long-lasting softness",
+      "Lightweight, non-greasy formula suitable for daily use",
+      "pH-balanced formula compatible with skin's natural pH"
+    ],
+    "potential_concerns": [
+      "Contains fragrance which may irritate very sensitive skin",
+      "Contains parabens (methylparaben, propylparaben)"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation or rash develops",
+      "Use twice daily for best results"
+    ]
+  },
+
+  "manufacturer": "Unilever Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + retailer listings (Daraz, Rokomari, Netmeds) + ingredient safety databases",
+    "verified": true
+  }
+}

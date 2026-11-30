@@ -1,0 +1,197 @@
+{
+  "product_name": "Himalaya Oil Clear Lemon Face Wash",
+  "brand": "Himalaya",
+  "variant": "Oil Clear (Lemon)",
+  "category": "Personal Care",
+  "subcategory": "Facial Care",
+  "description": "A soap-free, clinically tested facial wash enriched with Lemon and Honey that gently cleanses excess oil, removes impurities, and provides up to 12 hours of oil control without leaving the skin dry or stretched.",
+  "net_content": "100 ml",
+  "pack_type": "Plastic tube",
+  "barcode": "8908008142086",
+
+  "ingredients": [
+    {
+      "name": "Aqua",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Water base for the formulation"
+    },
+    {
+      "name": "Citrus Limon (Lemon) Peel Extract",
+      "purpose": "Key active / Astringent",
+      "concern_level": "low",
+      "notes": "Natural extract with astringent and cooling properties that helps control excess oil"
+    },
+    {
+      "name": "Ammonium Lauryl Sulfate",
+      "purpose": "Primary surfactant / Cleansing agent",
+      "concern_level": "moderate",
+      "notes": "Effective cleanser; may be drying for very sensitive skin with frequent use"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the skin, preventing post-wash dryness"
+    },
+    {
+      "name": "Cocamidopropyl Betaine",
+      "purpose": "Secondary surfactant / Foam booster",
+      "concern_level": "low",
+      "notes": "Milder co-surfactant derived from coconut oil that enhances foam"
+    },
+    {
+      "name": "Honey (Madhu)",
+      "purpose": "Key active / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Natural humectant and antibacterial agent that deeply cleanses and moisturizes"
+    },
+    {
+      "name": "Sodium Cocoyl Glutamate & Disodium Cocoyl Glutamate",
+      "purpose": "Mild surfactants",
+      "concern_level": "low",
+      "notes": "Gentle, amino acid-derived cleansers suitable for sensitive skin"
+    },
+    {
+      "name": "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+      "purpose": "Thickener / Texture enhancer",
+      "concern_level": "low",
+      "notes": "Controls viscosity and provides a smooth gel-like texture"
+    },
+    {
+      "name": "Phenoxyethanol & Ethylhexylglycerin",
+      "purpose": "Preservative system",
+      "concern_level": "low",
+      "notes": "Broad-spectrum preservative combination to prevent microbial growth"
+    },
+    {
+      "name": "Fragrance (Parfum)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's citrus scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Sodium Hydroxide",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Balances the pH to be skin-friendly"
+    },
+    {
+      "name": "Sodium Metabisulfite",
+      "purpose": "Antioxidant / Preservative",
+      "concern_level": "low",
+      "notes": "Prevents oxidation and maintains product stability"
+    },
+    {
+      "name": "Salicylic Acid",
+      "purpose": "Exfoliant / Anti-acne agent",
+      "concern_level": "moderate",
+      "notes": "A BHA that helps unclog pores and remove dead skin cells; may be drying for some"
+    },
+    {
+      "name": "Citric Acid",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Balances the pH and contributes to product stability"
+    },
+    {
+      "name": "Jojoba Ester",
+      "purpose": "Emollient / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Helps moisturize and soothe the skin"
+    },
+    {
+      "name": "Annatto (CI 75120)",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Natural yellow-orange pigment that gives the product its characteristic color"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Face Wash (Gel)",
+    "intended_use": "Daily facial cleansing for oily and combination skin",
+    "suitable_for": ["Oily Skin", "Combination Skin", "Normal Skin"],
+    "key_features": [
+      "Provides up to 12 hours of oil control",
+      "Soap-free and pH-balanced formula (pH 5.5-6.5)",
+      "Clinically tested and dermatologically tested",
+      "Enriched with Lemon (astringent) and Honey (deep cleansing)",
+      "Removes excess oil without leaving skin feeling dry or stretched",
+      "Contains natural beads for gentle exfoliation"
+    ],
+    "fragrance": "Fresh Lemon",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "ph_level": "5.5-6.5",
+      "key_actives": ["Citrus Limon Peel Extract", "Honey", "Salicylic Acid"],
+      "soap_free": true,
+      "oil_control_duration": "Up to 12 hours"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [
+      "Fragrance (Parfum)"
+    ],
+    "potential_irritants": [
+      "Ammonium Lauryl Sulfate (may irritate very sensitive skin)",
+      "Salicylic Acid (can be drying for sensitive skin)",
+      "Fragrance (Parfum) – may irritate very sensitive skin"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid contact with eyes",
+      "Keep out of reach of children",
+      "Discontinue if irritation or rash develops"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "Store in a cool and dry place, away from direct sunlight."
+    ],
+    "usage_instructions": "Wet face and neck. Apply a small amount of Himalaya Oil Clear Lemon Face Wash and gently massage in circular motions. Rinse thoroughly with water and pat dry. Use twice daily for best results.",
+    "storage_instructions": "Store in a cool and dry place, away from direct sunlight.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_oily_skin",
+    "positive_aspects": [
+      "Clinically proven to provide up to 12 hours of oil control",
+      "Soap-free and pH-balanced formula suitable for daily use",
+      "Enriched with natural Lemon and Honey for cleansing and moisturizing",
+      "Contains Salicylic Acid for gentle exfoliation and pore care",
+      "Dermatologically tested"
+    ],
+    "potential_concerns": [
+      "Contains Ammonium Lauryl Sulfate, which may be drying for very sensitive skin",
+      "Contains Salicylic Acid, which can increase sun sensitivity",
+      "Contains fragrance"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Use a moisturizer and sun protection during the day as Salicylic Acid can increase sun sensitivity",
+      "Discontinue use if irritation or rash develops"
+    ]
+  },
+
+  "manufacturer": "Himalaya Wellness Company",
+  "country_of_origin": "India",
+
+  "source": {
+    "type": "product_label_image + official Himalaya page + retailer listings (1mg, Flipkart) + ingredient safety databases",
+    "verified": true
+  }
+}

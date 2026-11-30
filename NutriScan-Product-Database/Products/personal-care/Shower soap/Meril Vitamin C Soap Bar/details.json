@@ -1,0 +1,151 @@
+{
+  "product_name": "Meril Vitamin C Soap Bar",
+  "brand": "Meril",
+  "variant": "Lemon & Lime",
+  "category": "Personal Care",
+  "subcategory": "Bath & Body",
+  "description": "A refreshing soap bar enriched with Vitamin C and lemon & lime extracts to brighten skin, even out skin tone, reduce dark spots, and provide a thorough yet gentle cleanse for a fresh and radiant complexion.",
+  "net_content": "150 g",
+  "pack_type": "Carton box",
+  "barcode": "8941100504734",
+
+  "ingredients": [
+    {
+      "name": "Sodium Soap",
+      "purpose": "Soap base / Surfactant",
+      "concern_level": "low",
+      "notes": "Primary cleansing agent"
+    },
+    {
+      "name": "Aqua",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Water base for the formulation"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Helps attract moisture to the skin, preventing dryness"
+    },
+    {
+      "name": "Titanium Dioxide",
+      "purpose": "Opacifying agent / Colorant",
+      "concern_level": "low",
+      "notes": "Provides white color to the soap bar"
+    },
+    {
+      "name": "EDTA",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Helps maintain product stability"
+    },
+    {
+      "name": "Perfume",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the lemon and lime scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Sodium Ascorbyl Phosphate",
+      "purpose": "Vitamin C derivative / Antioxidant",
+      "concern_level": "low",
+      "notes": "Stable form of Vitamin C that brightens skin and provides antioxidant benefits"
+    },
+    {
+      "name": "CI 11680",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic yellow dye"
+    },
+    {
+      "name": "CI 74260",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic green dye"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Bathing Soap",
+    "intended_use": "Daily bathing to cleanse, brighten, and refresh the skin",
+    "suitable_for": ["All skin types", "Adults", "Unisex"],
+    "key_features": [
+      "Enriched with Vitamin C",
+      "Brightens skin and improves natural glow",
+      "Evens skin tone and reduces dark spots",
+      "Infused with lemon and lime for a refreshing fragrance",
+      "Cleanses gently",
+      "Boosts radiance with regular use",
+      "No harsh chemicals",
+      "ISO 22716:2007 (CGMP) Certified",
+      "ISO 9001:2015 Certified",
+      "BSTI approved"
+    ],
+    "fragrance": "Lemon & Lime",
+    "is_fragrance_free": false,
+    "sulfate_free": true,
+    "paraben_free": true,
+    "additional_properties": {
+      "key_actives": ["Sodium Ascorbyl Phosphate"],
+      "certifications": ["ISO 22716:2007 (CGMP)", "ISO 9001:2015", "BSTI"]
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Perfume (Fragrance) – may irritate very sensitive skin"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid direct contact with eyes",
+      "Keep out of reach of children",
+      "If irritation occurs, discontinue use"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "If irritation or rash develops, discontinue use."
+    ],
+    "usage_instructions": "Wet skin with water. Lather the soap in hands or directly on skin to create a rich foam. Gently massage onto face and body in circular motions, avoiding the eye area. Rinse thoroughly with water and pat dry. Use daily for best results.",
+    "storage_instructions": "Store in a cool, dry place. Keep the soap dry between uses to extend its life.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_daily_brightening",
+    "positive_aspects": [
+      "Contains Vitamin C (Sodium Ascorbyl Phosphate) for skin brightening",
+      "Helps even out skin tone and reduce dark spots",
+      "Refreshing lemon and lime fragrance",
+      "Gentle cleansing suitable for daily use",
+      "Paraben-free and sulfate-free formula"
+    ],
+    "potential_concerns": [
+      "Contains fragrance which may irritate very sensitive skin"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation or rash develops",
+      "Use daily for best results"
+    ]
+  },
+
+  "manufacturer": "Square Toiletries Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + official Square Toiletries page",
+    "verified": true
+  }
+}

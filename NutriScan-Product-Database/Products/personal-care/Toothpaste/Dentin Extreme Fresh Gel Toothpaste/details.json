@@ -1,0 +1,163 @@
+{
+  "product_name": "Dentin Extreme Fresh Gel Toothpaste",
+  "brand": "Dentin",
+  "variant": "Extreme Fresh",
+  "category": "Personal Care",
+  "subcategory": "Oral Care",
+  "description": "A gel toothpaste formulated to provide long-lasting fresh breath, fight plaque, and protect gums for up to 12 hours.",
+  "net_content": "40 g",
+  "pack_type": "Laminated tube in carton box",
+  "barcode": "812211022821",
+
+  "ingredients": [
+    {
+      "name": "Sorbitol",
+      "purpose": "Humectant / Sweetener",
+      "concern_level": "low",
+      "notes": "Helps retain moisture and provides a sweet taste without sugar"
+    },
+    {
+      "name": "Aqua (Water)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base for the formulation"
+    },
+    {
+      "name": "Hydrated Silica",
+      "purpose": "Abrasive / Cleaning agent",
+      "concern_level": "low",
+      "notes": "Gently removes plaque and surface stains"
+    },
+    {
+      "name": "PEG-8",
+      "purpose": "Solubilizer / Binder",
+      "concern_level": "low",
+      "notes": "Helps dissolve ingredients and maintain texture"
+    },
+    {
+      "name": "Sodium Lauryl Sulfate",
+      "purpose": "Surfactant / Foaming agent",
+      "concern_level": "moderate",
+      "notes": "Creates foam for cleaning; may cause irritation in individuals with sensitive oral mucosa or mouth ulcers"
+    },
+    {
+      "name": "Aroma (Flavor)",
+      "purpose": "Flavoring agent",
+      "concern_level": "low",
+      "notes": "Provides a fresh, minty taste"
+    },
+    {
+      "name": "Xanthan Gum",
+      "purpose": "Thickener / Stabilizer",
+      "concern_level": "low",
+      "notes": "Controls viscosity and prevents separation"
+    },
+    {
+      "name": "Sodium Fluoride",
+      "purpose": "Anti-cavity agent (Fluoride source)",
+      "concern_level": "low",
+      "notes": "Provides fluoride to strengthen enamel and prevent cavities"
+    },
+    {
+      "name": "Sodium Saccharin",
+      "purpose": "Artificial sweetener",
+      "concern_level": "low",
+      "notes": "Provides sweetness without calories"
+    },
+    {
+      "name": "Methylparaben",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth"
+    },
+    {
+      "name": "Sodium Propylparaben",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth"
+    },
+    {
+      "name": "CI 42090",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic blue dye used for product color"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Gel Toothpaste",
+    "intended_use": "Daily brushing to maintain oral hygiene and provide fresh breath",
+    "suitable_for": ["Adults", "Daily use"],
+    "key_features": [
+      "Provides 12-hour fresh breath",
+      "Confidence in every breath",
+      "Fights plaque",
+      "Protects gums",
+      "Gel formula"
+    ],
+    "fragrance": "Mint / Fresh",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": false,
+    "additional_properties": {
+      "fluoride_content": "Contains sodium fluoride (exact ppm not specified on visible label)",
+      "key_actives": ["Sodium Fluoride"]
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Sodium Lauryl Sulfate (may cause irritation in individuals with sensitive gums or mouth ulcers)"
+    ],
+    "key_concerns": [
+      "Do not swallow",
+      "Keep out of reach of children",
+      "Not for use by children under 12 years of age unless advised by a dentist",
+      "If irritation occurs, discontinue use"
+    ],
+    "usage_warnings": [
+      "Keep out of reach of children.",
+      "Do not swallow. Spit out after brushing.",
+      "Not for use by children under 12 years of age.",
+      "If symptoms persist, consult a dentist."
+    ],
+    "usage_instructions": "Brush twice a day (morning and evening) for at least two minutes. Minimise swallowing and spit out after brushing. Use as directed on the label.",
+    "storage_instructions": "Store in a cool, dry place. Do not use if the carton seal is broken.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of water. If irritation occurs, seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "If swallowed in large amounts, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_daily_freshness",
+    "positive_aspects": [
+      "Provides 12-hour fresh breath",
+      "Contains fluoride for cavity protection",
+      "Gel formula for a smooth brushing experience",
+      "Manufactured by a reputable local company (Pran Group)"
+    ],
+    "potential_concerns": [
+      "Contains sodium lauryl sulfate (SLS), which may cause irritation in some users with sensitive gums or mouth ulcers",
+      "Contains parabens (methylparaben, propylparaben)"
+    ],
+    "recommendations": [
+      "Use as part of a twice-daily brushing routine",
+      "Do not use if you have a known allergy to any ingredient",
+      "Consult a dentist if sensitivity persists or worsens"
+    ]
+  },
+
+  "manufacturer": "Advance Personal Care Limited (Pran Group)",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + web_search",
+    "verified": false
+  }
+}

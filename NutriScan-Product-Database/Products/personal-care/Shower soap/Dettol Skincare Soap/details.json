@@ -1,0 +1,245 @@
+{
+  "product_name": "Dettol Skincare Soap",
+  "brand": "Dettol",
+  "variant": "Skincare (2x Moisturizers with Argan Oil)",
+  "category": "Personal Care",
+  "subcategory": "Bath & Body",
+  "description": "A moisturizing bathing soap enriched with 2X moisturizers and Argan Oil. It provides trusted Dettol germ protection while keeping skin soft, smooth, and healthy.",
+  "net_content": "120 g",
+  "pack_type": "Carton box",
+  "barcode": "8941100775363",
+
+  "ingredients": [
+    {
+      "name": "Sodium Palmate",
+      "purpose": "Soap base / Surfactant",
+      "concern_level": "low",
+      "notes": "Primary cleansing agent derived from palm oil"
+    },
+    {
+      "name": "Sodium Palm Kernelate",
+      "purpose": "Soap base / Surfactant",
+      "concern_level": "low",
+      "notes": "Secondary cleansing agent derived from palm kernel oil"
+    },
+    {
+      "name": "Aqua",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Water base for the formulation"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the skin, preventing dryness"
+    },
+    {
+      "name": "Parfum",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Sodium Chloride",
+      "purpose": "Thickener / Viscosity controller",
+      "concern_level": "low",
+      "notes": "Common salt, helps control soap hardness"
+    },
+    {
+      "name": "Etidronic Acid",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Helps maintain product stability"
+    },
+    {
+      "name": "Tetrasodium EDTA",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Binds metal ions to maintain product quality"
+    },
+    {
+      "name": "PEG-7 Amodimethicone",
+      "purpose": "Conditioning agent / Silicone",
+      "concern_level": "low",
+      "notes": "Provides a silky, smooth feel to the skin (listed as 'Silicone SLM' on the label)"
+    },
+    {
+      "name": "Cymbopogon Flexuosus Oil",
+      "purpose": "Fragrance / Essential oil",
+      "concern_level": "low",
+      "notes": "Lemongrass oil, provides a fresh scent"
+    },
+    {
+      "name": "Trideceth-10",
+      "purpose": "Emulsifier / Surfactant",
+      "concern_level": "low",
+      "notes": "Helps solubilize oils and fragrance"
+    },
+    {
+      "name": "Disodium Distyrylbiphenyl Disulfonate",
+      "purpose": "Optical brightener",
+      "concern_level": "low",
+      "notes": "Helps maintain the soap's color"
+    },
+    {
+      "name": "Argania Spinosa Kernel Oil (Argan Oil)",
+      "purpose": "Key active / Emollient",
+      "concern_level": "low",
+      "notes": "Rich in fatty acids and vitamin E, deeply moisturizes and nourishes skin"
+    },
+    {
+      "name": "Hydroxypropyl Cyclodextrin",
+      "purpose": "Stabilizer / Encapsulating agent",
+      "concern_level": "low",
+      "notes": "Helps stabilize the fragrance and active ingredients"
+    },
+    {
+      "name": "Tetrabutylammonium Bromide",
+      "purpose": "Phase stabilizer",
+      "concern_level": "low",
+      "notes": "Helps maintain the soap's structure"
+    },
+    {
+      "name": "Acetic Acid",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Balances the pH of the formulation"
+    },
+    {
+      "name": "Citronellol",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Amyl Cinnamal",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Citral",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Geraniol",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Alpha-Isomethyl Ionone",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Limonene",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Linalool",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "CI 77891",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Titanium dioxide, provides white color"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Bathing Soap",
+    "intended_use": "Daily bathing to cleanse, moisturize, and protect skin from germs",
+    "suitable_for": ["All skin types", "Dry skin", "Adults", "Unisex"],
+    "key_features": [
+      "2X Moisturizers with Argan Oil",
+      "Protects from 99.9% germs",
+      "Dermatologically tested",
+      "Contains 80% naturally derived ingredients",
+      "TCC-free and Triclosan-free",
+      "Grade 1 soap",
+      "Recommended by Bangladesh Private Medical Practitioners Association (BPMPA)"
+    ],
+    "fragrance": "Floral / Cherry",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "key_actives": ["Argania Spinosa Kernel Oil", "Glycerin"],
+      "naturally_derived_ingredients": "80%"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [
+      "Citronellol",
+      "Amyl Cinnamal",
+      "Citral",
+      "Geraniol",
+      "Alpha-Isomethyl Ionone",
+      "Limonene",
+      "Linalool"
+    ],
+    "potential_irritants": [
+      "Parfum (Fragrance)"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid contact with eyes",
+      "Keep out of reach of children",
+      "If irritation occurs, discontinue use"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Keep out of reach of children unless under adult supervision.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "If irritation or rash develops, discontinue use and consult a doctor."
+    ],
+    "usage_instructions": "Wet the soap and rub between hands or on a washcloth to create lather. Apply to the body, avoiding the eye area. Rinse thoroughly with water and dry.",
+    "storage_instructions": "Store in a cool, dry place. Keep the soap dry between uses to extend its life.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_moisturizing_and_germ_protection",
+    "positive_aspects": [
+      "Enriched with Argan Oil and 2X moisturizers for soft, smooth skin",
+      "Provides trusted Dettol protection against 99.9% of germs",
+      "Dermatologically tested",
+      "Contains 80% naturally derived ingredients",
+      "TCC-free and Triclosan-free"
+    ],
+    "potential_concerns": [
+      "Contains fragrance allergens which may irritate very sensitive skin"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation or rash develops"
+    ]
+  },
+
+  "manufacturer": "Reckitt Bangladesh PLC",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + retailer listings (Shajgoj, Zepto) + official brand data",
+    "verified": true
+  }
+}

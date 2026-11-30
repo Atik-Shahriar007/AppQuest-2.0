@@ -1,0 +1,151 @@
+{
+  "product_name": "Rin Advanced Detergent Powder",
+  "brand": "Rin",
+  "variant": "Advanced (with PRO-CS Technology)",
+  "category": "Home Care",
+  "subcategory": "Laundry Detergent",
+  "description": "A high-performance synthetic laundry detergent powder by Unilever, featuring PRO-CS Technology. It is designed to remove tough stains, fight yellowness, and deliver brilliant whiteness and shine to clothes after every wash. Suitable for both machine and hand wash.",
+  "net_content": "500 g",
+  "pack_type": "Plastic pouch",
+  "barcode": "8906189772788",
+
+  "ingredients": [
+    {
+      "name": "Sodium Carbonate",
+      "purpose": "Builder / pH adjuster / Water softener",
+      "concern_level": "moderate",
+      "notes": "An alkaline builder that softens water and aids in emulsifying oily soils. Can be irritating to skin and eyes in concentrated powder form."
+    },
+    {
+      "name": "Sodium Salt",
+      "purpose": "Builder / Filler",
+      "concern_level": "low",
+      "notes": "Common salt used to provide bulk and assist in the manufacturing process."
+    },
+    {
+      "name": "Sodium LAS (Linear Alkylbenzene Sulfonate)",
+      "purpose": "Primary anionic surfactant / Cleansing agent",
+      "concern_level": "moderate",
+      "notes": "A powerful surfactant highly effective at lifting grease and dirt from fabric fibers. In concentrated form, it can be irritating to skin and eyes."
+    },
+    {
+      "name": "DASCC",
+      "purpose": "Anti-redeposition agent / Polymer",
+      "concern_level": "low",
+      "notes": "A polymer that prevents loosened dirt from settling back onto fabrics during the wash cycle."
+    },
+    {
+      "name": "Enzyme",
+      "purpose": "Biological stain remover",
+      "concern_level": "low",
+      "notes": "Catalyzes the breakdown of protein and starch-based stains (e.g., food, blood, grass)."
+    },
+    {
+      "name": "Perfume (Fragrance)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides a long-lasting fresh scent to laundered clothes. May cause sensitivity in some individuals."
+    },
+    {
+      "name": "DSBP (Disodium Distyrylbiphenyl Disulfonate)",
+      "purpose": "Optical brightener",
+      "concern_level": "low",
+      "notes": "Absorbs UV light and re-emits it as visible blue light, creating an optical illusion of whiter, brighter fabric."
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Synthetic Laundry Detergent Powder",
+    "intended_use": "Machine wash and hand wash of white and colorfast fabrics",
+    "suitable_surfaces": [
+      "Cotton",
+      "Polyester",
+      "Blends",
+      "Linen",
+      "White and light-colored garments"
+    ],
+    "key_features": [
+      "PRO-CS Technology for deep cleaning",
+      "Removes tough stains effectively",
+      "Enhances fabric whiteness (Yellow Fighters)",
+      "Keeps clothes bright and clean",
+      "Suitable for both machine and hand wash",
+      "Long-lasting fresh fragrance"
+    ],
+    "form": "Powder",
+    "fragrance": "Floral / Fresh Scent",
+    "additional_properties": {
+      "technology": "PRO-CS Technology",
+      "mrp": "80 BDT (per 500g pack)",
+      "certifications": ["BSTI approved (Bangladesh)"]
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "moderate",
+    "hazard_scale": "internal_low_moderate_high",
+    "hazard_classification": [
+      "Eye Irritant (Category 2) - H319",
+      "Skin Irritant (Category 2) - H315",
+      "Harmful if swallowed (Category 4) - H302"
+    ],
+    "potential_irritants": [
+      "Sodium Carbonate – alkaline dust can irritate eyes and respiratory tract",
+      "Sodium LAS – can cause skin dryness or irritation with prolonged contact",
+      "Perfume – potential allergen for sensitive skin"
+    ],
+    "key_concerns": [
+      "Avoid contact with eyes",
+      "Keep out of reach of children",
+      "Do not ingest",
+      "Wash hands thoroughly after use"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. In case of contact, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "Do not swallow.",
+      "Wash hands thoroughly after use."
+    ],
+    "usage_instructions": "For Bucket Wash: Use 1 scoop of Rin Advanced in water. For tough stains, add 1 more scoop. Soak clothes, then wash and rinse thoroughly. For Machine Wash: Follow the dosage instructions on the pack based on load size.",
+    "dilution_instructions": "Dissolve the powder completely in water before adding clothes. Use warm water for better dissolution and stain removal.",
+    "storage_instructions": "Store in a cool, dry place. Keep the pouch tightly closed when not in use to prevent moisture ingress and caking.",
+    "ventilation_requirements": "Use in a well-ventilated area. Avoid inhaling dust, especially if you have respiratory sensitivities.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses if present and easy to do. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of soap and water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Move to fresh air. If symptoms persist, seek medical advice.",
+      "ingestion": "Do not induce vomiting. Rinse mouth with water. Seek medical advice immediately."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_daily_laundry",
+    "positive_aspects": [
+      "Effective stain removal with enzyme and surfactant blend",
+      "Optical brighteners (DSBP) enhance whiteness and brightness",
+      "Suitable for both machine and hand wash",
+      "Pleasant, long-lasting fragrance",
+      "Contains PRO-CS Technology for deep cleaning"
+    ],
+    "potential_concerns": [
+      "Alkaline powder can be irritating to skin and eyes; handle with care",
+      "Contains optical brighteners which may not be suitable for all fabric types",
+      "Dust may cause respiratory irritation if inhaled"
+    ],
+    "recommendations": [
+      "Handle powder carefully to avoid inhaling dust",
+      "Wash hands after use, especially if you have sensitive skin",
+      "Use gloves if you have sensitive skin and are hand-washing for extended periods",
+      "Check fabric care labels before use, especially for delicate or dark-colored items"
+    ]
+  },
+
+  "manufacturer": "Unilever Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + retailer listings (ushopbd.com, Daraz, Chaldal) + general ingredient knowledge",
+    "verified": true
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "product_name": "Pond's Pure Detox Bright Miracle Face Wash",
+  "brand": "Pond's",
+  "variant": "Bright Miracle (Activated Charcoal)",
+  "category": "Personal Care",
+  "subcategory": "Facial Care",
+  "description": "A detoxifying face wash formulated with Activated Charcoal and Niacinamide that acts like a magnet to draw out dirt, oil, and pollution from deep within pores. It provides a deep cleanse, helps improve skin tone, and reveals a fresh, glowing complexion.",
+  "net_content": "100 g",
+  "pack_type": "Plastic tube",
+  "barcode": "8941102465224",
+
+  "ingredients": [
+    {
+      "name": "Myristic Acid",
+      "purpose": "Surfactant / Cleansing agent",
+      "concern_level": "low",
+      "notes": "A fatty acid that helps create a rich lather and effectively cleanse the skin"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the skin, helping to prevent dryness and tightness after washing"
+    },
+    {
+      "name": "Water (Aqua)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base for the formulation"
+    },
+    {
+      "name": "Propylene Glycol",
+      "purpose": "Humectant / Solvent",
+      "concern_level": "low",
+      "notes": "Helps maintain moisture and texture"
+    },
+    {
+      "name": "Potassium Hydroxide",
+      "purpose": "pH adjuster / Saponifying agent",
+      "concern_level": "low",
+      "notes": "Used in soap-making to create the cleansing base; neutralized in the final product"
+    },
+    {
+      "name": "Stearic Acid",
+      "purpose": "Emulsifier / Thickener",
+      "concern_level": "low",
+      "notes": "Helps give the face wash its creamy texture"
+    },
+    {
+      "name": "Lauric Acid",
+      "purpose": "Surfactant / Cleansing agent",
+      "concern_level": "low",
+      "notes": "A fatty acid that contributes to cleansing and foaming"
+    },
+    {
+      "name": "Glycol Distearate",
+      "purpose": "Pearlescent / Opacifying agent",
+      "concern_level": "low",
+      "notes": "Gives the product a pearly appearance"
+    },
+    {
+      "name": "Decyl Glucoside",
+      "purpose": "Mild surfactant",
+      "concern_level": "low",
+      "notes": "A gentle, plant-derived cleanser suitable for sensitive skin"
+    },
+    {
+      "name": "Glyceryl Stearate",
+      "purpose": "Emulsifier / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Helps soften the skin and improves texture"
+    },
+    {
+      "name": "Polyquaternium-7",
+      "purpose": "Conditioning agent / Film former",
+      "concern_level": "low",
+      "notes": "Helps improve the feel of the skin after rinsing"
+    },
+    {
+      "name": "Disodium EDTA",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Maintains product stability by binding metal ions"
+    },
+    {
+      "name": "Carbon (Activated Charcoal)",
+      "purpose": "Key active / Detoxifying agent",
+      "concern_level": "low",
+      "notes": "Acts like a magnet to draw out impurities, pollution, and excess oil from pores"
+    },
+    {
+      "name": "Butylene Glycol",
+      "purpose": "Humectant / Solvent",
+      "concern_level": "low",
+      "notes": "Helps retain moisture and improves the texture of the product"
+    },
+    {
+      "name": "Fragrance (Parfum)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Niacinamide (Vitamin B3)",
+      "purpose": "Key active / Skin brightening",
+      "concern_level": "low",
+      "notes": "Helps improve skin tone, reduce dullness, and strengthen the skin barrier"
+    },
+    {
+      "name": "Sodium Benzoate",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth and extends shelf life"
+    },
+    {
+      "name": "Phenoxyethanol",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth and extends shelf life"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Face Wash",
+    "intended_use": "Daily facial cleansing to remove pollution, impurities, and excess oil while brightening skin",
+    "suitable_for": ["All Skin Types", "Oily Skin", "Dull Skin", "Unisex"],
+    "key_features": [
+      "Infused with Activated Charcoal and Niacinamide",
+      "10X power of charcoal to draw out impurities",
+      "Clinically proven to improve skin tone",
+      "Deep cleanses to remove pollution-induced dullness",
+      "Helps combat spots, pigmentation, and blackheads",
+      "Foaming cream texture for a gentle lather",
+      "Suitable for daily use"
+    ],
+    "fragrance": "Fresh, mild scent",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "ph_level": "8-10 (as per label)",
+      "key_actives": ["Activated Charcoal", "Niacinamide"]
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [
+      "Fragrance (Parfum)"
+    ],
+    "potential_irritants": [
+      "Fragrance (Parfum) – may irritate very sensitive skin"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid direct contact with eyes",
+      "Keep out of reach of children",
+      "Discontinue if irritation or rash develops"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "Store in a cool, dry place away from direct sunlight."
+    ],
+    "usage_instructions": "Wet your face. Apply a small amount of Pond's Pure Detox Face Wash on your face. Gently massage in circular motions to create a lather. Rinse thoroughly with water. Use twice daily for best results.",
+    "storage_instructions": "Store in a cool, dry place, away from direct sunlight and heat.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_deep_cleansing_and_detox",
+    "positive_aspects": [
+      "Activated Charcoal effectively draws out impurities and pollution from pores",
+      "Contains Niacinamide which helps improve skin tone and brighten the complexion",
+      "Clinically proven to help improve skin tone",
+      "Foaming cream texture provides a gentle yet deep cleanse",
+      "Suitable for all skin types"
+    ],
+    "potential_concerns": [
+      "Contains fragrance which may irritate very sensitive skin"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation or rash develops",
+      "Use twice daily for best results"
+    ]
+  },
+
+  "manufacturer": "Unilever Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + official Pond's product page + retailer listings",
+    "verified": true
+  }
+}

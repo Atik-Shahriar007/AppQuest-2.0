@@ -1,0 +1,20 @@
+{
+  "product_name": "Cream of Mushroom Soup",
+  "brand": "PRAN",
+  "category": "Instant Food",
+  "net_weight": "25g",
+  "barcode": "840205739929",
+  "halal_status": "not_specified",
+  "child_suitability": "not_suitable",
+  "ingredients": "Refined Wheat Flour, Milk Solids, Sugar, Cheese Powder, Iodized Salt, Flavor Enhancers (E-621, E-627, E-631), Dehydrated Onion, Corn Starch, Modified Starch, Edible Vegetable Fat, Dehydrated Mushroom Bits, Natural & Nature Identical Flavors, Thickener (E-415), Anticaking Agent (E-551), Black Pepper and Antioxidants (E-300, E-319).",
+  "nutrition_per_100g": {
+    "total_fat_g": 6.3,
+    "saturated_fat_g": 2.2,
+    "trans_fat_g": "0",
+    "cholesterol_mg": 0,
+    "sodium_mg": 4614,
+    "total_carbohydrate_g": 41.6,
+    "total_sugar_g": 26.4,
+    "protein_g": 10.1
+  }
+}

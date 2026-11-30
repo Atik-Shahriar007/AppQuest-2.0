@@ -1,0 +1,196 @@
+{
+  "product_name": "Pond's Daily Face Wash",
+  "brand": "Pond's",
+  "variant": "Daily",
+  "category": "Personal Care",
+  "subcategory": "Facial Care",
+  "description": "A gentle, ultra-mild daily face wash with an active cleansing system designed to thoroughly remove dirt, oil, and impurities without stripping the skin's natural moisture. Infused with menthol and peppermint for a fresh, renewed feel, and enriched with Vitamin E for antioxidant care.",
+  "net_content": "100 g",
+  "pack_type": "Plastic tube",
+  "barcode": "8941102464322",
+
+  "ingredients": [
+    {
+      "name": "Water (Aqua)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base for the formulation"
+    },
+    {
+      "name": "Sodium Laureth Sulfate",
+      "purpose": "Primary surfactant / Cleansing agent",
+      "concern_level": "moderate",
+      "notes": "Effective cleanser; may be drying for very sensitive skin with frequent use"
+    },
+    {
+      "name": "Cocamidopropyl Betaine",
+      "purpose": "Secondary surfactant / Foam booster",
+      "concern_level": "low",
+      "notes": "Milder co-surfactant derived from coconut oil that enhances foam"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the skin, helping to prevent dryness after washing"
+    },
+    {
+      "name": "Acrylates Copolymer",
+      "purpose": "Thickener / Texture enhancer",
+      "concern_level": "low",
+      "notes": "Helps control the viscosity and gives the face wash a smooth texture"
+    },
+    {
+      "name": "Cocamide MEA",
+      "purpose": "Foam booster / Thickener",
+      "concern_level": "low",
+      "notes": "Enhances lather and improves the consistency of the product"
+    },
+    {
+      "name": "Sodium Chloride",
+      "purpose": "Viscosity controller",
+      "concern_level": "low",
+      "notes": "Common salt, adjusts the thickness of the face wash"
+    },
+    {
+      "name": "Butylated Hydroxytoluene (BHT)",
+      "purpose": "Antioxidant",
+      "concern_level": "low",
+      "notes": "Preserves the product by preventing oxidation"
+    },
+    {
+      "name": "Sodium Hydroxide",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Used in small amounts to balance the pH of the formulation"
+    },
+    {
+      "name": "Disodium EDTA",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Maintains product stability by binding metal ions"
+    },
+    {
+      "name": "Niacinamide (Vitamin B3)",
+      "purpose": "Key active / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Helps strengthen the skin barrier, improve texture, and support overall skin health"
+    },
+    {
+      "name": "Citric Acid",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Balances the pH and helps maintain the product's stability"
+    },
+    {
+      "name": "Benzophenone-4",
+      "purpose": "UV filter",
+      "concern_level": "low",
+      "notes": "Helps protect the product and skin from UV degradation"
+    },
+    {
+      "name": "Fragrance (Parfum)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Menthol",
+      "purpose": "Cooling agent / Fragrance",
+      "concern_level": "low",
+      "notes": "Provides a cooling and refreshing sensation on the skin"
+    },
+    {
+      "name": "Peppermint Leaf Extract",
+      "purpose": "Botanical extract / Cooling agent",
+      "concern_level": "low",
+      "notes": "Contributes to the refreshing, minty feel of the product"
+    },
+    {
+      "name": "Color (CI Pigments)",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Provides the characteristic color of the face wash"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Face Wash",
+    "intended_use": "Daily facial cleansing for all skin types",
+    "suitable_for": ["All skin types", "Normal skin", "Oily skin", "Combination skin"],
+    "key_features": [
+      "100% soap-free formula",
+      "Active cleansing system cleanses thoroughly & gently",
+      "Menthol & peppermint fusion leaves skin feeling fresh and renewed",
+      "Ultra-mild formula suitable for daily use",
+      "Enriched with Niacinamide (Vitamin B3) to support the skin barrier"
+    ],
+    "fragrance": "Fresh, minty",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "key_actives": ["Niacinamide", "Menthol", "Peppermint Leaf Extract"],
+      "soap_free": true
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [
+      "Fragrance (Parfum)"
+    ],
+    "potential_irritants": [
+      "Sodium Laureth Sulfate (may irritate very sensitive skin)",
+      "Fragrance (Parfum) – may irritate very sensitive skin",
+      "Menthol – may cause a tingling or cooling sensation that some find intense"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid direct contact with eyes",
+      "Keep out of reach of children",
+      "Discontinue if irritation or rash develops"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "Store in a cool, dry place away from direct sunlight."
+    ],
+    "usage_instructions": "Wet face, apply a small amount of face wash, gently massage in circular motions, and rinse thoroughly with water. Use twice daily.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_daily_cleansing",
+    "positive_aspects": [
+      "100% soap-free formula",
+      "Enriched with Niacinamide for skin barrier support",
+      "Refreshing menthol and peppermint sensation",
+      "Gentle enough for daily use"
+    ],
+    "potential_concerns": [
+      "Contains fragrance and menthol, which may irritate sensitive skin"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation or rash develops"
+    ]
+  },
+
+  "manufacturer": "Unilever Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + retailer listings (Daraz, Chaldal)",
+    "verified": true
+  }
+}

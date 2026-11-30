@@ -1,0 +1,20 @@
+{
+  "product_name": "Pringles Original Potato Crisps",
+  "brand": "Pringles",
+  "category": "Snacks",
+  "net_weight": "42g",
+  "barcode": "8886467100260",
+  "halal_status": "halal",
+  "child_suitability": "not_suitable",
+  "ingredients": "Dried potato, palm olein oil, corn flour, starch, original seasoning (maltodextrin, salt, sugar, flavour enhancers (monosodium L-glutamate, disodium 5'-guanylate), natural and artificial flavours, vegetable oil (palm), anti-caking agent (silicon dioxide), stabiliser (tricalcium phosphate), white pepper, acidity regulator (citric acid)), emulsifier (mono- and diglycerides of fatty acids), maltodextrin, acidity regulator (citric acid).",
+  "nutrition_per_100g": {
+    "total_fat_g": 30.5,
+    "saturated_fat_g": 13.4,
+    "trans_fat_g": "0.3",
+    "cholesterol_mg": 0,
+    "sodium_mg": 613,
+    "total_carbohydrate_g": 60.0,
+    "total_sugar_g": 1.2,
+    "protein_g": 4.4
+  }
+}

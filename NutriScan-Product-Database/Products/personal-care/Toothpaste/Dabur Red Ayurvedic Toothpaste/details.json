@@ -1,0 +1,227 @@
+{
+  "product_name": "Dabur Red Ayurvedic Toothpaste",
+  "brand": "Dabur",
+  "variant": "Red 10 Benefits",
+  "category": "Personal Care",
+  "subcategory": "Oral Care",
+  "description": "An Ayurvedic toothpaste formulated with 13 potent natural ingredients to provide clinically proven relief from 7 dental problems, including cavities, plaque, gum issues, and bad breath.",
+  "net_content": "85 g",
+  "pack_type": "Laminated tube in carton box",
+  "barcode": "8901207099106",
+
+  "ingredients": [
+    {
+      "name": "Pudina Satva (Mentha piperita)",
+      "purpose": "Active ingredient / Fresh breath",
+      "concern_level": "low",
+      "notes": "Mint extract that helps fight germs and maintain fresh breath"
+    },
+    {
+      "name": "Laung ka Tail (Clove Oil)",
+      "purpose": "Active ingredient / Toothache relief",
+      "concern_level": "low",
+      "notes": "Natural oil that helps fight germs and relieve toothache"
+    },
+    {
+      "name": "Tomar Beej (Zanthoxylum armatum)",
+      "purpose": "Active ingredient / Dental health",
+      "concern_level": "low",
+      "notes": "Helps prevent dental diseases and cavities"
+    },
+    {
+      "name": "Sunthi (Ginger)",
+      "purpose": "Active ingredient / Toothache relief",
+      "concern_level": "low",
+      "notes": "Ginger extract that helps prevent toothache"
+    },
+    {
+      "name": "Garik Powder (Red Ochre)",
+      "purpose": "Active ingredient / Gum health",
+      "concern_level": "low",
+      "notes": "Traditional Ayurvedic ingredient for oral care"
+    },
+    {
+      "name": "Pippali (Piper longum)",
+      "purpose": "Active ingredient / Oral health",
+      "concern_level": "low",
+      "notes": "Long pepper, used in Ayurveda for dental health"
+    },
+    {
+      "name": "Maricha (Piper nigrum)",
+      "purpose": "Active ingredient / Oral health",
+      "concern_level": "low",
+      "notes": "Black pepper, supports oral hygiene"
+    },
+    {
+      "name": "Karpoor (Cinnamomum camphora)",
+      "purpose": "Active ingredient / Cooling sensation",
+      "concern_level": "low",
+      "notes": "Camphor provides a cooling and soothing effect"
+    },
+    {
+      "name": "Sorbitol",
+      "purpose": "Humectant / Sweetener",
+      "concern_level": "low",
+      "notes": "Helps retain moisture and provides a sweet taste"
+    },
+    {
+      "name": "Aqua (Water)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base for the formulation"
+    },
+    {
+      "name": "Hydrated Silica",
+      "purpose": "Abrasive / Cleaning agent",
+      "concern_level": "low",
+      "notes": "Gently removes plaque and surface stains"
+    },
+    {
+      "name": "Sodium Lauryl Sulfate",
+      "purpose": "Surfactant / Foaming agent",
+      "concern_level": "moderate",
+      "notes": "Creates foam for cleaning; may cause irritation in individuals with sensitive oral mucosa or mouth ulcers"
+    },
+    {
+      "name": "Flavor",
+      "purpose": "Flavoring agent",
+      "concern_level": "low",
+      "notes": "Provides the characteristic herbal flavor"
+    },
+    {
+      "name": "Cellulose Gum",
+      "purpose": "Thickener / Stabilizer",
+      "concern_level": "low",
+      "notes": "Controls viscosity and prevents separation"
+    },
+    {
+      "name": "Sodium Saccharin",
+      "purpose": "Artificial sweetener",
+      "concern_level": "low",
+      "notes": "Provides sweetness without calories"
+    },
+    {
+      "name": "Sodium Hydroxide",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Balances the pH of the formulation"
+    },
+    {
+      "name": "Mica",
+      "purpose": "Opacifying / Pearlescent agent",
+      "concern_level": "low",
+      "notes": "Adds a subtle shimmer"
+    },
+    {
+      "name": "Titanium Dioxide (CI 77891)",
+      "purpose": "Colorant / Opacifying agent",
+      "concern_level": "low",
+      "notes": "Provides white color and opacity"
+    },
+    {
+      "name": "CI 74260",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic green dye"
+    },
+    {
+      "name": "CI 47005",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic yellow dye"
+    },
+    {
+      "name": "CI 42090",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic blue dye"
+    },
+    {
+      "name": "Silica",
+      "purpose": "Thickener / Abrasive",
+      "concern_level": "low",
+      "notes": "Helps with texture and cleaning"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Ayurvedic Toothpaste",
+    "intended_use": "Daily brushing to maintain oral hygiene and treat dental problems",
+    "suitable_for": ["Adults", "Daily use", "People with dental problems"],
+    "key_features": [
+      "Clinically proven 10 benefits",
+      "Fights 7 dental problems",
+      "Enriched with 13 potent Ayurvedic ingredients",
+      "No added Paraben",
+      "No added Fluoride",
+      "No added Triclosan",
+      "Animal Testing Free",
+      "Gluten Free"
+    ],
+    "fragrance": "Herbal / Mint / Clove",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "fluoride_content": "Fluoride-free (as per label)",
+      "key_actives": ["Pudina Satva", "Laung ka Tail", "Tomar Beej", "Sunthi", "Garik Powder", "Pippali", "Maricha", "Karpoor"],
+      "ayurvedic_ingredients_count": 13
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Sodium Lauryl Sulfate (may cause irritation in individuals with sensitive gums or mouth ulcers)"
+    ],
+    "key_concerns": [
+      "Do not swallow",
+      "Keep out of reach of children",
+      "Not for use by children under 6 years without adult supervision",
+      "If irritation occurs, discontinue use"
+    ],
+    "usage_warnings": [
+      "Do not swallow. Spit out after brushing.",
+      "Keep out of reach of children.",
+      "For children under 6 years, use a pea-sized amount and supervise brushing.",
+      "Consult a dentist if symptoms persist."
+    ],
+    "usage_instructions": "Brush twice a day (morning and evening) for at least two minutes. Minimise swallowing and spit out after brushing. Use as directed on the label.",
+    "storage_instructions": "Store in a cool, dry place. Do not use if the carton seal is broken.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of water. If irritation occurs, seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "If swallowed in large amounts, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_ayurvedic_oral_care",
+    "positive_aspects": [
+      "Contains 13 potent Ayurvedic ingredients like Pudina, Laung, and Tomar Beej",
+      "Clinically proven to fight 7 dental problems",
+      "Free from fluoride, parabens, triclosan, and gluten",
+      "Cruelty-free (no animal testing)",
+      "Provides complete family protection"
+    ],
+    "potential_concerns": [
+      "Contains sodium lauryl sulfate (SLS), which may cause irritation in some users with sensitive gums or mouth ulcers"
+    ],
+    "recommendations": [
+      "Use as part of a twice-daily brushing routine",
+      "Do not use if you have a known allergy to any ingredient",
+      "Consult a dentist if symptoms persist or worsen"
+    ]
+  },
+
+  "manufacturer": "Dabur Bangladesh (Dabur International)",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + official Dabur page + retailer listings",
+    "verified": true
+  }
+}

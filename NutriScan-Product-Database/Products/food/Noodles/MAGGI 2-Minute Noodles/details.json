@@ -1,0 +1,20 @@
+{
+  "product_name": "MAGGI 2-Minute Noodles",
+  "brand": "Maggi",
+  "category": "Instant Food",
+  "net_weight": "8 pack (8 x 62g)",
+  "barcode": "8941100294833",
+  "halal_status": "not_specified",
+  "child_suitability": "not_suitable",
+  "ingredients": "Noodles: Refined Wheat Flour (Maida), Edible Vegetable Oil (Palm Olein), Antioxidant (INS 319), Stabilizers (INS 508, INS 451i, INS 501i), Iodized Salt, Emulsifier (INS 466), Acidity Regulator (INS 500i) and Permitted Artificial Color (INS 101iii). Tastemaker: Salt, Sugar, Spices Mix (Red Chilli, Coriander, Onion, Cumin, Turmeric, Fenugreek, Aniseed, Cardamom, Clove, Nutmeg, Garlic, Ginger), Corn Starch, Edible Vegetable Oil (Palm Olein & Antioxidant INS 319), Acidity Regulator (INS 330), Mineral Vitamin Premix & Paprika (Emulsifier INS 433 and Paprika Extract). May contain Oats, Soya and Milk.",
+  "nutrition_per_100g": {
+    "total_fat_g": 15.50,
+    "saturated_fat_g": 6.80,
+    "trans_fat_g": "0.04",
+    "cholesterol_mg": 0,
+    "sodium_mg": 1200.00,
+    "total_carbohydrate_g": 60.90,
+    "total_sugar_g": 2.00,
+    "protein_g": 9.00
+  }
+}

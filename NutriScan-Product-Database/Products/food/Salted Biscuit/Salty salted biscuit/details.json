@@ -1,0 +1,20 @@
+{
+  "product_name": "Salty salted Biscuit",
+  "brand": "Bisk Club",
+  "category": "Bakery",
+  "net_weight": "90g",
+  "barcode": "8402057710492",
+  "halal_status": "halal",
+  "child_suitability": "not_suitable",
+  "ingredients": "Wheat Flour, Palm Oil, Sugar, Liquid Glucose, Salt, Egg, Black Cumin, Malt Extract, Raising Agents (INS-500(ii), INS-503(ii)), Sodium Acid Pyrophosphate (INS-450(i)), Emulsifier (Soya Lecithin: INS-322), Acidity Regulator (Citric Acid (INS-330) and Flavor (Butter).",
+  "nutrition_per_100g": {
+    "total_fat_g": 18,
+    "saturated_fat_g": 4,
+    "trans_fat_g": "0",
+    "cholesterol_mg": 0,
+    "sodium_mg": 470,
+    "total_carbohydrate_g": 71,
+    "total_sugar_g": 11,
+    "protein_g": 8
+  }
+}

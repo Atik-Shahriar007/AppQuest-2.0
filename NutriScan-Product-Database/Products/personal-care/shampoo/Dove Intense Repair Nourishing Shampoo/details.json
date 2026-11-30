@@ -1,0 +1,344 @@
+{
+  "product_name": "Dove Intense Repair Nourishing Shampoo",
+  "brand": "Dove",
+  "variant": "Intense Repair",
+  "category": "Personal Care",
+  "subcategory": "Hair Care",
+  "description": "A nourishing shampoo for damaged hair, formulated with Nutri-Keratin Repair Actives and Fibre Actives that penetrate deep inside the hair fibre to repair damage from within, restoring health, shine, and vitality.",
+  "net_content": "300 ml",
+  "pack_type": "Plastic bottle",
+  "barcode": "8906189770845",
+
+  "ingredients": [
+    {
+      "name": "Water (Aqua)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base of the formulation"
+    },
+    {
+      "name": "Sodium Laureth Sulfate",
+      "purpose": "Primary surfactant / Cleansing agent",
+      "concern_level": "moderate",
+      "notes": "Effective cleanser; may be drying for very sensitive scalps with frequent use"
+    },
+    {
+      "name": "Sodium Chloride",
+      "purpose": "Viscosity controller",
+      "concern_level": "low",
+      "notes": "Common salt, adjusts thickness"
+    },
+    {
+      "name": "Dimethiconol",
+      "purpose": "Conditioning agent",
+      "concern_level": "low",
+      "notes": "Provides smoothness and manageability"
+    },
+    {
+      "name": "Cocamidopropyl Betaine",
+      "purpose": "Secondary surfactant / Foam booster",
+      "concern_level": "low",
+      "notes": "Milder co-surfactant derived from coconut oil"
+    },
+    {
+      "name": "Sodium Glutamate",
+      "purpose": "Humectant / Conditioning",
+      "concern_level": "low",
+      "notes": "Helps retain moisture in hair"
+    },
+    {
+      "name": "Parfum (Fragrance)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the hair and scalp"
+    },
+    {
+      "name": "Glycol Distearate",
+      "purpose": "Pearlescent / Opacifying agent",
+      "concern_level": "low",
+      "notes": "Gives the shampoo a pearly appearance"
+    },
+    {
+      "name": "Sodium Benzoate",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Standard cosmetic preservative"
+    },
+    {
+      "name": "Carbomer",
+      "purpose": "Thickening agent",
+      "concern_level": "low",
+      "notes": "Controls viscosity and texture"
+    },
+    {
+      "name": "TEA-Dodecylbenzenesulfonate",
+      "purpose": "Surfactant / Emulsifier",
+      "concern_level": "low",
+      "notes": "Helps with cleansing and foam stability"
+    },
+    {
+      "name": "TEA-Sulfate",
+      "purpose": "pH adjuster / Surfactant",
+      "concern_level": "low",
+      "notes": "Used in small amounts to balance pH"
+    },
+    {
+      "name": "Guar Hydroxypropyltrimonium Chloride",
+      "purpose": "Conditioning agent",
+      "concern_level": "low",
+      "notes": "Improves wet combing and softness"
+    },
+    {
+      "name": "Citric Acid",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Balances formula pH"
+    },
+    {
+      "name": "Sodium Hydroxide",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Used in small amounts to balance pH"
+    },
+    {
+      "name": "Hydroxypropyl Methylcellulose",
+      "purpose": "Thickener / Film former",
+      "concern_level": "low",
+      "notes": "Improves texture and stability"
+    },
+    {
+      "name": "Cocamide MEA",
+      "purpose": "Foam booster / Thickener",
+      "concern_level": "low",
+      "notes": "Enhances lather and viscosity"
+    },
+    {
+      "name": "Mica",
+      "purpose": "Opacifying agent",
+      "concern_level": "low",
+      "notes": "Adds pearlescence"
+    },
+    {
+      "name": "Disodium EDTA",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Helps maintain product stability"
+    },
+    {
+      "name": "Phenoxyethanol",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Standard cosmetic preservative"
+    },
+    {
+      "name": "Laureth-23",
+      "purpose": "Emulsifier / Surfactant",
+      "concern_level": "low",
+      "notes": "Helps solubilize oils and fragrance"
+    },
+    {
+      "name": "Triethanolamine",
+      "purpose": "pH adjuster / Emulsifier",
+      "concern_level": "low",
+      "notes": "Balances pH and stabilizes the formula"
+    },
+    {
+      "name": "PEG-45M",
+      "purpose": "Thickener / Stabilizer",
+      "concern_level": "low",
+      "notes": "Improves texture and stability"
+    },
+    {
+      "name": "Cocos Nucifera (Coconut) Oil",
+      "purpose": "Emollient / Conditioning",
+      "concern_level": "low",
+      "notes": "Nourishes and moisturizes hair"
+    },
+    {
+      "name": "Sodium Gluconate",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Helps maintain product stability"
+    },
+    {
+      "name": "PPG-7",
+      "purpose": "Emollient / Solvent",
+      "concern_level": "low",
+      "notes": "Helps dissolve and spread ingredients"
+    },
+    {
+      "name": "Prunus Armeniaca (Apricot) Kernel Oil",
+      "purpose": "Emollient / Conditioning",
+      "concern_level": "low",
+      "notes": "Nourishes and softens hair"
+    },
+    {
+      "name": "Silica",
+      "purpose": "Anti-caking / Opacifying agent",
+      "concern_level": "low",
+      "notes": "Helps with texture and stability"
+    },
+    {
+      "name": "Lens Esculenta (Lentil) Seed Extract",
+      "purpose": "Protein / Hair strengthening",
+      "concern_level": "low",
+      "notes": "Part of the Fibre Actives complex, helps repair damaged hair"
+    },
+    {
+      "name": "Hydrolyzed Cicer Seed Extract",
+      "purpose": "Protein / Hair conditioning",
+      "concern_level": "low",
+      "notes": "Part of the Fibre Actives complex, nourishes hair"
+    },
+    {
+      "name": "Chenopodium Quinoa Seed Extract",
+      "purpose": "Protein / Hair strengthening",
+      "concern_level": "low",
+      "notes": "Part of the Fibre Actives complex, helps repair damaged hair"
+    },
+    {
+      "name": "Citronellol",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Citrus Aurantium Peel Oil",
+      "purpose": "Fragrance / Essential oil",
+      "concern_level": "low",
+      "notes": "Provides a citrus scent"
+    },
+    {
+      "name": "Hexyl Cinnamal",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Limonene",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Linalool",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Tetramethyl Acetyloctahydronaphthalenes",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Synthetic fragrance ingredient"
+    },
+    {
+      "name": "CI 15985",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic yellow dye"
+    },
+    {
+      "name": "CI 19140",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic yellow dye"
+    },
+    {
+      "name": "CI 77891",
+      "purpose": "Colorant / Opacifying agent",
+      "concern_level": "low",
+      "notes": "Titanium dioxide, provides white color and opacity"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Nourishing shampoo",
+    "intended_use": "Daily cleansing and repair of damaged hair",
+    "suitable_for": ["Damaged hair", "Dry hair", "Frizzy hair", "All hair types"],
+    "key_features": [
+      "Enriched with Nutri-Keratin Repair Actives",
+      "Formulated with Fibre Actives that penetrate and rebuild damaged hair",
+      "Repairs damage from deep inside the hair fibre",
+      "Restores health, shine, and vitality",
+      "Makes hair visibly smooth and more manageable",
+      "pH-balanced (pH 4-9)"
+    ],
+    "fragrance": "Fresh, floral-fruity fragrance",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "technology": "Nutri-Keratin Repair Actives & Fibre Actives",
+      "ph_level": "4-9",
+      "cruelty_free": true
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [
+      "Citronellol",
+      "Hexyl Cinnamal",
+      "Limonene",
+      "Linalool"
+    ],
+    "potential_irritants": [
+      "Sodium Laureth Sulfate (may irritate very sensitive scalps)",
+      "Fragrance (Parfum)"
+    ],
+    "key_concerns": [
+      "Avoid contact with eyes; if contact occurs, rinse thoroughly with water",
+      "For external use only",
+      "Discontinue if irritation develops"
+    ],
+    "usage_warnings": [
+      "Avoid contact with eyes. If eye contact occurs, rinse immediately with plenty of water.",
+      "Keep out of reach of children.",
+      "Do not swallow."
+    ],
+    "usage_instructions": "Massage Dove Intense Repair Shampoo into wet hair and rinse thoroughly. For best results, follow with Dove Intense Repair Conditioner.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of soap and water. If irritation occurs, seek medical advice.",
+      "inhalation": "Move to fresh air. If symptoms persist, seek medical advice.",
+      "ingestion": "Do not induce vomiting. Rinse mouth with water. Seek medical advice immediately."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_damaged_hair",
+    "positive_aspects": [
+      "Contains Nutri-Keratin Repair Actives and Fibre Actives for deep repair",
+      "Enriched with coconut oil and apricot kernel oil for nourishment",
+      "Helps restore health, shine, and vitality to damaged hair",
+      "pH-balanced formula suitable for regular use",
+      "Cruelty-free (PETA approved)"
+    ],
+    "potential_concerns": [
+      "Contains sulfates (SLES) which may be drying for very sensitive or damaged hair",
+      "Fragrance and fragrance allergens may irritate extremely reactive scalps"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Follow with a conditioner to maintain hair softness and maximize repair",
+      "Use as directed; overuse of sulfates may lead to scalp dryness"
+    ]
+  },
+
+  "manufacturer": "Unilever Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + official Dove website + INCI Beauty",
+    "verified": true
+  }
+}

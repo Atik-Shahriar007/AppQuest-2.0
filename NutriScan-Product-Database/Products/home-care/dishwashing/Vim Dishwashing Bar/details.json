@@ -1,0 +1,148 @@
+{
+  "product_name": "Vim Dishwashing Bar",
+  "brand": "Vim",
+  "variant": "Lemon Power",
+  "category": "Home Care",
+  "subcategory": "Dishwashing",
+  "description": "A powerful dishwashing bar infused with the cleaning power of lemons to cut through tough grease and stubborn food stains quickly. Designed to be gentle on hands while providing a deep, refreshing clean for all your kitchen utensils.",
+  "net_content": "900 g",
+  "pack_type": "Plastic wrapper",
+  "barcode": "8941102460304",
+
+  "ingredients": [
+    {
+      "name": "Sodium Lauryl Sulfate (SLS)",
+      "purpose": "Primary surfactant / Cleansing agent",
+      "concern_level": "moderate",
+      "notes": "An anionic surfactant that provides excellent foaming and detergency to lift grease and dirt from surfaces. Can be drying to skin with prolonged direct contact."
+    },
+    {
+      "name": "Sodium Carbonate",
+      "purpose": "Builder / pH adjuster",
+      "concern_level": "moderate",
+      "notes": "An alkaline builder that helps soften water, emulsify fats, and enhance the cleaning efficiency of the surfactant. Can be irritating to skin and eyes in concentrated form."
+    },
+    {
+      "name": "Sodium Chloride",
+      "purpose": "Thickener / Viscosity controller",
+      "concern_level": "low",
+      "notes": "Common salt used to adjust the consistency and texture of the bar."
+    },
+    {
+      "name": "Aqua (Water)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Acts as a medium to dissolve and distribute the active ingredients within the bar."
+    },
+    {
+      "name": "Perfume (Fragrance)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the characteristic lemon scent to mask odors and leave a fresh feeling. May cause sensitivity in some individuals."
+    },
+    {
+      "name": "CI 74260",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic green dye used to give the bar its characteristic color."
+    },
+    {
+      "name": "CI 47000",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic yellow dye used in combination to achieve the final product color."
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Dishwashing Bar",
+    "intended_use": "Manual cleaning of dishes, pots, pans, and other kitchen utensils",
+    "suitable_surfaces": [
+      "Stainless Steel",
+      "Glass",
+      "Ceramic",
+      "Plastic",
+      "Melamine"
+    ],
+    "key_features": [
+      "Lemon Power for fast grease removal",
+      "Tough on stains, gentle on hands",
+      "Long-lasting bar",
+      "Removes tough burnt food stains",
+      "Refreshing lemon fragrance"
+    ],
+    "form": "Solid Bar",
+    "fragrance": "Lemon",
+    "additional_properties": {
+      "manufacturing_date": "08/2025",
+      "expiry_date": "02/2028",
+      "mrp": "80 BDT",
+      "batch_number": "M35464"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "moderate",
+    "hazard_scale": "internal_low_moderate_high",
+    "hazard_classification": [
+      "Eye Irritant (Category 2)",
+      "Skin Irritant (Category 2)"
+    ],
+    "potential_irritants": [
+      "Sodium Lauryl Sulfate (SLS) – can cause skin dryness or irritation with prolonged contact",
+      "Sodium Carbonate – alkaline substance that can irritate skin and eyes",
+      "Perfume – potential allergen for sensitive skin"
+    ],
+    "key_concerns": [
+      "Avoid contact with eyes",
+      "Keep out of reach of children",
+      "Store in a dry place to prevent the bar from dissolving prematurely",
+      "Not for ingestion"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. In case of contact, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "Do not swallow.",
+      "Wash hands after use."
+    ],
+    "usage_instructions": "Wet the dishwashing bar and a cleaning sponge or cloth. Rub the sponge over the bar to create a lather. Scrub the utensils thoroughly, then rinse with clean water. For best results, use with warm water.",
+    "dilution_instructions": "Not applicable for solid bar format.",
+    "storage_instructions": "Store in a cool, dry place, ideally in a soap dish that allows water to drain, to prevent the bar from becoming soft and dissolving quickly.",
+    "ventilation_requirements": "Use in a well-ventilated area, especially when using warm or hot water.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses if present and easy to do. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of soap and water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Move to fresh air. If symptoms persist, seek medical advice.",
+      "ingestion": "Do not induce vomiting. Rinse mouth with water. Seek medical advice immediately."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_everyday_dishwashing",
+    "positive_aspects": [
+      "Effectively removes grease and tough food stains",
+      "Lemon power provides a refreshing clean",
+      "Gentle on hands compared to some harsh detergents",
+      "Long-lasting bar format",
+      "Economical and widely available"
+    ],
+    "potential_concerns": [
+      "Contains SLS and sodium carbonate which can be drying or irritating to skin with frequent, prolonged contact",
+      "Solid bar may become soft and dissolve quickly if not stored properly"
+    ],
+    "recommendations": [
+      "Wear gloves if you have sensitive skin or will be washing dishes for an extended period",
+      "Store the bar in a well-draining soap dish to maximize its lifespan",
+      "Rinse utensils thoroughly after washing to remove any soap residue"
+    ]
+  },
+
+  "manufacturer": "Unilever Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + general ingredient knowledge",
+    "verified": true
+  }
+}

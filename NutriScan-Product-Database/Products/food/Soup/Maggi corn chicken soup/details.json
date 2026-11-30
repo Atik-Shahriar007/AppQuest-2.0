@@ -1,0 +1,20 @@
+{
+  "product_name": "Maggi soup Corn with Chicken Flavor",
+  "brand": "Maggi",
+  "category": "Instant Food",
+  "net_weight": "25g",
+  "barcode": "8941100295878",
+  "halal_status": "not_specified",
+  "child_suitability": "not_suitable",
+  "ingredients": "Corn Starch, Sugar, Salt, Hydrolyzed Vegetable Protein (Soy), Dehydrated Chicken Meat, Spinach Powder, Hydrogenated Vegetable Oil, Maltodextrin, Flavor Enhancers (INS 621, INS 631 & INS 627), Spices (Onion & Black Pepper), Soy Sauce Powder (Soy, Wheat, Salt), Dehydrated Leeks, Garlic, Onion, Mineral Vitamin Premix, Antioxidant (INS 320), Stabilizer (INS 508), Acidity Regulator (INS 551) and Permitted Natural & Artificial Flavors and Spices. May contain Wheat, Milk, Celery, Mustard and Soy.",
+  "nutrition_per_100g": {
+    "total_fat_g": 3.2,
+    "saturated_fat_g": 1.2,
+    "trans_fat_g": "0",
+    "cholesterol_mg": 7.64,
+    "sodium_mg": 8000,
+    "total_carbohydrate_g": 72.8,
+    "total_sugar_g": 19.4,
+    "protein_g": 9.6
+  }
+}

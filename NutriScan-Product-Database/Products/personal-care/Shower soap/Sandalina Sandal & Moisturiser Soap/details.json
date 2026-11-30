@@ -1,0 +1,133 @@
+{
+  "product_name": "Sandalina Sandal & Moisturiser Soap",
+  "brand": "Sandalina",
+  "variant": "Sandal & Moisturiser",
+  "category": "Personal Care",
+  "subcategory": "Bath & Body",
+  "description": "A Grade-1 sandalwood soap enriched with sandalwood oil and a moisturizing complex that gently cleanses while protecting the skin barrier, leaving skin soft, smooth, and naturally glowing. Made from a vegetable-fat base with 80% TFM for rich, creamy lather.",
+  "net_content": "125 g",
+  "pack_type": "Carton box",
+  "barcode": "8513692165404",
+
+  "ingredients": [
+    {
+      "name": "Sodium Soap",
+      "purpose": "Soap base / Surfactant (derived from vegetable fats)",
+      "concern_level": "low",
+      "notes": "Primary cleansing agent; vegetable-fat based, no animal fat added"
+    },
+    {
+      "name": "Sandalwood Oil (Sandal Oil)",
+      "purpose": "Key active / Fragrance / Skin soothing",
+      "concern_level": "low",
+      "notes": "Traditional Ayurvedic ingredient known for antiseptic, anti-inflammatory, and skin-calming properties"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the skin, helping to prevent dryness and keep skin supple"
+    },
+    {
+      "name": "Color (CI Pigments)",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Provides the characteristic orange/yellow hue of the soap bar"
+    },
+    {
+      "name": "Perfume (Parfum)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the classic warm, woody sandalwood scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Aqua (Water)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Water base for the formulation"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Bathing Soap",
+    "intended_use": "Daily bathing to gently cleanse, moisturize, and soothe the skin",
+    "suitable_for": ["All skin types", "Dry skin", "Sensitive skin", "Adults", "Unisex"],
+    "key_features": [
+      "Grade-1 soap with 80% TFM (Total Fatty Matter) for rich, creamy lather",
+      "Enriched with pure sandalwood oil extract",
+      "Moisturizing complex that protects the skin barrier",
+      "Made with vegetable fat — no animal fat added",
+      "Gentle enough for even delicate skin",
+      "Classic, long-lasting sandalwood fragrance",
+      "No harsh chemicals",
+      "Halal certified"
+    ],
+    "fragrance": "Sandalwood",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "grade": "Grade-1",
+      "tfm": "80% (minimum)",
+      "base": "Vegetable fat",
+      "certifications": ["BSTI", "Halal"]
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Perfume (Parfum) – may irritate very sensitive skin"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid direct contact with eyes",
+      "Keep out of reach of children",
+      "If irritation occurs, discontinue use"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "If irritation or rash develops, discontinue use."
+    ],
+    "usage_instructions": "Wet the soap and rub between hands or on a washcloth to create a rich lather. Apply to the body, avoiding the eye area. Rinse thoroughly with water and pat dry. Use daily for best results.",
+    "storage_instructions": "Store in a cool, dry place. Keep the soap dry between uses to extend its life.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_daily_moisturizing",
+    "positive_aspects": [
+      "Contains sandalwood oil, a traditional ingredient known for soothing and nourishing the skin",
+      "Grade-1 soap with 80% TFM ensures a rich, creamy lather and effective cleansing",
+      "Vegetable-fat base makes it suitable for those avoiding animal-derived ingredients",
+      "Moisturizing complex helps protect the skin barrier and prevent dryness",
+      "Classic sandalwood fragrance provides a pleasant, spa-like bathing experience"
+    ],
+    "potential_concerns": [
+      "Contains fragrance which may irritate very sensitive skin"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation or rash develops",
+      "Use daily for best moisturizing results"
+    ]
+  },
+
+  "manufacturer": "Kohinoor Chemical Co. (Bangladesh) Ltd.",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + retailer listings (Rokomari, Paimart, Cartup, Shope) + brand data",
+    "verified": true
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "product_name": "Revive Perfect Skin Moisturizing Lotion",
+  "brand": "Revive",
+  "variant": "Perfect Skin (Rivaj)",
+  "category": "Personal Care",
+  "subcategory": "Bath & Body",
+  "description": "A lightweight, non-greasy daily body lotion enriched with Niacinamide serum and 2X Moisture Lock technology. Formulated with an active Sun Block to protect skin from sun damage, it delivers deep hydration, keeps skin soft and smooth all day, and helps maintain the skin's natural fairness and radiance.",
+  "net_content": "200 ml",
+  "pack_type": "Plastic bottle",
+  "barcode": "8941100500316",
+
+  "ingredients": [
+    {
+      "name": "Mineral Oil",
+      "purpose": "Emollient / Moisturizer",
+      "concern_level": "low",
+      "notes": "Forms a protective barrier on the skin to prevent moisture loss; well-tolerated in cosmetic use"
+    },
+    {
+      "name": "Cetyl Alcohol",
+      "purpose": "Emollient / Emulsifier",
+      "concern_level": "low",
+      "notes": "A fatty alcohol that softens the skin and helps stabilize the lotion"
+    },
+    {
+      "name": "Dimethicone",
+      "purpose": "Silicone / Skin protectant",
+      "concern_level": "low",
+      "notes": "Provides a smooth, silky feel and helps lock in moisture without a greasy afterfeel"
+    },
+    {
+      "name": "Cyclopentasiloxane",
+      "purpose": "Emollient / Texture enhancer",
+      "concern_level": "low",
+      "notes": "A volatile silicone that gives the lotion a silky, non-greasy feel and helps it spread easily"
+    },
+    {
+      "name": "Vitamin E (Tocopheryl Acetate)",
+      "purpose": "Antioxidant / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Provides antioxidant protection and helps maintain the skin's moisture barrier"
+    },
+    {
+      "name": "Glycerine",
+      "purpose": "Humectant",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the skin, helping to keep it hydrated and soft"
+    },
+    {
+      "name": "Hydroxyethyl Cellulose",
+      "purpose": "Thickener / Stabilizer",
+      "concern_level": "low",
+      "notes": "Controls the viscosity of the lotion and prevents separation"
+    },
+    {
+      "name": "Carbopol (Carbomer)",
+      "purpose": "Thickening agent / Gel former",
+      "concern_level": "low",
+      "notes": "Helps give the lotion its smooth gel-like consistency"
+    },
+    {
+      "name": "Allantoin",
+      "purpose": "Skin soothing / Keratolytic",
+      "concern_level": "low",
+      "notes": "Helps calm and soothe the skin, and supports skin healing and repair"
+    },
+    {
+      "name": "Niacinamide (Vitamin B3)",
+      "purpose": "Key active / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Brightens skin, evens out skin tone, and strengthens the skin's moisture barrier"
+    },
+    {
+      "name": "DMDMH (DMDM Hydantoin)",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth and extends the product's shelf life"
+    },
+    {
+      "name": "Perfume (Fragrance)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Aqua (Water)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base for the formulation"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Body Lotion",
+    "intended_use": "Daily moisturization and sun protection for the body",
+    "suitable_for": ["All skin types", "Dry skin", "Normal skin", "Adults", "Unisex"],
+    "key_features": [
+      "Enriched with Niacinamide serum",
+      "Powered by 2X Moisture Lock technology",
+      "Contains active Sun Block to protect skin from the sun",
+      "Lightweight and non-greasy formula",
+      "Absorbs quickly without sticky residue",
+      "Helps maintain skin's natural fairness and keeps it perfect",
+      "Dermatologically tested",
+      "ISO 9001:2015 and ISO 22716:2007 (CGMP) certified",
+      "BSTI approved"
+    ],
+    "fragrance": "Classic light floral scent",
+    "is_fragrance_free": false,
+    "sulfate_free": true,
+    "paraben_free": true,
+    "additional_properties": {
+      "technology": "2X Moisture Lock",
+      "key_actives": ["Niacinamide", "Vitamin E", "Allantoin"]
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [
+      "Fragrance (Parfum)"
+    ],
+    "potential_irritants": [
+      "Fragrance (Parfum) – may irritate very sensitive skin"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid direct contact with eyes",
+      "Keep out of reach of children",
+      "Discontinue if irritation or rash develops"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "If irritation or rash develops, discontinue use and consult a doctor."
+    ],
+    "usage_instructions": "Apply daily all over the body, especially on the face, neck, and other exposed portions, after every wash and before going to any outdoor event. Massage into damp body skin until completely absorbed, morning and evening.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "excellent_for_daily_hydration_and_sun_protection",
+    "positive_aspects": [
+      "Contains Niacinamide for skin brightening and barrier support",
+      "Provides active sun protection with a built-in Sun Block",
+      "2X Moisture Lock technology ensures long-lasting hydration",
+      "Lightweight, non-greasy formula absorbs quickly",
+      "Enriched with Vitamin E and Allantoin for skin soothing and antioxidant benefits"
+    ],
+    "potential_concerns": [
+      "Contains fragrance which may irritate very sensitive skin"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation or rash develops",
+      "Use daily for best results, especially before sun exposure"
+    ]
+  },
+
+  "manufacturer": "Square Toiletries Ltd.",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + official Square Toiletries product page",
+    "verified": true
+  }
+}

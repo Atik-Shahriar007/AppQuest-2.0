@@ -1,0 +1,204 @@
+{
+  "product_name": "Sensodyne Complete Protection+ Toothpaste",
+  "brand": "Sensodyne",
+  "variant": "Complete Protection+",
+  "category": "Personal Care",
+  "subcategory": "Oral Care",
+  "description": "A daily fluoride toothpaste for sensitive teeth that provides all-in-one oral care, including sensitivity relief, deep cleaning, cavity protection, healthy gums, strong enamel, plaque removal, fresh breath, and whitening[reference:0].",
+  "net_content": "70 g",
+  "pack_type": "Laminated tube in carton box",
+  "barcode": "8901571011421",
+
+  "ingredients": [
+    {
+      "name": "Aqua",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Water base for the formulation"
+    },
+    {
+      "name": "Sorbitol",
+      "purpose": "Humectant / Sweetener",
+      "concern_level": "low",
+      "notes": "Helps retain moisture and provides a sweet taste"
+    },
+    {
+      "name": "Hydrated Silica",
+      "purpose": "Abrasive / Cleaning agent",
+      "concern_level": "low",
+      "notes": "Provides cleaning action; spherical particles help with stain removal[reference:1]"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant",
+      "concern_level": "low",
+      "notes": "Prevents the toothpaste from drying out"
+    },
+    {
+      "name": "Pentasodium Triphosphate",
+      "purpose": "Chelating agent / Stain remover",
+      "concern_level": "low",
+      "notes": "Helps remove surface stains and control tartar[reference:2]"
+    },
+    {
+      "name": "Potassium Nitrate",
+      "purpose": "Desensitizing agent",
+      "concern_level": "low",
+      "notes": "Active ingredient that helps relieve tooth sensitivity"
+    },
+    {
+      "name": "PEG-6",
+      "purpose": "Solubilizer / Binder",
+      "concern_level": "low",
+      "notes": "Helps dissolve ingredients and maintain consistency"
+    },
+    {
+      "name": "Sodium Lauryl Sulfate",
+      "purpose": "Surfactant / Foaming agent",
+      "concern_level": "moderate",
+      "notes": "Creates foam; may cause irritation in individuals with sensitive oral mucosa"
+    },
+    {
+      "name": "Aroma",
+      "purpose": "Flavoring agent",
+      "concern_level": "low",
+      "notes": "Provides the minty flavor and fresh sensation"
+    },
+    {
+      "name": "Xanthan Gum",
+      "purpose": "Thickener / Stabilizer",
+      "concern_level": "low",
+      "notes": "Controls viscosity and prevents separation"
+    },
+    {
+      "name": "Cocamidopropyl Betaine",
+      "purpose": "Secondary surfactant / Foam booster",
+      "concern_level": "low",
+      "notes": "Milder co-surfactant that enhances foam quality"
+    },
+    {
+      "name": "Titanium Dioxide",
+      "purpose": "Opacifying agent / Colorant",
+      "concern_level": "low",
+      "notes": "Gives the toothpaste its white color"
+    },
+    {
+      "name": "Silica",
+      "purpose": "Thickener / Abrasive",
+      "concern_level": "low",
+      "notes": "Helps with texture and cleaning"
+    },
+    {
+      "name": "Sodium Hydroxide",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Balances the pH of the formulation"
+    },
+    {
+      "name": "Sodium Fluoride",
+      "purpose": "Anti-cavity agent",
+      "concern_level": "low",
+      "notes": "Active ingredient; contains approximately 927 ppm of available fluoride (as per label image)"
+    },
+    {
+      "name": "Sodium Saccharin",
+      "purpose": "Artificial sweetener",
+      "concern_level": "low",
+      "notes": "Provides sweetness without calories"
+    },
+    {
+      "name": "Limonene",
+      "purpose": "Fragrance component",
+      "concern_level": "low",
+      "notes": "Citrus-derived fragrance allergen"
+    },
+    {
+      "name": "Benzyl Alcohol",
+      "purpose": "Preservative / Fragrance component",
+      "concern_level": "low",
+      "notes": "Fragrance allergen and preservative"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Toothpaste",
+    "intended_use": "Daily brushing to relieve tooth sensitivity and provide comprehensive oral care",
+    "suitable_for": ["Sensitive teeth", "Adults and children 12 years and older"],
+    "key_features": [
+      "Clinically proven sensitivity protection",
+      "8 key oral care benefits: Sensitivity Relief, Deep Cleaning, Cavity Protection, Healthy Gums, Strong Enamel, Plaque Removal, Fresh Breath, Whitening",
+      "Advanced Cleaning System with spherical silica particles for superior cleaning",
+      "Contains fluoride (approximately 927 ppm) to protect against cavities",
+      "Dentist recommended brand"
+    ],
+    "fragrance": "Mint / Fresh",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "fluoride_content": "Approximately 927 ppm (as per label)",
+      "key_actives": ["Potassium Nitrate", "Sodium Fluoride"],
+      "cleaning_system": "Advanced Cleaning System with spherical silica"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [
+      "Limonene",
+      "Benzyl Alcohol"
+    ],
+    "potential_irritants": [
+      "Sodium Lauryl Sulfate (may cause irritation in sensitive individuals)",
+      "Flavoring agents (Aroma)"
+    ],
+    "key_concerns": [
+      "Do not use if allergic to any of the ingredients",
+      "Not for use by children under 12 years of age unless advised by a dentist",
+      "If irritation occurs, discontinue use"
+    ],
+    "usage_warnings": [
+      "Keep out of reach of children.",
+      "Do not swallow. Minimise swallowing and spit out after brushing.",
+      "Not for use by children under 12 years of age.",
+      "If symptoms persist, consult a dentist."
+    ],
+    "usage_instructions": "Brush twice a day (morning and evening) for at least two minutes. Minimise swallowing and spit out after brushing. Always follow the label instructions.",
+    "storage_instructions": "Store in a cool, dry place. Do not use if the carton seal is broken.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of water. If irritation occurs, seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "If swallowed in large amounts, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_daily_sensitivity_protection",
+    "positive_aspects": [
+      "Provides clinically proven relief from tooth sensitivity",
+      "Offers multiple oral care benefits in one product",
+      "Contains fluoride for cavity protection",
+      "Advanced Cleaning System with spherical silica for effective stain removal",
+      "Number one dentist recommended brand for sensitive teeth"
+    ],
+    "potential_concerns": [
+      "Contains sodium lauryl sulfate (SLS), which may cause irritation in some users with sensitive gums or mouth ulcers",
+      "Contains fragrance allergens (limonene, benzyl alcohol)"
+    ],
+    "recommendations": [
+      "Use as part of a twice-daily brushing routine",
+      "Do not use if you have a known allergy to any ingredient",
+      "Consult a dentist if sensitivity persists or worsens"
+    ]
+  },
+
+  "manufacturer": "Global Health Care Products (Manufactured for Haleon)",
+  "country_of_origin": "India",
+
+  "source": {
+    "type": "product_label_image + official Haleon/Sensodyne product page",
+    "verified": true
+  }
+}

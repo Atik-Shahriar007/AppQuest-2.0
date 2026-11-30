@@ -1,0 +1,278 @@
+{
+  "product_name": "Garnier Men TurboBright Anti-Pollution Double Action Foam",
+  "brand": "Garnier",
+  "variant": "TurboBright (Vitamin C + Charcoal)",
+  "category": "Personal Care",
+  "subcategory": "Facial Care",
+  "description": "A dual-texture, anti-pollution foaming face wash for men, powered by Charcoal and Vitamin C. It deeply cleanses, removes excess oil, dirt, and pollution particles, and helps brighten the skin, reducing dullness from the first wash.",
+  "net_content": "100 g",
+  "pack_type": "Plastic tube",
+  "barcode": "8901526006335",
+
+  "ingredients": [
+    {
+      "name": "Aqua / Water",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base for the formulation."
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the skin, preventing dryness after washing."
+    },
+    {
+      "name": "Myristic Acid",
+      "purpose": "Surfactant / Cleansing agent",
+      "concern_level": "low",
+      "notes": "A fatty acid that helps create a rich lather and effectively cleanse the skin."
+    },
+    {
+      "name": "Stearic Acid",
+      "purpose": "Emulsifier / Thickener",
+      "concern_level": "low",
+      "notes": "Helps give the product its creamy texture and stability."
+    },
+    {
+      "name": "Palmitic Acid",
+      "purpose": "Emulsifier / Skin conditioning",
+      "concern_level": "low",
+      "notes": "A fatty acid that helps soften the skin."
+    },
+    {
+      "name": "Potassium Hydroxide",
+      "purpose": "pH adjuster / Saponifying agent",
+      "concern_level": "low",
+      "notes": "Used in soap-making to create the cleansing base; neutralized in the final product."
+    },
+    {
+      "name": "Lauric Acid",
+      "purpose": "Surfactant / Cleansing agent",
+      "concern_level": "low",
+      "notes": "A fatty acid that contributes to cleansing and foaming."
+    },
+    {
+      "name": "Butylene Glycol",
+      "purpose": "Humectant / Solvent",
+      "concern_level": "low",
+      "notes": "Helps retain moisture and improves the texture of the product."
+    },
+    {
+      "name": "Sorbitol",
+      "purpose": "Humectant / Sweetener",
+      "concern_level": "low",
+      "notes": "Helps retain moisture and provides a smooth feel."
+    },
+    {
+      "name": "Glyceryl Stearate SE",
+      "purpose": "Emulsifier / Skin conditioning",
+      "concern_level": "low",
+      "notes": "A self-emulsifying grade that helps mix oil and water components and provides a creamy texture."
+    },
+    {
+      "name": "PEG-8",
+      "purpose": "Solubilizer / Binder",
+      "concern_level": "low",
+      "notes": "Helps dissolve ingredients and maintain texture."
+    },
+    {
+      "name": "Parfum / Fragrance",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's scent; potential allergen for very sensitive skin."
+    },
+    {
+      "name": "Phenoxyethanol",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Widely used preservative considered safe at low concentrations."
+    },
+    {
+      "name": "Menthol",
+      "purpose": "Cooling agent / Fragrance",
+      "concern_level": "moderate",
+      "notes": "Provides a cooling and tingling sensation; can be irritating to sensitive skin."
+    },
+    {
+      "name": "CI 77499 / Iron Oxides",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Provides the black color of the product."
+    },
+    {
+      "name": "Tetrasodium Glutamate Diacetate",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Helps maintain product stability by binding metal ions."
+    },
+    {
+      "name": "Salicylic Acid",
+      "purpose": "Exfoliant / Anti-acne agent",
+      "concern_level": "moderate",
+      "notes": "A BHA that helps unclog pores and remove dead skin cells; may be drying for some skin types."
+    },
+    {
+      "name": "Kaolin",
+      "purpose": "Absorbent / Mild abrasive",
+      "concern_level": "low",
+      "notes": "A natural clay that helps absorb excess oil and draw out impurities."
+    },
+    {
+      "name": "Linalool",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals."
+    },
+    {
+      "name": "Benzyl Salicylate",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals."
+    },
+    {
+      "name": "Charcoal Powder",
+      "purpose": "Key active / Detoxifying agent",
+      "concern_level": "low",
+      "notes": "Acts like a magnet to draw out impurities, pollution, and excess oil from pores."
+    },
+    {
+      "name": "Limonene",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals."
+    },
+    {
+      "name": "Benzyl Alcohol",
+      "purpose": "Preservative / Fragrance component",
+      "concern_level": "low",
+      "notes": "Fragrance allergen and preservative."
+    },
+    {
+      "name": "Ascorbyl Glucoside (Vitamin C derivative)",
+      "purpose": "Key active / Antioxidant / Skin brightening",
+      "concern_level": "low",
+      "notes": "A stable Vitamin C derivative that helps brighten skin and reduce dullness."
+    },
+    {
+      "name": "Polyglycerin-10",
+      "purpose": "Humectant / Emulsifier",
+      "concern_level": "low",
+      "notes": "Helps maintain moisture and stabilize the formula."
+    },
+    {
+      "name": "Polyglyceryl-10 Stearate",
+      "purpose": "Emulsifier / Skin conditioning",
+      "concern_level": "low",
+      "notes": "A gentle emulsifier that helps improve the texture of the product."
+    },
+    {
+      "name": "Citric Acid",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Balances the pH of the formulation."
+    },
+    {
+      "name": "Sodium Dehydroacetate",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth and extends shelf life."
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Face Wash (Foam)",
+    "intended_use": "Daily facial cleansing for men to remove pollution, oil, and impurities",
+    "suitable_for": ["Men", "All Skin Types", "Oily Skin", "Dull Skin"],
+    "key_features": [
+      "Dual-texture double action foam",
+      "Enriched with Charcoal Powder and Ascorbyl Glucoside (Vitamin C)",
+      "Helps deeply cleanse and brighten skin from the 1st wash",
+      "Removes excess oil, dirt, and pollution particles",
+      "Contains Salicylic Acid for gentle exfoliation and pore cleansing",
+      "94% agree skin is brighter from 1st wash (consumer test on 400 subjects)",
+      "Dermatologically tested"
+    ],
+    "fragrance": "Fresh, mentholated scent",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "key_actives": ["Charcoal Powder", "Ascorbyl Glucoside", "Salicylic Acid", "Kaolin"],
+      "consumer_test": "94% agree skin is brighter from 1st wash (on 400 subjects)",
+      "technology": "Double Action Foam"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low to moderate (due to Salicylic Acid and Menthol)",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [
+      "Fragrance (Parfum)",
+      "Linalool",
+      "Benzyl Salicylate",
+      "Limonene",
+      "Benzyl Alcohol"
+    ],
+    "potential_irritants": [
+      "Salicylic Acid – can be drying or irritating to sensitive skin",
+      "Menthol – may cause a tingling or cooling sensation that some find intense",
+      "Fragrance (Parfum) – may irritate very sensitive skin"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid contact with eyes",
+      "Keep out of reach of children",
+      "Not to be used by children under 3 years of age",
+      "Discontinue if irritation or rash develops"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "NOT TO BE USED BY CHILDREN UNDER 3 YEARS OF AGE.",
+      "Store in a cool, dry place away from direct sunlight.",
+      "Discontinue use if irritation occurs."
+    ],
+    "usage_instructions": "Wet your face with water. Dispense a small amount into your hands and create a foam. Gently massage onto your face, avoiding the eye area. Rinse thoroughly with water. Use twice daily for best results.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_daily_deep_cleansing_and_brightening",
+    "positive_aspects": [
+      "Contains Charcoal to draw out impurities and pollution",
+      "Enriched with Vitamin C derivative for skin brightening",
+      "Salicylic Acid helps unclog pores and exfoliate",
+      "Kaolin clay absorbs excess oil",
+      "Clinically tested to show brighter skin from the first wash",
+      "Suitable for daily use for men"
+    ],
+    "potential_concerns": [
+      "Contains Salicylic Acid, which may be drying for some skin types",
+      "Contains Menthol, which can be irritating to sensitive skin",
+      "Contains fragrance and fragrance allergens"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Follow with a moisturizer to prevent excessive dryness",
+      "Use sun protection during the day as Salicylic Acid can increase sun sensitivity",
+      "Discontinue use if irritation or rash develops"
+    ]
+  },
+
+  "manufacturer": "L'Oréal India Pvt. Ltd.",
+  "country_of_origin": "India",
+
+  "source": {
+    "type": "product_label_image + 1mg + Garnier official page",
+    "verified": true
+  }
+}

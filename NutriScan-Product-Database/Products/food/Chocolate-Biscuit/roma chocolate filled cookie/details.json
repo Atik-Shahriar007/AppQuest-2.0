@@ -1,0 +1,20 @@
+{
+  "product_name": "Roma chocolate filled cookie",
+  "brand": "All Time",
+  "category": "Bakery",
+  "net_weight": "150g",
+  "barcode": "841165138241",
+  "halal_status": "not_specified",
+  "child_suitability": "not_suitable",
+  "ingredients": "Wheat Flour, Sugar, Non-Hydrogenated Vegetable Oil (Palm), Partially Hydrogenated Vegetable Oil (Palm), Milk Powder, Cocoa Powder, Emulsifier (Soy Lecithin: INS 322), Raising Agents (Sodium Bi-carbonate: INS 500ii, Ammonium Bi-carbonate: INS 503ii, Sodium Acid Pyrophosphate: INS 450i), Salt, Corn Starch, Permitted Artificial Flavors (Chocolate, Milk, Vanillin), Permitted Artificial Food Colors (INS 102, INS 110, INS 122, INS 133), Acidity Regulator (Citric Acid: INS 330).",
+  "nutrition_per_100g": {
+    "total_fat_g": 26,
+    "saturated_fat_g": 6,
+    "trans_fat_g": "<0.003",
+    "cholesterol_mg": 0,
+    "sodium_mg": 2100,
+    "total_carbohydrate_g": 67,
+    "total_sugar_g": 27,
+    "protein_g": 6
+  }
+}

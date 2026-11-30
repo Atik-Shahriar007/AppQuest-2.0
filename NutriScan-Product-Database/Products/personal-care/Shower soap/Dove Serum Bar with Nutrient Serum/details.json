@@ -1,0 +1,158 @@
+{
+  "product_name": "Dove Serum Bar with Nutrient Serum",
+  "brand": "Dove",
+  "variant": "Nutrient Serum",
+  "category": "Personal Care",
+  "subcategory": "Bath & Body",
+  "description": "A moisturizing beauty bar enriched with Nutrient Serum that penetrates deeply to repair and intensely nourish skin with every wash. Formulated with 1/4 moisturizing cream and plant-based cleansers for soft, smooth, and visibly healthy skin.",
+  "net_content": "90 g",
+  "pack_type": "Carton box",
+  "barcode": "8906189773662",
+
+  "ingredients": [
+    {
+      "name": "Sodium Lauroyl Isethionate",
+      "purpose": "Primary surfactant / Gentle cleansing agent",
+      "concern_level": "low",
+      "notes": "A mild, sulfate-free surfactant derived from coconut fatty acids; known for being compatible with sensitive skin and having a low irritation profile[reference:0][reference:1]"
+    },
+    {
+      "name": "Stearic Acid",
+      "purpose": "Emulsifier / Thickener / Skin conditioning",
+      "concern_level": "low",
+      "notes": "A fatty acid that helps give the bar its solid structure and provides a creamy, conditioning lather"
+    },
+    {
+      "name": "Lauric Acid",
+      "purpose": "Surfactant / Cleansing agent",
+      "concern_level": "low",
+      "notes": "A fatty acid derived from coconut oil that contributes to cleansing and foaming"
+    },
+    {
+      "name": "Sodium Isethionate",
+      "purpose": "Surfactant / Skin conditioning",
+      "concern_level": "low",
+      "notes": "A mild cleansing agent and skin conditioner that helps improve the feel of the lather"
+    },
+    {
+      "name": "Sodium Stearate",
+      "purpose": "Soap base / Hardening agent",
+      "concern_level": "low",
+      "notes": "The sodium salt of stearic acid; gives the bar its solid form and helps cleanse"
+    },
+    {
+      "name": "Cocamidopropyl Betaine",
+      "purpose": "Secondary surfactant / Foam booster",
+      "concern_level": "low",
+      "notes": "A mild co-surfactant derived from coconut oil that enhances foam and reduces the irritation potential of other surfactants"
+    },
+    {
+      "name": "Fragrance (Parfum)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's scent; may be a potential allergen for very sensitive skin[reference:2]"
+    },
+    {
+      "name": "Zinc Oxide",
+      "purpose": "Skin protectant / Opacifying agent",
+      "concern_level": "low",
+      "notes": "Provides a white appearance to the bar and can offer mild skin-soothing properties"
+    },
+    {
+      "name": "Tetrasodium EDTA",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Binds metal ions to maintain product stability and prevent discoloration"
+    },
+    {
+      "name": "Tetrasodium Etidronate",
+      "purpose": "Chelating agent / Stabilizer",
+      "concern_level": "low",
+      "notes": "Helps maintain product stability and prevents the soap from developing off-odors or discoloration"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Moisturizing Beauty Bar",
+    "intended_use": "Daily cleansing of the body and face to nourish and repair skin",
+    "suitable_for": ["All skin types", "Dry skin", "Sensitive skin", "Adults", "Unisex"],
+    "key_features": [
+      "Enriched with Nutrient Serum to repair skin damage and intensely nourish",
+      "Contains 1/4 moisturizing cream",
+      "Formulated with plant-based cleansers",
+      "pH balanced formula",
+      "Dermatologically tested",
+      "Does not dry skin like ordinary soap",
+      "Free from parabens, sulphates, and phthalates[reference:3][reference:4]",
+      "Cruelty-free (PETA approved)"
+    ],
+    "fragrance": "Classic Dove scent",
+    "is_fragrance_free": false,
+    "sulfate_free": true,
+    "paraben_free": true,
+    "additional_properties": {
+      "ph_level": "pH balanced",
+      "key_actives": ["Nutrient Serum", "1/4 Moisturizing Cream"],
+      "technology": "Nutrient Serum"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [
+      "Fragrance (Parfum)"
+    ],
+    "potential_irritants": [
+      "Fragrance (Parfum) – may irritate very sensitive skin"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid direct contact with eyes",
+      "Keep out of reach of children",
+      "If irritation occurs, discontinue use"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "If irritation or rash develops, discontinue use."
+    ],
+    "usage_instructions": "Lather the bar between wet hands or on a washcloth. Massage the rich lather onto the body, then rinse thoroughly with water. Use daily for best results.",
+    "storage_instructions": "Store in a cool, dry place. Keep the bar dry between uses to extend its life.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "excellent_for_daily_moisturizing",
+    "positive_aspects": [
+      "Contains mild, gentle surfactants (Sodium Lauroyl Isethionate) that are less irritating than traditional soap[reference:5][reference:6]",
+      "Enriched with 1/4 moisturizing cream to prevent dryness and tightness after washing",
+      "pH balanced and dermatologically tested for skin compatibility",
+      "Sulfate-free, paraben-free, and phthalate-free formula",
+      "Infused with Nutrient Serum to support skin repair and nourishment"
+    ],
+    "potential_concerns": [
+      "Contains fragrance which may irritate very sensitive skin"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have highly sensitive skin",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation or rash develops",
+      "Use daily for best moisturizing and nourishing results"
+    ]
+  },
+
+  "manufacturer": "Unilever Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + retailer listings (Myntra, Flipkart, Amazon) + ingredient safety databases",
+    "verified": true
+  }
+}

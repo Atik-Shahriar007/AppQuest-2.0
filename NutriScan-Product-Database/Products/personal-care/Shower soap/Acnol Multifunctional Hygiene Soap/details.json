@@ -1,0 +1,147 @@
+{
+  "product_name": "Acnol Multifunctional Hygiene Soap",
+  "brand": "Acnol",
+  "variant": "White Shield",
+  "category": "Personal Care",
+  "subcategory": "Bath & Body",
+  "description": "A multifunctional hygiene soap bar designed to provide 360° protection from germs. It acts as an antibacterial, antifungal, and odor relief soap, formulated with special moisturizers to keep the skin soft and healthy.",
+  "net_content": "100 g",
+  "pack_type": "Carton box",
+  "barcode": "8941153907070",
+
+  "ingredients": [
+    {
+      "name": "Soap Noodles",
+      "purpose": "Soap base / Surfactant",
+      "concern_level": "low",
+      "notes": "Primary cleansing agent forming the base of the soap"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Helps attract moisture to the skin, preventing dryness"
+    },
+    {
+      "name": "Titanium Dioxide",
+      "purpose": "Opacifying agent / Colorant",
+      "concern_level": "low",
+      "notes": "Provides white color and opacity to the soap bar"
+    },
+    {
+      "name": "Antioxidant",
+      "purpose": "Preservative / Stability",
+      "concern_level": "low",
+      "notes": "Prevents the soap from oxidizing and going rancid"
+    },
+    {
+      "name": "Antibacterial Agent (Silver & Silver Hydrate)",
+      "purpose": "Active ingredient / Germ protection",
+      "concern_level": "low",
+      "notes": "Provides 99.99% protection against bacteria and germs"
+    },
+    {
+      "name": "Special Moisturizer",
+      "purpose": "Skin conditioning",
+      "concern_level": "low",
+      "notes": "Helps maintain skin hydration"
+    },
+    {
+      "name": "Perfume (Parfum)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Aqua (Water)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Water base for the formulation"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Bathing Soap",
+    "intended_use": "Daily bathing to cleanse skin and provide protection against bacteria, fungi, and body odor",
+    "suitable_for": ["All skin types", "Adults", "Unisex"],
+    "key_features": [
+      "360° Protection from germs",
+      "Kills 99.99% of bacteria & germs",
+      "Antibacterial, Antifungal, and Odor Relief",
+      "Grade-1 soap with 76% TFM",
+      "Natural Bacteriolysis Technology",
+      "Contains Silver and Silver Hydrate for advanced protection",
+      "COSMOS Approved",
+      "ECO Certified",
+      "Cruelty-free",
+      "Halal certified"
+    ],
+    "fragrance": "Fresh/Clean",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "tfm": "76% (minimum)",
+      "grade": "Grade-1",
+      "technology": "Natural Bacteriolysis Technology",
+      "key_actives": ["Silver", "Silver Hydrate"]
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Perfume (Parfum) – may irritate very sensitive skin"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid contact with eyes",
+      "Keep out of reach of children",
+      "If irritation occurs, discontinue use"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "If irritation or rash develops, discontinue use."
+    ],
+    "usage_instructions": "Wet the soap and rub between hands or on a washcloth to create a rich lather. Apply to the body, avoiding the eye area. Rinse thoroughly with water and pat dry. Use daily for best results.",
+    "storage_instructions": "Store in a cool, dry place. Keep the soap dry between uses to extend its life.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_daily_germ_protection",
+    "positive_aspects": [
+      "Provides 360° protection against bacteria and fungi",
+      "Kills 99.99% of germs",
+      "Contains special moisturizers to prevent skin dryness",
+      "Grade-1 soap with high TFM content for a rich lather",
+      "Halal certified and cruelty-free",
+      "COSMOS approved and ECO certified"
+    ],
+    "potential_concerns": [
+      "Contains fragrance which may irritate very sensitive skin"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation or rash develops"
+    ]
+  },
+
+  "manufacturer": "Remark HB Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image",
+    "verified": true
+  }
+}

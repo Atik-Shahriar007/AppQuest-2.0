@@ -1,0 +1,126 @@
+{
+  "product_name": "Parachute Advansed Secrets Rosemary Enriched Coconut Hair Oil",
+  "brand": "Parachute Advansed",
+  "variant": "Rosemary",
+  "category": "Personal Care",
+  "subcategory": "Hair Care",
+  "description": "A premium hair oil enriched with rosemary extract and coconut oil, designed to add volume and strength to hair, promote thicker and healthier growth, reduce breakage, and leave hair feeling soft and revitalized[reference:0].",
+  "net_content": "200 ml",
+  "pack_type": "Plastic bottle",
+  "barcode": "8941174010121",
+
+  "ingredients": [
+    {
+      "name": "Coconut Oil (নারিকেল তেল)",
+      "purpose": "Primary emollient / Nourishing base",
+      "concern_level": "low",
+      "notes": "Deeply nourishes the scalp and hair, helps reduce protein loss, and provides essential fatty acids."
+    },
+    {
+      "name": "Mineral Oil (মিনারেল অয়েল)",
+      "purpose": "Emollient / Moisture sealant",
+      "concern_level": "low",
+      "notes": "Helps lock in moisture and adds a lightweight, non-sticky finish to the hair."
+    },
+    {
+      "name": "Rosemary Extract (রোজমেরি এক্সট্র্যাক্ট)",
+      "purpose": "Active botanical / Scalp stimulant",
+      "concern_level": "low",
+      "notes": "Rich in antioxidants; helps stimulate blood circulation to the scalp, strengthen hair follicles, and reduce hair fall."
+    },
+    {
+      "name": "Perfume (পারফিউম)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides a pleasant, long-lasting scent; may trigger sensitivity in very reactive scalps."
+    },
+    {
+      "name": "Vitamin E Acetate (ভিটামিন ই অ্যাসিটেট)",
+      "purpose": "Antioxidant / Conditioning",
+      "concern_level": "low",
+      "notes": "Protects hair from oxidative stress and environmental damage; improves hair texture and shine."
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Hair Oil",
+    "intended_use": "Daily nourishment, scalp health, and hair strengthening",
+    "suitable_for": ["All hair types", "Thinning hair", "Hair fall concerns", "Dull hair"],
+    "key_features": [
+      "Enriched with Rosemary Extract and Coconut Oil[reference:1]",
+      "Adds volume and strength to hair[reference:2]",
+      "Promotes thicker and healthier hair growth[reference:3]",
+      "Reduces hair breakage and hair fall[reference:4]",
+      "Leaves hair soft and revitalized[reference:5]",
+      "Lightweight and non-sticky formula",
+      "Suitable for regular use"
+    ],
+    "fragrance": "Rosemary & Coconut",
+    "is_fragrance_free": false,
+    "sulfate_free": true,
+    "paraben_free": true,
+    "additional_properties": {
+      "key_actives": ["Rosemary Extract", "Coconut Oil"],
+      "benefits": ["Volume & Strength", "Hair Fall Reduction", "Scalp Nourishment"],
+      "manufactured_in": "Bangladesh"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Perfume – may irritate very sensitive scalps"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid contact with eyes",
+      "Keep out of reach of children",
+      "Discontinue use if irritation or rash occurs"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "Do not swallow."
+    ],
+    "usage_instructions": "Apply an adequate amount of oil directly to the scalp and hair. Massage gently with fingertips in circular motions. Leave on for at least 30 minutes, or overnight for deep conditioning. Wash off with a mild shampoo. For best results, use 2–3 times a week.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight. Keep the cap tightly closed.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of soap and water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Do not induce vomiting. Rinse mouth with water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_hair_volume_and_strength",
+    "positive_aspects": [
+      "Contains rosemary extract, known for stimulating scalp circulation and supporting hair growth",
+      "Coconut oil base provides deep nourishment and reduces protein loss",
+      "Formulated to add volume, strength, and reduce hair fall[reference:6]",
+      "Lightweight and non-sticky texture",
+      "Suitable for regular use on all hair types"
+    ],
+    "potential_concerns": [
+      "Contains mineral oil, which some users may prefer to avoid",
+      "Fragrance may irritate very sensitive scalps"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have a sensitive scalp",
+      "Use 2–3 times a week for optimal results",
+      "Follow with a gentle shampoo to remove oil residue",
+      "Store away from direct sunlight to maintain product integrity"
+    ]
+  },
+
+  "manufacturer": "Marico Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + retailer listing (cartup.com) + brand information",
+    "verified": true
+  }
+}

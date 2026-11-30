@@ -1,0 +1,124 @@
+{
+  "product_name": "Parachute Advansed Aloe Vera Enriched Coconut Hair Oil",
+  "brand": "Parachute Advansed",
+  "variant": "Aloe Vera",
+  "category": "Personal Care",
+  "subcategory": "Hair Care",
+  "description": "A lightweight, non-sticky hair oil blending the goodness of pure coconut oil and aloe vera extract. It provides deep nourishment and conditioning to the scalp, helps reduce dandruff, repairs dull and damaged hair, and leaves hair soft, strong, and frizz-free.",
+  "net_content": "160 ml",
+  "pack_type": "Plastic bottle with flip-top cap",
+  "barcode": "8941174010162",
+
+  "ingredients": [
+    {
+      "name": "Coconut Oil",
+      "purpose": "Primary emollient / Nourishing agent",
+      "concern_level": "low",
+      "notes": "100% natural coconut oil that nourishes hair from the roots, reduces protein loss, and protects against environmental damage."
+    },
+    {
+      "name": "Paraffinum Liquidum (Mineral Oil)",
+      "purpose": "Emollient / Moisture sealant",
+      "concern_level": "low",
+      "notes": "Light mineral oil that helps lock in moisture without a heavy feel; cosmetic grade."
+    },
+    {
+      "name": "Aloe Vera Extract",
+      "purpose": "Conditioning / Soothing agent",
+      "concern_level": "low",
+      "notes": "Contains proteolytic enzymes that soothe the scalp, deeply condition strands, and help reduce frizz."
+    },
+    {
+      "name": "Fragrance (Parfum)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides a pleasant aloe/coconut scent; may trigger sensitivity in very reactive scalps."
+    },
+    {
+      "name": "Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate",
+      "purpose": "Antioxidant / Stabilizer",
+      "concern_level": "low",
+      "notes": "Prevents oxidation of the oils, maintaining product stability and shelf life."
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Hair Oil",
+    "intended_use": "Deep nourishment, conditioning, and protection for hair and scalp",
+    "suitable_for": ["All hair types", "Dry hair", "Frizzy hair", "Damaged hair"],
+    "key_features": [
+      "Enriched with Aloe Vera and Coconut Oil",
+      "Penetrates up to 10 layers deep into hair roots",
+      "Lightweight and non-sticky formula",
+      "Sulphate-free",
+      "Helps reduce dandruff and hair breakage",
+      "Makes hair soft, smooth, and frizz-free",
+      "Suitable for daily use and all hair types"
+    ],
+    "fragrance": "Aloe Vera & Coconut",
+    "is_fragrance_free": false,
+    "sulfate_free": true,
+    "paraben_free": true,
+    "additional_properties": {
+      "key_actives": ["Coconut Oil", "Aloe Vera Extract"],
+      "product_benefits": ["Anti-Dandruff", "Damage Control", "Nourishing", "Rejuvenating"]
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Fragrance – may irritate very sensitive scalps"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid contact with eyes",
+      "Keep out of reach of children"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children."
+    ],
+    "usage_instructions": "Warm an appropriate amount of oil between your palms. Apply to the scalp and massage gently in circular motions. Distribute along the hair to the ends. Leave on for 30–45 minutes (or overnight for deep conditioning). Wash with a suitable shampoo. Use once or twice a week for best results.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of soap and water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Do not induce vomiting. Rinse mouth with water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_daily_hair_nourishment",
+    "positive_aspects": [
+      "Contains natural coconut oil and aloe vera extract",
+      "Provides deep conditioning and nourishment",
+      "Lightweight, non-sticky, and easy to rinse off",
+      "Sulphate-free and paraben-free",
+      "Helps reduce frizz, dandruff, and hair breakage",
+      "Suitable for all hair types"
+    ],
+    "potential_concerns": [
+      "Contains fragrance which may irritate very sensitive scalps",
+      "Mineral oil (paraffinum liquidum) may not suit those preferring 100% natural oils"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have a sensitive scalp",
+      "Use once or twice a week for optimal results",
+      "Follow with a gentle shampoo to remove oil residue",
+      "Store away from direct sunlight to maintain product integrity"
+    ]
+  },
+
+  "manufacturer": "Marico Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + official brand website (parachuteadvansed.com) + retailer listings (cartup.com, spinneys.com, amazon.sg)",
+    "verified": true
+  }
+}

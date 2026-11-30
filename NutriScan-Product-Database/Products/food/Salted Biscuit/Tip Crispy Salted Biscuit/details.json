@@ -1,0 +1,20 @@
+{
+  "product_name": "Tip Crispy Salted Biscuit",
+  "brand": "Olympic",
+  "category": "Bakery",
+  "net_weight": "80g",
+  "barcode": "0745114130624",
+  "halal_status": "halal",
+  "child_suitability": "not_suitable",
+  "ingredients": "Wheat Flour, Sugar, Edible Vegetable Oils & Fats (Palm), Liquid Glucose, Whey powder, Soya Lecithin (E-322), Eggs, Malt Extract, Salt, Calcium Carbonate, Antioxidant (E-319), Leavening Agents [Sodium Bicarbonate: E-500 (ii) & Ammonium Bicarbonate: E-503 (ii)], Acidity Regulator (E-450), Dough Conditioner (E-223) and Permitted Artificial Flavor.",
+  "nutrition_per_100g": {
+    "total_fat_g": 20,
+    "saturated_fat_g": 10,
+    "trans_fat_g": "0.0",
+    "cholesterol_mg": 0,
+    "sodium_mg": 300,
+    "total_carbohydrate_g": 70,
+    "total_sugar_g": 8,
+    "protein_g": 7
+  }
+}

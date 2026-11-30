@@ -1,0 +1,247 @@
+{
+  "product_name": "Himalaya Anti-Dandruff Soothing & Moisturising Shampoo",
+  "brand": "Himalaya",
+  "variant": "Anti-Dandruff Soothing & Moisturising",
+  "category": "Personal Care",
+  "subcategory": "Hair Care",
+  "description": "A shampoo enriched with Tea Tree and Aloe Vera that fights dandruff and soothes the scalp. Formulated with Natural Protein 5 Technology (Soya and Wheat proteins) to strengthen hair, reduce breakage, and nourish and smoothen hair.",
+  "net_content": "200 ml",
+  "pack_type": "Plastic bottle",
+  "barcode": "8908008142314",
+
+  "ingredients": [
+    {
+      "name": "Aqua",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Water base for the formulation"
+    },
+    {
+      "name": "Sodium Laureth Sulfate",
+      "purpose": "Primary surfactant / Cleansing agent",
+      "concern_level": "moderate",
+      "notes": "Effective cleanser; may be drying for very sensitive scalps with frequent use"
+    },
+    {
+      "name": "Cocamidopropyl Betaine",
+      "purpose": "Secondary surfactant / Foam booster",
+      "concern_level": "low",
+      "notes": "Milder co-surfactant derived from coconut oil"
+    },
+    {
+      "name": "Dimethiconol",
+      "purpose": "Conditioning agent",
+      "concern_level": "low",
+      "notes": "Provides smoothness and manageability"
+    },
+    {
+      "name": "Glycol Distearate",
+      "purpose": "Pearlescent / Opacifying agent",
+      "concern_level": "low",
+      "notes": "Gives the shampoo a pearly appearance"
+    },
+    {
+      "name": "Fragrance (Parfum)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the scalp and hair"
+    },
+    {
+      "name": "Sodium Benzoate",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Standard cosmetic preservative"
+    },
+    {
+      "name": "Climbazole",
+      "purpose": "Anti-dandruff agent",
+      "concern_level": "moderate",
+      "notes": "Antifungal that targets dandruff-causing yeast"
+    },
+    {
+      "name": "Carbomer",
+      "purpose": "Thickening agent",
+      "concern_level": "low",
+      "notes": "Controls viscosity and texture"
+    },
+    {
+      "name": "TEA-Dodecylbenzenesulfonate",
+      "purpose": "Surfactant / Emulsifier",
+      "concern_level": "low",
+      "notes": "Helps with cleansing and foam stability"
+    },
+    {
+      "name": "Guar Hydroxypropyltrimonium Chloride",
+      "purpose": "Conditioning agent",
+      "concern_level": "low",
+      "notes": "Improves wet combing and softness"
+    },
+    {
+      "name": "Salicylic Acid",
+      "purpose": "Exfoliant / Anti-dandruff agent",
+      "concern_level": "moderate",
+      "notes": "Helps remove dead skin cells and reduces flaking"
+    },
+    {
+      "name": "Sodium Chloride",
+      "purpose": "Viscosity controller",
+      "concern_level": "low",
+      "notes": "Common salt, adjusts thickness"
+    },
+    {
+      "name": "Trideceth-10",
+      "purpose": "Emulsifier / Cleansing agent",
+      "concern_level": "low",
+      "notes": "Helps solubilize oils and fragrances"
+    },
+    {
+      "name": "Sodium Hydroxide",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Used in small amounts to balance pH"
+    },
+    {
+      "name": "Disodium EDTA",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Helps maintain product stability"
+    },
+    {
+      "name": "2-Phenoxyethanol",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Standard cosmetic preservative"
+    },
+    {
+      "name": "Hydroxypropyltrimonium Hydrolyzed Wheat Protein",
+      "purpose": "Conditioning agent (Natural Protein 5 Technology)",
+      "concern_level": "low",
+      "notes": "Strengthens hair and reduces breakage"
+    },
+    {
+      "name": "PEG-45M",
+      "purpose": "Thickener / Stabilizer",
+      "concern_level": "low",
+      "notes": "Improves texture and stability"
+    },
+    {
+      "name": "3-Iodo-2-propynyl Butylcarbamate",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth"
+    },
+    {
+      "name": "Hydrolyzed Soy Protein",
+      "purpose": "Conditioning agent (Natural Protein 5 Technology)",
+      "concern_level": "low",
+      "notes": "Nourishes and strengthens hair"
+    },
+    {
+      "name": "Melaleuca Alternifolia (Tea Tree) Leaf Oil",
+      "purpose": "Anti-dandruff agent / Key active",
+      "concern_level": "low",
+      "notes": "Natural antifungal and antibacterial agent that fights dandruff"
+    },
+    {
+      "name": "Aloe Barbadensis Leaf Juice",
+      "purpose": "Soothing / Moisturizing agent / Key active",
+      "concern_level": "low",
+      "notes": "Soothes the scalp and moisturizes hair"
+    },
+    {
+      "name": "Rosmarinus Officinalis (Rosemary) Leaf Oil",
+      "purpose": "Conditioning / Scalp stimulant",
+      "concern_level": "low",
+      "notes": "Nourishes hair and supports scalp health"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Anti-dandruff shampoo",
+    "intended_use": "Cleansing and treating dandruff while soothing and moisturizing the scalp and hair",
+    "suitable_for": ["All hair types", "Dandruff-prone scalp", "Itchy scalp", "Dry scalp"],
+    "key_features": [
+      "Enriched with Tea Tree and Aloe Vera",
+      "Fights dandruff and soothes the scalp",
+      "Natural Protein 5 Technology (Soya and Wheat proteins)",
+      "Strengthens hair, reduces breakage, and helps reduce hair damage",
+      "Nourishes and smoothens hair",
+      "Dermatologically tested",
+      "Free from parabens and sulfates (SLES-based, but marketed as gentle)"
+    ],
+    "fragrance": "Herbal, pleasant fragrance",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "technology": "Natural Protein 5",
+      "key_actives": ["Tea Tree Oil", "Aloe Vera", "Climbazole", "Salicylic Acid"],
+      "ph_level": "Not specified on label (typically 4-6 for shampoos)"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Sodium Laureth Sulfate (may irritate very sensitive scalps)",
+      "Fragrance (Parfum)",
+      "Salicylic Acid (mild exfoliant; may tingle or irritate sensitive skin)"
+    ],
+    "key_concerns": [
+      "Avoid contact with eyes; if contact occurs, rinse thoroughly with water",
+      "Not to be used for children under 3 years of age",
+      "For external use only",
+      "Discontinue if irritation develops"
+    ],
+    "usage_warnings": [
+      "Avoid contact with eyes. If eye contact occurs, rinse immediately with plenty of water.",
+      "Keep out of reach of children.",
+      "Do not swallow.",
+      "Not for use in children under 3 years."
+    ],
+    "usage_instructions": "Massage gently into wet hair and scalp. Rinse thoroughly. Repeat if necessary. For best results, use regularly.",
+    "storage_instructions": "Store in a cool and dry place.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of soap and water. If irritation occurs, seek medical advice.",
+      "inhalation": "Move to fresh air. If symptoms persist, seek medical advice.",
+      "ingestion": "Do not induce vomiting. Rinse mouth with water. Seek medical advice immediately."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_dandruff_control",
+    "positive_aspects": [
+      "Contains proven anti-dandruff actives (Climbazole, Salicylic Acid) and natural Tea Tree Oil",
+      "Aloe Vera soothes and moisturizes the scalp",
+      "Natural Protein 5 Technology (soy and wheat proteins) strengthens hair and reduces breakage",
+      "Dermatologically tested",
+      "Paraben-free formula"
+    ],
+    "potential_concerns": [
+      "Contains sulfates (SLES) which may be drying for very sensitive or damaged hair",
+      "Fragrance and salicylic acid may irritate extremely reactive scalps"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Follow with a conditioner to maintain hair softness",
+      "Use as directed; overuse of anti-dandruff agents may lead to scalp dryness"
+    ]
+  },
+
+  "manufacturer": "The Himalaya Drug Company",
+  "country_of_origin": "India (also manufactured in UAE for some markets)",
+
+  "source": {
+    "type": "product_label_image + official Himalaya website + Watsons listing",
+    "verified": true
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "product_name": "Garnier Men OilClear Clay D-Tox Icy Face Wash",
+  "brand": "Garnier",
+  "variant": "OilClear Clay D-Tox (Anti-Shine Icy)",
+  "category": "Personal Care",
+  "subcategory": "Facial Care",
+  "description": "A deep-cleansing, anti-shine face wash for men formulated with Mineral Clay and Menthol. It targets excess oil, dirt, and pollution, unclogs pores, and provides a long-lasting matte, oil-free feel with an invigorating cooling sensation.",
+  "net_content": "50 g",
+  "pack_type": "Plastic tube",
+  "barcode": "8901526205578",
+
+  "ingredients": [
+    {
+      "name": "Aqua / Water",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base for the formulation"
+    },
+    {
+      "name": "Sorbitol",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Helps retain moisture in the skin"
+    },
+    {
+      "name": "Lauric Acid",
+      "purpose": "Surfactant / Cleansing agent",
+      "concern_level": "low",
+      "notes": "Fatty acid that contributes to cleansing and foaming"
+    },
+    {
+      "name": "Stearic Acid",
+      "purpose": "Emulsifier / Thickener",
+      "concern_level": "low",
+      "notes": "Gives the product its creamy texture and stability"
+    },
+    {
+      "name": "Myristic Acid",
+      "purpose": "Surfactant / Cleansing agent",
+      "concern_level": "low",
+      "notes": "Helps create a rich lather for deep cleansing"
+    },
+    {
+      "name": "Potassium Hydroxide",
+      "purpose": "pH adjuster / Saponifying agent",
+      "concern_level": "moderate",
+      "notes": "Used in soap-making; AllerNote flags it as a known irritant in concentrated form, but it is neutralized in the final product[reference:0]"
+    },
+    {
+      "name": "Glycol Distearate",
+      "purpose": "Pearlescent / Opacifying agent",
+      "concern_level": "low",
+      "notes": "Gives the product a pearly appearance"
+    },
+    {
+      "name": "Palmitic Acid",
+      "purpose": "Emulsifier / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Fatty acid that helps soften the skin"
+    },
+    {
+      "name": "Kaolin",
+      "purpose": "Key active / Absorbent / Mild abrasive",
+      "concern_level": "low",
+      "notes": "Mineral clay that absorbs excess oil and draws out impurities[reference:1][reference:2]"
+    },
+    {
+      "name": "Sodium Cocoamphoacetate",
+      "purpose": "Mild surfactant",
+      "concern_level": "low",
+      "notes": "Gentle, plant-derived cleanser suitable for sensitive skin"
+    },
+    {
+      "name": "Coco-Betaine",
+      "purpose": "Secondary surfactant / Foam booster",
+      "concern_level": "low",
+      "notes": "Mild co-surfactant derived from coconut oil"
+    },
+    {
+      "name": "Parfum / Fragrance",
+      "purpose": "Fragrance",
+      "concern_level": "moderate",
+      "notes": "Provides the product's scent; AllerNote flags it as a known fragrance allergen[reference:3]"
+    },
+    {
+      "name": "Charcoal Powder",
+      "purpose": "Key active / Detoxifying agent",
+      "concern_level": "low",
+      "notes": "Acts like a magnet to draw out impurities, pollution, and excess oil[reference:4]"
+    },
+    {
+      "name": "Sodium Chloride",
+      "purpose": "Viscosity controller",
+      "concern_level": "low",
+      "notes": "Common salt, adjusts thickness"
+    },
+    {
+      "name": "Hydroxypropyl Methylcellulose",
+      "purpose": "Thickener / Film former",
+      "concern_level": "low",
+      "notes": "Improves texture and stability"
+    },
+    {
+      "name": "Sodium Benzoate",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth"
+    },
+    {
+      "name": "Sodium Dehydroacetate",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth and extends shelf life"
+    },
+    {
+      "name": "Phenoxyethanol",
+      "purpose": "Preservative",
+      "concern_level": "moderate",
+      "notes": "Widely used preservative; AllerNote flags it as a known irritant/allergen[reference:5]"
+    },
+    {
+      "name": "Polyquaternium-7",
+      "purpose": "Conditioning agent / Film former",
+      "concern_level": "low",
+      "notes": "Improves the feel of the skin after rinsing"
+    },
+    {
+      "name": "Polyglycerin-10",
+      "purpose": "Humectant / Emulsifier",
+      "concern_level": "low",
+      "notes": "Helps maintain moisture and stabilize the formula"
+    },
+    {
+      "name": "Polyglyceryl-10 Myristate",
+      "purpose": "Emulsifier / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Gentle emulsifier that improves texture"
+    },
+    {
+      "name": "Polyglyceryl-10 Stearate",
+      "purpose": "Emulsifier / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Gentle emulsifier that improves texture"
+    },
+    {
+      "name": "Camellia Sinensis Leaf Extract",
+      "purpose": "Antioxidant / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Green tea extract, provides antioxidant benefits"
+    },
+    {
+      "name": "Menthol",
+      "purpose": "Key active / Cooling agent",
+      "concern_level": "moderate",
+      "notes": "Provides the signature cooling, icy sensation; can be irritating to sensitive skin[reference:6]"
+    },
+    {
+      "name": "Disodium EDTA",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Maintains product stability"
+    },
+    {
+      "name": "Citrus Limon Fruit Extract / Lemon Fruit Extract",
+      "purpose": "Botanical extract / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Provides astringent and refreshing properties"
+    },
+    {
+      "name": "Citric Acid",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Balances the pH of the formulation"
+    },
+    {
+      "name": "Dextrin",
+      "purpose": "Binder / Stabilizer",
+      "concern_level": "low",
+      "notes": "Helps stabilize the formula"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Face Wash (Gel)",
+    "intended_use": "Daily facial cleansing for men with oily and combination skin",
+    "suitable_for": ["Men", "Oily Skin", "Combination Skin"],
+    "key_features": [
+      "Deep cleansing with Mineral Clay and Charcoal",
+      "Provides an all-day oil-free, matte finish",
+      "Infused with Menthol for an invigorating cooling effect",
+      "Removes excess oil, dirt, and pollution without over-drying",
+      "Unclogs pores and helps prevent breakouts",
+      "Gel-based formula"
+    ],
+    "fragrance": "Menthol / Mineral Clay",
+    "is_fragrance_free": false,
+    "sulfate_free": true,
+    "paraben_free": true,
+    "additional_properties": {
+      "key_actives": ["Kaolin (Mineral Clay)", "Charcoal Powder", "Menthol"],
+      "formulation": "Gel",
+      "free_from": ["Parabens", "Sulfates (SLS/SLES)", "Silicones"]
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low to moderate",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [
+      "Parfum / Fragrance",
+      "Phenoxyethanol"
+    ],
+    "potential_irritants": [
+      "Menthol – may cause tingling or irritation on sensitive skin",
+      "Potassium Hydroxide – used in small amounts, but can be irritating if not fully neutralized",
+      "Phenoxyethanol – potential contact allergen"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation occurs",
+      "Keep out of reach of children",
+      "Not suitable for very sensitive or compromised skin"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Discontinue use if skin irritation occurs.",
+      "Keep out of reach of children.",
+      "Store in a cool, dry place."
+    ],
+    "usage_instructions": "Wet your face. Take a small amount of the face wash and massage it onto your face in circular motions. Rinse thoroughly with water. Use twice daily for best results.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_oily_skin_detox",
+    "positive_aspects": [
+      "Effectively controls excess oil with Kaolin clay and Charcoal",
+      "Provides a deep cleanse without over-drying",
+      "Menthol delivers a refreshing, cooling sensation",
+      "Paraben-free and sulfate-free formula",
+      "Suitable for daily use on oily skin"
+    ],
+    "potential_concerns": [
+      "Contains Menthol, which may be irritating to sensitive skin",
+      "Contains fragrance and phenoxyethanol, which are potential allergens",
+      "May not be suitable for very dry or sensitive skin types"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Follow with a moisturizer to maintain skin hydration",
+      "Discontinue use if irritation or rash develops"
+    ]
+  },
+
+  "manufacturer": "L'Oréal India Pvt. Ltd.",
+  "country_of_origin": "India",
+
+  "source": {
+    "type": "product_label_image + official Garnier page + 1mg + AllerNote",
+    "verified": true
+  }
+}

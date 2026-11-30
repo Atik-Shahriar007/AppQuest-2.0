@@ -1,0 +1,222 @@
+{
+  "product_name": "Dettol Icy Cool Soap",
+  "brand": "Dettol",
+  "variant": "Icy Cool (3X Intense Cooling)",
+  "category": "Personal Care",
+  "subcategory": "Bath & Body",
+  "description": "A bathing soap bar formulated with menthol to provide a burst of icy cool freshness and long-lasting cooling sensation, while protecting against 99.9% of body odour-causing germs.",
+  "net_content": "120 g",
+  "pack_type": "Carton box",
+  "barcode": "8941100283189",
+
+  "ingredients": [
+    {
+      "name": "Sodium Palmate",
+      "purpose": "Soap base / Surfactant",
+      "concern_level": "low",
+      "notes": "Primary cleansing agent derived from palm oil"
+    },
+    {
+      "name": "Sodium Palm Kernelate",
+      "purpose": "Soap base / Surfactant",
+      "concern_level": "low",
+      "notes": "Secondary cleansing agent derived from palm kernel oil"
+    },
+    {
+      "name": "Aqua",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Water base for the formulation"
+    },
+    {
+      "name": "Talc",
+      "purpose": "Filler / Texture enhancer",
+      "concern_level": "low",
+      "notes": "Improves the soap's texture and prevents excessive softness"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Helps attract moisture to the skin, preventing dryness"
+    },
+    {
+      "name": "Parfum",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Sodium Chloride",
+      "purpose": "Thickener / Viscosity controller",
+      "concern_level": "low",
+      "notes": "Common salt, helps control the soap's hardness"
+    },
+    {
+      "name": "Sodium C14-16 Olefin Sulfonate",
+      "purpose": "Surfactant / Foam booster",
+      "concern_level": "low",
+      "notes": "Enhances lather and cleansing performance"
+    },
+    {
+      "name": "Menthol",
+      "purpose": "Cooling agent / Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the signature 'icy cool' and refreshing sensation"
+    },
+    {
+      "name": "Etidronic Acid",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Helps maintain product stability and prevents discoloration"
+    },
+    {
+      "name": "Tetrasodium Etidronate",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Works with Etidronic Acid to stabilize the formula"
+    },
+    {
+      "name": "Tetrasodium EDTA",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Binds metal ions to maintain product quality"
+    },
+    {
+      "name": "Linalool",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Sodium Hydroxide",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Used in small amounts to balance pH"
+    },
+    {
+      "name": "Cymbopogon Flexuosus Oil",
+      "purpose": "Fragrance / Essential oil",
+      "concern_level": "low",
+      "notes": "Lemongrass oil, provides a fresh, citrus-like scent"
+    },
+    {
+      "name": "Citral",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Camphor",
+      "purpose": "Cooling agent / Fragrance",
+      "concern_level": "low",
+      "notes": "Enhances the cooling sensation and provides a medicinal scent"
+    },
+    {
+      "name": "Benzyl Salicylate",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Limonene",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Coumarin",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Bathing Soap",
+    "intended_use": "Daily bathing to cleanse and protect skin from body odour-causing germs",
+    "suitable_for": ["All skin types", "Adults", "Unisex"],
+    "key_features": [
+      "Provides 3X intense cooling sensation",
+      "Protects against 99.9% of body odour-causing germs",
+      "Contains menthol for a burst of icy cool freshness",
+      "Dermatologically tested",
+      "Grade 1 soap",
+      "Recommended by Bangladesh Private Medical Practitioners Association (BPMPA)",
+      "Paraben-free",
+      "Cruelty-free"
+    ],
+    "fragrance": "Fresh, menthol, citrus",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "technology": "3X Intense Cooling",
+      "key_actives": ["Menthol", "Camphor"],
+      "soap_grade": "Grade 1"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [
+      "Linalool",
+      "Citral",
+      "Benzyl Salicylate",
+      "Limonene",
+      "Coumarin"
+    ],
+    "potential_irritants": [
+      "Parfum (Fragrance)",
+      "Menthol (may cause a tingling sensation on sensitive skin)"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid direct contact with eyes",
+      "Keep out of reach of children",
+      "If irritation occurs, discontinue use"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Keep out of reach of children unless under adult supervision.",
+      "Avoid direct contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "If irritation or rash develops, discontinue use and consult a doctor."
+    ],
+    "usage_instructions": "Wet the soap and rub between hands or on a washcloth to create lather. Apply to the body, avoiding the eye area. Rinse thoroughly with water and dry.",
+    "storage_instructions": "Store in a cool, dry place. Keep the soap dry between uses to extend its life.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_cooling_and_germ_protection",
+    "positive_aspects": [
+      "Provides a strong, long-lasting cooling sensation due to menthol",
+      "Effective germ protection against body odour",
+      "Dermatologically tested",
+      "Paraben-free and cruelty-free"
+    ],
+    "potential_concerns": [
+      "Contains fragrance allergens which may irritate very sensitive skin",
+      "Menthol may cause a tingling or cooling sensation that some may find intense"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation or rash develops"
+    ]
+  },
+
+  "manufacturer": "Reckitt Bangladesh PLC",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + retailer listings (Zepto, Dmart, Daraz) + official brand data",
+    "verified": true
+  }
+}

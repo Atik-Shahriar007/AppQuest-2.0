@@ -1,0 +1,176 @@
+{
+  "product_name": "Savlon Herbal Handwash",
+  "brand": "Savlon",
+  "variant": "Irish Herbal",
+  "category": "Personal Care",
+  "subcategory": "Hand Wash",
+  "description": "A herbal liquid handwash enriched with Irish flora flower extract and Pro-Vitamin B5. Its pH-balanced formula gently cleanses hands while providing effective germ protection, keeping the skin soft, smooth, and fragrant.",
+  "net_content": "500 ml",
+  "pack_type": "Plastic bottle",
+  "barcode": "8941196240042",
+
+  "ingredients": [
+    {
+      "name": "Sodium Lauryl Sulfate (SLS)",
+      "purpose": "Primary surfactant / Cleansing agent",
+      "concern_level": "moderate",
+      "notes": "An anionic surfactant that provides excellent foaming and detergency. Can be drying to skin with frequent use."
+    },
+    {
+      "name": "Sodium Laureth Sulfate (SLES)",
+      "purpose": "Primary surfactant / Cleansing agent",
+      "concern_level": "moderate",
+      "notes": "A milder anionic surfactant than SLS, providing good foam and cleansing power."
+    },
+    {
+      "name": "Cocamidopropyl Betaine",
+      "purpose": "Secondary surfactant / Foam booster",
+      "concern_level": "low",
+      "notes": "A milder co-surfactant derived from coconut oil that helps improve foam quality and reduce irritation potential."
+    },
+    {
+      "name": "Cocamide DEA",
+      "purpose": "Foam booster / Stabilizer",
+      "concern_level": "low",
+      "notes": "A non-ionic surfactant that enhances foam stability and thickness."
+    },
+    {
+      "name": "Benzophenone-3",
+      "purpose": "UV filter / Product stabilizer",
+      "concern_level": "low",
+      "notes": "Helps protect the product's color and fragrance from degradation by UV light. Also known as oxybenzone."
+    },
+    {
+      "name": "Chlorphenesin",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "An antimicrobial preservative used to prevent microbial growth in the product."
+    },
+    {
+      "name": "Sodium Chloride",
+      "purpose": "Viscosity controller / Thickener",
+      "concern_level": "low",
+      "notes": "Common salt used to adjust the thickness of the liquid."
+    },
+    {
+      "name": "Citric Acid",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Balances the pH of the product to be skin-friendly."
+    },
+    {
+      "name": "Irish Flora Flower Extract",
+      "purpose": "Skin conditioning / Fragrance",
+      "concern_level": "low",
+      "notes": "A botanical extract that provides soothing properties and contributes to the product's fragrance."
+    },
+    {
+      "name": "Pro-Vitamin B5 (Panthenol)",
+      "purpose": "Humectant / Skin conditioner",
+      "concern_level": "low",
+      "notes": "Helps moisturize and soothe the skin, improving its softness and elasticity."
+    },
+    {
+      "name": "CI 42090",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "A synthetic blue dye used to give the product its characteristic color."
+    },
+    {
+      "name": "Perfume (Fragrance)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's scent. May cause sensitivity in some individuals."
+    },
+    {
+      "name": "Aqua (Water)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base of the formulation."
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Liquid Hand Wash",
+    "intended_use": "Daily hand washing to cleanse and protect skin from germs",
+    "suitable_surfaces": [
+      "Hands"
+    ],
+    "key_features": [
+      "pH-balanced formula",
+      "Enriched with Irish flora flower extract and Pro-Vitamin B5",
+      "Provides effective germ protection",
+      "Gentle on skin",
+      "Refreshing herbal fragrance"
+    ],
+    "form": "Liquid",
+    "fragrance": "Irish Flora",
+    "additional_properties": {
+      "ph_balanced": true,
+      "mrp": "260 BDT",
+      "manufacturing_date": "23/10/2026",
+      "expiry_date": "22/10/2028"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "hazard_classification": [
+      "Eye Irritant (Category 2)"
+    ],
+    "potential_irritants": [
+      "Sodium Lauryl Sulfate (SLS) – can be drying to skin with frequent use",
+      "Perfume – potential allergen for sensitive skin"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid contact with eyes",
+      "Keep out of reach of children"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. In case of contact, rinse thoroughly with water.",
+      "Keep out of reach of children."
+    ],
+    "usage_instructions": "Wet hands with water. Apply a small amount of Savlon Herbal Handwash and rub hands together to create a lather. Scrub thoroughly for at least 20 seconds, including the back of hands, between fingers, and under nails. Rinse well with clean water and dry hands.",
+    "dilution_instructions": "Not applicable for ready-to-use liquid hand wash.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight.",
+    "ventilation_requirements": "Not applicable for typical use.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Do not induce vomiting. Rinse mouth with water. Seek medical advice immediately."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_daily_hand_hygiene",
+    "positive_aspects": [
+      "Enriched with Pro-Vitamin B5 and Irish flora extract for skin conditioning",
+      "pH-balanced formula suitable for regular use",
+      "Provides effective cleansing and germ protection",
+      "Pleasant herbal fragrance",
+      "Economical 500 ml size"
+    ],
+    "potential_concerns": [
+      "Contains SLS and SLES which may be drying for very sensitive skin with excessive use",
+      "Contains fragrance and preservatives that may not suit highly sensitive individuals"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have very sensitive skin",
+      "Follow with a hand moisturizer if you wash your hands very frequently",
+      "Avoid contact with eyes",
+      "Keep out of reach of children"
+    ]
+  },
+
+  "manufacturer": "ACI Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + general brand knowledge",
+    "verified": true
+  }
+}

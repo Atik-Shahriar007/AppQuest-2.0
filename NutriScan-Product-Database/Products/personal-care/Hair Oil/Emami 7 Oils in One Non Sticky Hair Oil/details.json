@@ -1,0 +1,246 @@
+{
+  "product_name": "Emami 7 Oils in One Non Sticky Hair Oil",
+  "brand": "Emami",
+  "variant": "7 Oils in One",
+  "category": "Personal Care",
+  "subcategory": "Hair Care",
+  "description": "A non-sticky hair oil formulated with a blend of 7 natural oils (Argan, Walnut, Almond, Coconut, Amla, Olive, and Jojoba) that penetrates deep into the scalp to provide nourishment from the roots. It is clinically proven to reduce hair fall by up to 96% and make hair up to 20X stronger, leaving it soft, conditioned, and manageable.",
+  "net_content": "200 ml",
+  "pack_type": "Plastic bottle",
+  "barcode": "8901248451031",
+
+  "ingredients": [
+    {
+      "name": "Paraffinum Liquidum (Mineral Oil)",
+      "purpose": "Emollient / Base oil",
+      "concern_level": "low",
+      "notes": "Forms a protective barrier on the hair and scalp to lock in moisture and prevent water loss. It is a light, non-greasy base that helps the oil spread easily."
+    },
+    {
+      "name": "Oryza Sativa (Rice) Bran Oil",
+      "purpose": "Emollient / Hair conditioning",
+      "concern_level": "low",
+      "notes": "Rich in fatty acids and antioxidants, helps nourish and condition the hair, improving its texture and shine."
+    },
+    {
+      "name": "Sesamum Indicum (Sesame) Seed Oil",
+      "purpose": "Emollient / Hair conditioning",
+      "concern_level": "low",
+      "notes": "Traditional oil known for its nourishing and moisturizing properties, helps strengthen hair and soothe the scalp."
+    },
+    {
+      "name": "Phyllanthus Emblica (Amla) Seed Oil",
+      "purpose": "Key active / Hair conditioning",
+      "concern_level": "low",
+      "notes": "Rich in Vitamin C and minerals. Known to prevent thinning, premature greying, and promote hair growth."
+    },
+    {
+      "name": "Prunus Amygdalus Dulcis (Sweet Almond) Oil",
+      "purpose": "Key active / Hair conditioning",
+      "concern_level": "low",
+      "notes": "Contains vitamins A, B, D, and E that help condition and soften hair, making it grow strong and healthy."
+    },
+    {
+      "name": "Olea Europaea (Olive) Fruit Oil",
+      "purpose": "Key active / Hair conditioning",
+      "concern_level": "low",
+      "notes": "Rich in antioxidants and minerals. Nourishes hair roots, promotes hair growth, and helps fight dandruff."
+    },
+    {
+      "name": "Cocos Nucifera (Coconut) Oil",
+      "purpose": "Key active / Hair conditioning",
+      "concern_level": "low",
+      "notes": "Rich in minerals and proteins. Moisturizes hair, helps reverse damage, and keeps the scalp free from flakes."
+    },
+    {
+      "name": "Simmondsia Chinensis (Jojoba) Seed Oil",
+      "purpose": "Key active / Hair conditioning",
+      "concern_level": "low",
+      "notes": "Retains moisture and nutrients within the hair, helps prevent hair loss, and protects hair from external damage."
+    },
+    {
+      "name": "Argania Spinosa Kernel Oil (Argan Oil)",
+      "purpose": "Key active / Hair conditioning",
+      "concern_level": "low",
+      "notes": "The 'miracle oil' that hydrates hair and makes it smooth and shiny. Rich in vitamin E and fatty acids."
+    },
+    {
+      "name": "Juglans Regia (Walnut) Seed Oil",
+      "purpose": "Key active / Hair conditioning",
+      "concern_level": "low",
+      "notes": "Rich in potassium. Makes hair stronger and healthier."
+    },
+    {
+      "name": "Perfume (Fragrance)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's characteristic mild and pleasant scent. Potential allergen for very sensitive scalps."
+    },
+    {
+      "name": "BHT",
+      "purpose": "Antioxidant",
+      "concern_level": "low",
+      "notes": "Preserves the product by preventing oxidation and rancidity of the oils."
+    },
+    {
+      "name": "Tocopheryl Acetate (Vitamin E)",
+      "purpose": "Antioxidant / Hair conditioning",
+      "concern_level": "low",
+      "notes": "Provides antioxidant protection and helps maintain the hair's moisture barrier."
+    },
+    {
+      "name": "Benzophenone-3",
+      "purpose": "UV filter",
+      "concern_level": "low",
+      "notes": "Helps protect the product and hair from UV degradation."
+    },
+    {
+      "name": "Butyl Methoxydibenzoylmethane",
+      "purpose": "UV filter",
+      "concern_level": "low",
+      "notes": "Helps protect the product and hair from UV degradation."
+    },
+    {
+      "name": "Daucus Carota Sativa (Carrot) Seed Oil",
+      "purpose": "Hair conditioning",
+      "concern_level": "low",
+      "notes": "Rich in beta-carotene and antioxidants, helps nourish the hair."
+    },
+    {
+      "name": "Bacopa Monnieri Extract",
+      "purpose": "Botanical extract / Hair conditioning",
+      "concern_level": "low",
+      "notes": "Traditional herb known for its hair-benefiting properties."
+    },
+    {
+      "name": "Lawsonia Inermis (Henna) Leaf Extract",
+      "purpose": "Botanical extract / Hair conditioning",
+      "concern_level": "low",
+      "notes": "Traditional herb used for hair conditioning and color."
+    },
+    {
+      "name": "Trigonella Foenum-Graecum (Fenugreek) Seed Extract",
+      "purpose": "Botanical extract / Hair conditioning",
+      "concern_level": "low",
+      "notes": "Traditional herb known for its conditioning and strengthening properties."
+    },
+    {
+      "name": "Eclipta Alba Extract",
+      "purpose": "Botanical extract / Hair conditioning",
+      "concern_level": "low",
+      "notes": "Traditional herb used to promote hair growth and prevent hair fall."
+    },
+    {
+      "name": "Arnica Montana Flower Extract",
+      "purpose": "Botanical extract / Scalp soothing",
+      "concern_level": "low",
+      "notes": "Helps soothe the scalp and improve blood circulation."
+    },
+    {
+      "name": "Hibiscus Rosa-Sinensis Flower Extract",
+      "purpose": "Botanical extract / Hair conditioning",
+      "concern_level": "low",
+      "notes": "Traditional herb that helps condition and strengthen hair."
+    },
+    {
+      "name": "CI 47000",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic yellow dye (Quinoline Yellow) used for product color."
+    },
+    {
+      "name": "CI 26100",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic red dye (Sudan Red G) used for product color."
+    },
+    {
+      "name": "CI 61565",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic green dye (D&C Green No. 6) used for product color."
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Hair Oil",
+    "intended_use": "Daily hair nourishment, strengthening, and styling",
+    "suitable_for": ["All hair types", "Damaged hair", "Dull hair", "Unisex"],
+    "key_features": [
+      "Enriched with a blend of 7 natural oils: Argan, Walnut, Almond, Coconut, Amla, Olive, and Jojoba",
+      "Proven to reduce hair fall up to 96%",
+      "Makes hair up to 20X stronger",
+      "Light, non-sticky formula",
+      "Provides deep nourishment from the roots",
+      "Improves manageability and adds shine",
+      "Suitable for all hair types"
+    ],
+    "fragrance": "Mild and pleasant",
+    "is_fragrance_free": false,
+    "sulfate_free": true,
+    "paraben_free": true,
+    "additional_properties": {
+      "key_actives": ["Argan Oil", "Walnut Oil", "Almond Oil", "Coconut Oil", "Amla Oil", "Olive Oil", "Jojoba Oil"],
+      "clinical_claims": "Reduces hair fall up to 96%, Makes hair up to 20X stronger",
+      "certifications": ["BSTI approved", "Proven at Top American Institute & IIT Mumbai"]
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Perfume (Fragrance) – may irritate very sensitive scalps"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid contact with eyes",
+      "Keep out of reach of children",
+      "Discontinue if irritation or rash develops"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "Store in a cool, dry place away from direct sunlight."
+    ],
+    "usage_instructions": "Apply liberally on hair and scalp and massage gently. For best results, use pre-bath for deep nourishment or post-bath for styling and frizz control.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "excellent_for_hair_strengthening",
+    "positive_aspects": [
+      "Clinically proven to reduce hair fall and strengthen hair",
+      "Blend of 7 natural oils provides comprehensive nourishment",
+      "Non-sticky and lightweight formula suitable for daily use",
+      "Paraben-free and sulfate-free",
+      "Suitable for all hair types"
+    ],
+    "potential_concerns": [
+      "Contains mineral oil as a base, which some users may prefer to avoid",
+      "Contains fragrance which may irritate very sensitive scalps"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have a sensitive scalp",
+      "Avoid contact with eyes",
+      "Use regularly for best results",
+      "Discontinue use if irritation or rash develops"
+    ]
+  },
+
+  "manufacturer": "Emami Ltd.",
+  "country_of_origin": "India",
+
+  "source": {
+    "type": "product_label_image + official Emami page + retailer listings (Zepto, 1mg) + ingredient analysis databases",
+    "verified": true
+  }
+}

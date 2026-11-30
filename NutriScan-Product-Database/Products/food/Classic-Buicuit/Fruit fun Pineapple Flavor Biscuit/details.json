@@ -1,0 +1,20 @@
+{
+  "product_name": "Fruit fun Pineapple Flavor Biscuit",
+  "brand": "PRAN",
+  "category": "Bakery",
+  "net_weight": "35g",
+  "barcode": "840205711666",
+  "halal_status": "not_specified",
+  "child_suitability": "not_suitable",
+  "ingredients": "Wheat Flour, Sugar, Non-Hydrogenated Vegetable Oil (Palm), Partially Hydrogenated Vegetable Fat (Palm), Corn Starch, Salt, Raising Agents (Ammonium Bicarbonate: INS 500), Sodium Acid Pyrophosphate (INS 450(ii)), Acidity Regulator (INS 330), Gluten Conditioner (INS 223), Permitted Artificial Food Color (INS 102) and Permitted Artificial Flavors (Pineapple, Vanillin).",
+  "nutrition_per_100g": {
+    "total_fat_g": 16,
+    "saturated_fat_g": 9,
+    "trans_fat_g": "<0.003",
+    "cholesterol_mg": 0,
+    "sodium_mg": 207,
+    "total_carbohydrate_g": 80,
+    "total_sugar_g": 30,
+    "protein_g": 2
+  }
+}

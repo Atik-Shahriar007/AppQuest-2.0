@@ -1,0 +1,162 @@
+{
+  "product_name": "EverGlow Intense White Face Wash Foam with Milk Extract",
+  "brand": "EverGlow",
+  "variant": "Intense White (Milk Extract)",
+  "category": "Personal Care",
+  "subcategory": "Facial Care",
+  "description": "An extra-moisturizing facial cleansing foam formulated with natural pure milk extract, Vitamin B3, and a mild cleansing base. Designed for skin that needs special nourishment, it deeply cleanses to eliminate dirt and residue, helps restore the skin's natural moisture balance, and leaves the complexion clean, healthy, and youthful[reference:0][reference:1].",
+  "net_content": "100 ml",
+  "pack_type": "Plastic tube",
+  "barcode": "8857101158961",
+  "ingredients": [
+    {
+      "name": "Aqua",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Water base for the formulation."
+    },
+    {
+      "name": "Potassium Stearate",
+      "purpose": "Cleansing agent / Emulsifier",
+      "concern_level": "low",
+      "notes": "Potassium salt of stearic acid, used as a traditional soap base for its cleansing and emulsifying abilities. CIR has ruled it safe for use in cosmetics[reference:2]."
+    },
+    {
+      "name": "Potassium Myristate",
+      "purpose": "Cleansing agent / Surfactant",
+      "concern_level": "low",
+      "notes": "Potassium salt of myristic acid, a mild cleansing agent that contributes to the foam texture."
+    },
+    {
+      "name": "Potassium Laurate",
+      "purpose": "Cleansing agent / Surfactant",
+      "concern_level": "low",
+      "notes": "Potassium salt of lauric acid, provides lather and cleansing action."
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the skin, helping to prevent post-wash tightness and maintain skin flexibility[reference:3]."
+    },
+    {
+      "name": "Cocamide DEA",
+      "purpose": "Foam booster / Thickener",
+      "concern_level": "moderate",
+      "notes": "Enhances lather and viscosity. However, it is a known potential allergen and has raised concerns due to possible residual levels of DEA, a substance linked to carcinogenic responses in animal studies. California Proposition 65 lists Cocamide DEA as a chemical known to cause cancer[reference:4][reference:5]."
+    },
+    {
+      "name": "Triethanolamine",
+      "purpose": "pH adjuster / Emulsifier",
+      "concern_level": "low",
+      "notes": "Used in small amounts to balance the pH of the formulation and stabilize the emulsion. Generally recognized as safe for use in rinse-off cosmetic products[reference:6]."
+    },
+    {
+      "name": "Milk Extract",
+      "purpose": "Key active / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Rich in natural proteins, vitamins, and lactic acid. Helps nourish, moisturize, and soften the skin, and may support a brighter, more even complexion[reference:7][reference:8]."
+    },
+    {
+      "name": "Vitamin B3 (Niacinamide)",
+      "purpose": "Key active / Skin brightening",
+      "concern_level": "low",
+      "notes": "Helps improve skin tone, strengthen the moisture barrier, and support overall skin health."
+    },
+    {
+      "name": "Fragrance (Parfum)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's scent; potential allergen for very sensitive skin."
+    },
+    {
+      "name": "Methylisothiazolinone",
+      "purpose": "Preservative",
+      "concern_level": "moderate",
+      "notes": "A preservative used to prevent microbial growth. It is a known contact allergen and is only permitted in rinse-off cosmetic products at very low concentrations (max 0.0015% in the EU) due to its allergenic potency[reference:9]."
+    }
+  ],
+  "product_information": {
+    "product_type": "Facial Cleansing Foam",
+    "intended_use": "Daily facial cleansing for all skin types, especially beneficial for those seeking a brightening and moisturizing effect.",
+    "suitable_for": ["All Skin Types", "Dull Skin", "Dry Skin"],
+    "key_features": [
+      "Enriched with natural pure Milk Extract and Vitamin B3",
+      "Provides extra moisturizing and whitening benefits",
+      "High-density foam deeply cleanses pores",
+      "Helps eliminate dirt, residue, and excess sebum",
+      "Restores natural moisture balance to the skin",
+      "Leaves skin clean, healthy, and youthful",
+      "pH balanced formula"
+    ],
+    "fragrance": "Milk",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "ph_level": "Balanced",
+      "key_actives": ["Milk Extract", "Vitamin B3 (Niacinamide)"]
+    }
+  },
+  "safety_information": {
+    "hazard_level": "low to moderate (due to Cocamide DEA and Methylisothiazolinone)",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [
+      "Cocamide DEA",
+      "Methylisothiazolinone",
+      "Fragrance (Parfum)"
+    ],
+    "potential_irritants": [
+      "Cocamide DEA – potential contact allergen",
+      "Methylisothiazolinone – potential contact allergen",
+      "Fragrance – may irritate very sensitive skin"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid direct contact with eyes",
+      "Keep out of reach of children",
+      "Discontinue use if irritation or rash develops"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "Do not use if the seal is broken.",
+      "Store in a cool, dry place away from direct sunlight."
+    ],
+    "usage_instructions": "Wet your face with lukewarm water. Apply a small amount of the foam onto your fingertips and gently massage your face in circular motions. Rinse thoroughly with lukewarm water. For best results, use twice a day, morning and night.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+  "product_assessment": {
+    "overall_rating": "good_for_moisturizing_and_brightening",
+    "positive_aspects": [
+      "Contains Milk Extract and Vitamin B3 for nourishing and brightening benefits",
+      "Provides extra moisturization, making it suitable for dry skin",
+      "Effectively cleanses without overly stripping the skin",
+      "pH balanced formula"
+    ],
+    "potential_concerns": [
+      "Contains Cocamide DEA, which is listed under California Proposition 65 as a potential carcinogen and can be an allergen[reference:11]",
+      "Contains Methylisothiazolinone, a potent preservative allergen[reference:12]",
+      "Contains fragrance"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use, especially if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation or rash develops",
+      "Not recommended for individuals with known allergies to Cocamide DEA or Methylisothiazolinone"
+    ]
+  },
+  "manufacturer": "M.S. Beautyline Co., Ltd. (under quality control)",
+  "country_of_origin": "Thailand",
+  "source": {
+    "type": "product_label_image + retailer listings (Rokomari, Foodpanda, ModernBeautyBD) + ingredient safety databases",
+    "verified": true
+  }
+}

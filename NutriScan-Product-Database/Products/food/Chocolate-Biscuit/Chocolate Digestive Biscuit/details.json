@@ -1,0 +1,20 @@
+{
+  "product_name": "Chocolate Digestive Biscuit",
+  "brand": "Haqq's",
+  "category": "Bakery",
+  "net_weight": "118g",
+  "barcode": "8941194003717",
+  "halal_status": "halal",
+  "child_suitability": "not_suitable",
+  "ingredients": "unknown",
+  "nutrition_per_100g": {
+    "total_fat_g": 24,
+    "saturated_fat_g": 12,
+    "trans_fat_g": "0",
+    "cholesterol_mg": 0,
+    "sodium_mg": 276,
+    "total_carbohydrate_g": 64,
+    "total_sugar_g": 14,
+    "protein_g": 6.4
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "product_name": "Pepsodent Advanced Salt Toothpaste",
+  "brand": "Pepsodent",
+  "variant": "Advanced Salt",
+  "category": "Personal Care",
+  "subcategory": "Oral Care",
+  "description": "A daily fluoride toothpaste enriched with the natural power of salt and scientifically proven ingredients to fight plaque, protect gums, strengthen enamel, and provide long-lasting fresh breath.",
+  "net_content": "140 g",
+  "pack_type": "Laminated tube in carton box",
+  "barcode": "8941102462575",
+
+  "ingredients": [
+    {
+      "name": "Water",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base for the formulation"
+    },
+    {
+      "name": "Sorbitol",
+      "purpose": "Humectant / Sweetener",
+      "concern_level": "low",
+      "notes": "Helps retain moisture and provides a sweet taste without sugar"
+    },
+    {
+      "name": "Hydrated Silica",
+      "purpose": "Abrasive / Cleaning agent",
+      "concern_level": "low",
+      "notes": "Gently removes plaque and surface stains"
+    },
+    {
+      "name": "Sodium Lauryl Sulfate",
+      "purpose": "Surfactant / Foaming agent",
+      "concern_level": "moderate",
+      "notes": "Creates foam for cleaning; may cause irritation in individuals with sensitive oral mucosa or mouth ulcers"
+    },
+    {
+      "name": "PEG-32",
+      "purpose": "Solubilizer / Binder",
+      "concern_level": "low",
+      "notes": "Helps dissolve ingredients and maintain texture"
+    },
+    {
+      "name": "Flavor",
+      "purpose": "Flavoring agent",
+      "concern_level": "low",
+      "notes": "Provides a fresh, minty taste"
+    },
+    {
+      "name": "Zinc Citrate",
+      "purpose": "Antibacterial / Gum health agent",
+      "concern_level": "low",
+      "notes": "Helps fight bacteria that cause plaque and gum problems"
+    },
+    {
+      "name": "Cellulose Gum",
+      "purpose": "Thickener / Stabilizer",
+      "concern_level": "low",
+      "notes": "Controls viscosity and prevents separation"
+    },
+    {
+      "name": "Titanium Dioxide",
+      "purpose": "Opacifying agent / Colorant",
+      "concern_level": "low",
+      "notes": "Provides the white color of the paste"
+    },
+    {
+      "name": "Sodium Chloride (Salt)",
+      "purpose": "Key active / Mild abrasive",
+      "concern_level": "low",
+      "notes": "The 'advanced salt' ingredient that helps cleanse and protect gums"
+    },
+    {
+      "name": "Sodium Fluoride",
+      "purpose": "Anti-cavity agent (Fluoride source)",
+      "concern_level": "low",
+      "notes": "Provides up to 1000 ppm fluoride to strengthen enamel and prevent cavities"
+    },
+    {
+      "name": "Sodium Saccharin",
+      "purpose": "Artificial sweetener",
+      "concern_level": "low",
+      "notes": "Provides sweetness without calories"
+    },
+    {
+      "name": "Menthol",
+      "purpose": "Cooling agent / Flavor",
+      "concern_level": "low",
+      "notes": "Provides a refreshing cooling sensation"
+    },
+    {
+      "name": "Tocopheryl Acetate (Vitamin E)",
+      "purpose": "Antioxidant / Gum conditioning",
+      "concern_level": "low",
+      "notes": "Helps maintain healthy gums"
+    },
+    {
+      "name": "Eugenia Caryophyllus (Clove) Bud Oil",
+      "purpose": "Flavoring / Antibacterial",
+      "concern_level": "low",
+      "notes": "Provides a warm, spicy flavor and has natural antibacterial properties"
+    },
+    {
+      "name": "Mica",
+      "purpose": "Opacifying / Pearlescent agent",
+      "concern_level": "low",
+      "notes": "Adds a subtle shimmer to the paste"
+    },
+    {
+      "name": "CI 19140",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic yellow dye"
+    },
+    {
+      "name": "CI 16255",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic red dye"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Toothpaste",
+    "intended_use": "Daily brushing to maintain oral hygiene, fight plaque, and protect gums",
+    "suitable_for": ["Adults", "Daily use"],
+    "key_features": [
+      "Enriched with the natural power of salt",
+      "Fights plaque and protects gums",
+      "Contains Vitamin E and Zinc Citrate to keep gums healthy",
+      "Strengthens teeth and enamel",
+      "Fights cavities",
+      "Provides long-lasting fresh breath",
+      "Contains fluoride (up to 1000 ppm)"
+    ],
+    "fragrance": "Mint / Clove",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "fluoride_content": "Maximum 1000 ppm (as per label)",
+      "key_actives": ["Sodium Chloride (Salt)", "Zinc Citrate", "Sodium Fluoride", "Tocopheryl Acetate (Vitamin E)"]
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Sodium Lauryl Sulfate (may cause irritation in individuals with sensitive gums or mouth ulcers)"
+    ],
+    "key_concerns": [
+      "Do not swallow",
+      "Keep out of reach of children",
+      "Not for use by children under 12 years of age unless advised by a dentist",
+      "If irritation occurs, discontinue use"
+    ],
+    "usage_warnings": [
+      "Keep out of reach of children.",
+      "Do not swallow. Spit out after brushing.",
+      "Not for use by children under 12 years of age.",
+      "If symptoms persist, consult a dentist."
+    ],
+    "usage_instructions": "Brush twice a day (morning and evening) for at least two minutes. Minimise swallowing and spit out after brushing. Use as directed on the label.",
+    "storage_instructions": "Store in a cool, dry place. Do not use if the carton seal is broken.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of water. If irritation occurs, seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "If swallowed in large amounts, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_daily_gum_and_plaque_control",
+    "positive_aspects": [
+      "Contains salt, a traditional ingredient known for gum care",
+      "Enriched with Vitamin E and Zinc Citrate for gum health",
+      "Fluoride content (up to 1000 ppm) helps prevent cavities",
+      "Fights plaque and strengthens enamel",
+      "Provides fresh breath"
+    ],
+    "potential_concerns": [
+      "Contains sodium lauryl sulfate (SLS), which may cause irritation in some users with sensitive gums or mouth ulcers"
+    ],
+    "recommendations": [
+      "Use as part of a twice-daily brushing routine",
+      "Do not use if you have a known allergy to any ingredient",
+      "Consult a dentist if sensitivity persists or worsens"
+    ]
+  },
+
+  "manufacturer": "Unilever Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + retailer listings + official brand page",
+    "verified": true
+  }
+}

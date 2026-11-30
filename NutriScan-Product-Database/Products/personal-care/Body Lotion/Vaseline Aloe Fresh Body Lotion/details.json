@@ -1,0 +1,241 @@
+{
+  "product_name": "Vaseline Aloe Fresh Body Lotion",
+  "brand": "Vaseline",
+  "variant": "Aloe Fresh (Soothing Hydration)",
+  "category": "Personal Care",
+  "subcategory": "Bath & Body",
+  "description": "A lightweight, non-greasy body lotion enriched with pure aloe vera extract and cooling menthol. Formulated to soothe and refresh dry skin while delivering long-lasting hydration, leaving the skin feeling soft, smooth, and calm.",
+  "net_content": "200 ml",
+  "pack_type": "Plastic bottle",
+  "barcode": "8941102461806",
+
+  "ingredients": [
+    {
+      "name": "Water (Aqua)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base for the formulation"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the skin, helping to keep it hydrated and soft"
+    },
+    {
+      "name": "Palmitic Acid (and) Stearic Acid",
+      "purpose": "Emulsifier / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Fatty acids that help give the lotion its structure and provide a creamy, conditioning feel"
+    },
+    {
+      "name": "Glycol Stearate (and) Stearamide AMP",
+      "purpose": "Emulsifier / Opacifying agent",
+      "concern_level": "low",
+      "notes": "Helps stabilize the lotion and gives it a pearlescent appearance"
+    },
+    {
+      "name": "Isopropyl Palmitate",
+      "purpose": "Emollient",
+      "concern_level": "low",
+      "notes": "Provides a smooth, silky feel and helps soften the skin"
+    },
+    {
+      "name": "Petrolatum",
+      "purpose": "Emollient / Skin protectant",
+      "concern_level": "low",
+      "notes": "Forms a protective barrier on the skin to lock in moisture and prevent water loss"
+    },
+    {
+      "name": "Triethanolamine",
+      "purpose": "pH adjuster / Emulsifier",
+      "concern_level": "low",
+      "notes": "Used in small amounts to balance the pH of the formulation"
+    },
+    {
+      "name": "Glyceryl Stearate",
+      "purpose": "Emulsifier / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Helps soften the skin and improves the texture of the lotion"
+    },
+    {
+      "name": "Aloe Barbadensis Leaf Juice",
+      "purpose": "Key active / Skin soothing",
+      "concern_level": "low",
+      "notes": "Pure aloe vera extract known for its soothing, cooling, and moisturizing properties"
+    },
+    {
+      "name": "Menthol",
+      "purpose": "Cooling agent / Fragrance",
+      "concern_level": "low",
+      "notes": "Provides a cooling and refreshing sensation on the skin"
+    },
+    {
+      "name": "Cetyl Alcohol",
+      "purpose": "Emollient / Emulsifier",
+      "concern_level": "low",
+      "notes": "A fatty alcohol that softens the skin and helps stabilize the lotion"
+    },
+    {
+      "name": "Dimethicone",
+      "purpose": "Silicone / Skin protectant",
+      "concern_level": "low",
+      "notes": "Provides a smooth, silky feel and helps lock in moisture without a greasy afterfeel"
+    },
+    {
+      "name": "Titanium Dioxide",
+      "purpose": "Opacifying agent / Colorant",
+      "concern_level": "low",
+      "notes": "Provides white color to the lotion"
+    },
+    {
+      "name": "Carbomer",
+      "purpose": "Thickening agent",
+      "concern_level": "low",
+      "notes": "Controls the viscosity of the lotion"
+    },
+    {
+      "name": "Tapioca Starch",
+      "purpose": "Absorbent / Texture enhancer",
+      "concern_level": "low",
+      "notes": "Helps absorb excess oil and provides a smooth, matte finish"
+    },
+    {
+      "name": "Phenoxyethanol",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth and extends shelf life"
+    },
+    {
+      "name": "Methylparaben",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth; generally safe at cosmetic concentrations"
+    },
+    {
+      "name": "Propylparaben",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth; generally safe at cosmetic concentrations"
+    },
+    {
+      "name": "Disodium EDTA",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Maintains product stability by binding metal ions"
+    },
+    {
+      "name": "Perfume (Fragrance)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Hexyl Cinnamal",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Linalool",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Benzyl Salicylate",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Body Lotion",
+    "intended_use": "Daily moisturization and soothing of dry skin",
+    "suitable_for": ["Dry Skin", "Normal Skin", "All Skin Types"],
+    "key_features": [
+      "Enriched with pure aloe vera extract",
+      "Provides a cooling and refreshing sensation with menthol",
+      "Lightweight and non-greasy formula",
+      "Absorbs quickly into the skin",
+      "Delivers long-lasting hydration",
+      "Alcohol-free"
+    ],
+    "fragrance": "Fresh, light aloe scent",
+    "is_fragrance_free": false,
+    "sulfate_free": true,
+    "paraben_free": false,
+    "additional_properties": {
+      "ph_level": "Not specified on label (typically ~5.5-7 for such lotions)",
+      "key_actives": ["Aloe Barbadensis Leaf Juice", "Menthol"],
+      "texture": "Lightweight, non-greasy"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [
+      "Fragrance (Parfum)",
+      "Hexyl Cinnamal",
+      "Linalool",
+      "Benzyl Salicylate"
+    ],
+    "potential_irritants": [
+      "Fragrance (Parfum) – may irritate very sensitive skin",
+      "Menthol – may cause a tingling or cooling sensation that some find intense"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid direct contact with eyes",
+      "Keep out of reach of children",
+      "Discontinue if irritation or rash develops"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "If irritation or rash develops, discontinue use and consult a doctor.",
+      "Patch test is recommended for sensitive skin."
+    ],
+    "usage_instructions": "Apply generously all over the body, focusing on dry areas, after a bath or whenever skin feels dry. Massage gently in circular motions until fully absorbed. For best results, use daily.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_daily_soothing_hydration",
+    "positive_aspects": [
+      "Contains aloe vera extract, known for its soothing and moisturizing properties",
+      "Provides a cooling sensation with menthol, ideal for refreshing dry skin",
+      "Lightweight and non-greasy formula that absorbs quickly",
+      "Alcohol-free, making it less drying than some other lotions",
+      "Dermatologically tested and generally safe for daily use"
+    ],
+    "potential_concerns": [
+      "Contains fragrance and fragrance allergens which may irritate very sensitive skin",
+      "Contains parabens (methylparaben, propylparaben)",
+      "Menthol may cause a tingling sensation that some may find uncomfortable"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation or rash develops",
+      "Use daily for best results, especially after sun exposure or bathing"
+    ]
+  },
+
+  "manufacturer": "Unilever Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + official Vaseline page + retailer listings (Tira, Zepto, Vitacost)",
+    "verified": true
+  }
+}

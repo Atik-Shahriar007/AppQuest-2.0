@@ -1,0 +1,244 @@
+{
+  "product_name": "Vaseline Intensive Care Cocoa Glow Body Lotion",
+  "brand": "Vaseline",
+  "variant": "Cocoa Glow",
+  "category": "Personal Care",
+  "subcategory": "Bath & Body",
+  "description": "A nourishing body lotion enriched with pure cocoa and shea butter that provides long-lasting moisturization, helps replenish glow to dull and dry skin, and strengthens the skin's natural barrier.",
+  "net_content": "200 ml",
+  "pack_type": "Plastic bottle",
+  "barcode": "8906189776076",
+
+  "ingredients": [
+    {
+      "name": "Aqua (Water)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base for the formulation"
+    },
+    {
+      "name": "Petrolatum",
+      "purpose": "Emollient / Skin protectant",
+      "concern_level": "low",
+      "notes": "Forms a protective barrier on the skin to prevent moisture loss; key ingredient in Vaseline Jelly"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the skin, helping to keep it hydrated and soft"
+    },
+    {
+      "name": "Stearic Acid",
+      "purpose": "Emulsifier / Thickener",
+      "concern_level": "low",
+      "notes": "A fatty acid that helps give the lotion its consistency and provides a creamy feel"
+    },
+    {
+      "name": "Isopropyl Palmitate",
+      "purpose": "Emollient / Texture enhancer",
+      "concern_level": "low",
+      "notes": "Helps soften the skin and improves the spreadability of the lotion"
+    },
+    {
+      "name": "Glycol Stearate",
+      "purpose": "Emulsifier / Pearlescent agent",
+      "concern_level": "low",
+      "notes": "Helps stabilize the emulsion and gives the lotion a pearly appearance"
+    },
+    {
+      "name": "Dimethicone",
+      "purpose": "Silicone / Skin protectant",
+      "concern_level": "low",
+      "notes": "Provides a smooth, silky feel and helps lock in moisture without a greasy afterfeel"
+    },
+    {
+      "name": "Triethanolamine",
+      "purpose": "pH adjuster / Emulsifier",
+      "concern_level": "low",
+      "notes": "Balances the pH of the formulation and helps stabilize the emulsion"
+    },
+    {
+      "name": "Glyceryl Stearate",
+      "purpose": "Emulsifier / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Helps soften the skin and improves the texture of the lotion"
+    },
+    {
+      "name": "Butyrospermum Parkii (Shea) Butter",
+      "purpose": "Key active / Emollient",
+      "concern_level": "low",
+      "notes": "Rich in fatty acids and vitamins, deeply moisturizes and nourishes the skin"
+    },
+    {
+      "name": "Theobroma Cacao (Cocoa) Seed Butter",
+      "purpose": "Key active / Emollient",
+      "concern_level": "low",
+      "notes": "Provides intense moisturization and helps restore skin's natural glow"
+    },
+    {
+      "name": "Cetyl Alcohol",
+      "purpose": "Emollient / Emulsifier",
+      "concern_level": "low",
+      "notes": "A fatty alcohol that softens the skin and helps stabilize the lotion"
+    },
+    {
+      "name": "Fragrance (Parfum)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's cocoa scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Magnesium Aluminum Silicate",
+      "purpose": "Thickener / Stabilizer",
+      "concern_level": "low",
+      "notes": "Helps control the viscosity and stability of the lotion"
+    },
+    {
+      "name": "Carbomer",
+      "purpose": "Thickening agent",
+      "concern_level": "low",
+      "notes": "Helps give the lotion its smooth gel-like consistency"
+    },
+    {
+      "name": "Disodium EDTA",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Maintains product stability by binding metal ions"
+    },
+    {
+      "name": "Stearamide AMP",
+      "purpose": "Emulsifier / Thickener",
+      "concern_level": "low",
+      "notes": "Helps stabilize the emulsion and improve texture"
+    },
+    {
+      "name": "Helianthus Annuus (Sunflower) Seed Oil",
+      "purpose": "Emollient / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Rich in fatty acids, helps nourish and moisturize the skin"
+    },
+    {
+      "name": "Phenoxyethanol",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth"
+    },
+    {
+      "name": "Methylparaben",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth; generally safe at cosmetic concentrations"
+    },
+    {
+      "name": "Propylparaben",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth; generally safe at cosmetic concentrations"
+    },
+    {
+      "name": "Titanium Dioxide",
+      "purpose": "Opacifying agent / Colorant",
+      "concern_level": "low",
+      "notes": "Provides white color and opacity to the lotion"
+    },
+    {
+      "name": "Quartz",
+      "purpose": "Abrasive / Texture enhancer",
+      "concern_level": "low",
+      "notes": "May provide a subtle shimmer or smooth feel"
+    },
+    {
+      "name": "Caramel",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Provides the characteristic caramel/tan color to the lotion"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Body Lotion",
+    "intended_use": "Daily moisturization for dry and dull skin",
+    "suitable_for": ["Dry Skin", "Normal Skin", "All Skin Types"],
+    "key_features": [
+      "Made with 100% pure cocoa and shea butter",
+      "Provides 48-hour moisturization",
+      "Clinically proven to provide 90% more moisture vs. untreated skin",
+      "Non-greasy, fast-absorbing formula",
+      "Dermatologist tested",
+      "Hypoallergenic",
+      "Bottle made with 50% recycled plastic"
+    ],
+    "fragrance": "Cocoa",
+    "is_fragrance_free": false,
+    "sulfate_free": true,
+    "paraben_free": false,
+    "additional_properties": {
+      "moisturization_duration": "48 hours",
+      "moisture_boost": "90% more moisture vs untreated skin",
+      "key_actives": ["Petrolatum", "Cocoa Butter", "Shea Butter"],
+      "recycled_plastic": "50%"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [
+      "Fragrance (Parfum)"
+    ],
+    "potential_irritants": [
+      "Fragrance (Parfum) – may irritate very sensitive skin",
+      "Parabens (Methylparaben, Propylparaben) – generally safe but some individuals may prefer to avoid"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid direct contact with eyes",
+      "Keep out of reach of children",
+      "Discontinue if irritation or rash develops"
+    ],
+    "usage_warnings": [
+      "Caution: Avoid contact with eyes. If eye contact occurs, immediately rinse with water.",
+      "If rash or irritation occurs, discontinue use.",
+      "For external use only.",
+      "Keep out of reach of children."
+    ],
+    "usage_instructions": "Apply liberally to the body, especially on dry areas, after a bath or whenever skin feels dry. Massage gently in circular motions until fully absorbed. Use twice daily for best results.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "excellent_for_dry_skin",
+    "positive_aspects": [
+      "Clinically proven to provide 90% more moisture for up to 48 hours",
+      "Enriched with pure cocoa and shea butter for deep nourishment",
+      "Non-greasy, fast-absorbing formula suitable for daily use",
+      "Dermatologist tested and hypoallergenic",
+      "Helps strengthen the skin's natural moisture barrier"
+    ],
+    "potential_concerns": [
+      "Contains fragrance which may irritate very sensitive skin",
+      "Contains parabens (methylparaben, propylparaben)"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation or rash develops",
+      "Use twice daily for best results"
+    ]
+  },
+
+  "manufacturer": "Unilever Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + official Vaseline website + retailer listings (Daraz, uShopBD) + ingredient analysis databases",
+    "verified": true
+  }
+}

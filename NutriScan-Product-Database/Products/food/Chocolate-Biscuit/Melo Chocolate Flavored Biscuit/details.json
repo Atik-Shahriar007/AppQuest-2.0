@@ -1,0 +1,20 @@
+{
+  "product_name": "Melo Chocolate Flavored Biscuit",
+  "brand": "Bisk Club",
+  "category": "Bakery",
+  "net_weight": "40g",
+  "barcode": "841165157945",
+  "halal_status": "not_specified",
+  "child_suitability": "not_suitable",
+  "ingredients": "Wheat Flour, Sugar, Non-Hydrogenated Vegetable Oil (Palm), Cocoa Powder, Raising Agents (INS 500(ii), INS 500, INS 450i), Salt, Milk Powder, Emulsifiers (INS 322), Permitted Natural Food Color (INS 150d), Permitted Artificial Flavor (Chocolate, Vanillin), Gluten Conditioner (INS 223) and Acidity Regulator (INS 330).",
+  "nutrition_per_100g": {
+    "total_fat_g": 19,
+    "saturated_fat_g": 9,
+    "trans_fat_g": "<0.003",
+    "cholesterol_mg": 0,
+    "sodium_mg": 262,
+    "total_carbohydrate_g": 73,
+    "total_sugar_g": 22,
+    "protein_g": 5
+  }
+}

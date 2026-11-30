@@ -1,0 +1,249 @@
+{
+  "product_name": "Dandoff Anti-Dandruff Shampoo By Lily",
+  "brand": "Lily",
+  "variant": "Refreshing Menthol Burst",
+  "category": "Personal Care",
+  "subcategory": "Hair Care",
+  "description": "Anti-dandruff shampoo with a dual-action formula designed to cleanse the scalp, reduce dandruff and irritation, and provide a refreshing menthol burst for daily scalp care.",
+  "net_content": "180 ml",
+  "pack_type": "Plastic bottle",
+  "barcode": "8941153902457",
+
+  "ingredients": [
+    {
+      "name": "Aqua",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Water base for the formulation"
+    },
+    {
+      "name": "Sodium Laureth Sulfate",
+      "purpose": "Primary surfactant / Cleansing agent",
+      "concern_level": "moderate",
+      "notes": "Effective cleanser; may be drying for very sensitive scalps with frequent use"
+    },
+    {
+      "name": "Cocamidopropyl Betaine",
+      "purpose": "Secondary surfactant / Foam booster",
+      "concern_level": "low",
+      "notes": "Milder co-surfactant derived from coconut oil"
+    },
+    {
+      "name": "Dimethiconol (and) TEA-Dodecylbenzenesulfonate",
+      "purpose": "Conditioning agent",
+      "concern_level": "low",
+      "notes": "Provides smoothness and manageability"
+    },
+    {
+      "name": "Dimethicone (and) Amodimethicone (and) Laureth-23 (and) Polyquaternium-10 (and) Laureth-4",
+      "purpose": "Conditioning blend",
+      "concern_level": "low",
+      "notes": "Silicone blend that enhances softness and reduces frizz"
+    },
+    {
+      "name": "Dimethiconol (and) Amodimethicone (and) Bisamino PEG/PPG-41/3 Aminoethyl PG-Propyl Dimethicone (and) Laureth-4 (and) Laureth-5 (and) Laureth-23 (and) PEG-55 Stearate",
+      "purpose": "Advanced conditioning complex",
+      "concern_level": "low",
+      "notes": "Multi-component silicone and polymer blend for hair repair and smoothness"
+    },
+    {
+      "name": "Glycol Distearate",
+      "purpose": "Pearlescent / Opacifying agent",
+      "concern_level": "low",
+      "notes": "Gives the shampoo a pearly appearance"
+    },
+    {
+      "name": "Sodium Xylene Sulfonate",
+      "purpose": "Hydrotrope / Viscosity modifier",
+      "concern_level": "low",
+      "notes": "Helps maintain product clarity and stability"
+    },
+    {
+      "name": "Phenoxyethanol",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Standard cosmetic preservative"
+    },
+    {
+      "name": "Menthol",
+      "purpose": "Cooling agent / Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the refreshing menthol burst sensation"
+    },
+    {
+      "name": "Perfume",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Adds scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Zinc Citrate (and) Silver Citrate (and) Copper Citrate (and) Magnesium Citrate (and) Manganese Citrate",
+      "purpose": "Mineral complex / Scalp conditioning",
+      "concern_level": "low",
+      "notes": "Trace mineral blend that supports scalp health"
+    },
+    {
+      "name": "PEG-150 Distearate",
+      "purpose": "Thickening agent",
+      "concern_level": "low",
+      "notes": "Controls viscosity"
+    },
+    {
+      "name": "Guar Hydroxypropyltrimonium Chloride",
+      "purpose": "Conditioning agent",
+      "concern_level": "low",
+      "notes": "Improves wet combing and softness"
+    },
+    {
+      "name": "Niacinamide",
+      "purpose": "Vitamin B3 / Scalp conditioning",
+      "concern_level": "low",
+      "notes": "Supports scalp barrier and overall hair health"
+    },
+    {
+      "name": "Hydrolyzed Keratin Protein",
+      "purpose": "Protein / Hair strengthening",
+      "concern_level": "low",
+      "notes": "Helps repair and strengthen hair strands"
+    },
+    {
+      "name": "Peppermint Oil",
+      "purpose": "Cooling / Refreshing agent",
+      "concern_level": "low",
+      "notes": "Adds to the cooling sensation and provides a natural scent"
+    },
+    {
+      "name": "Argan Oil",
+      "purpose": "Emollient / Nourishing oil",
+      "concern_level": "low",
+      "notes": "Rich in fatty acids, moisturizes and adds shine"
+    },
+    {
+      "name": "Tea Tree Oil",
+      "purpose": "Antifungal / Antibacterial agent",
+      "concern_level": "low",
+      "notes": "Natural active that helps combat dandruff-causing microbes"
+    },
+    {
+      "name": "Pumpkin Oil",
+      "purpose": "Emollient / Conditioning oil",
+      "concern_level": "low",
+      "notes": "Nourishes the scalp and hair"
+    },
+    {
+      "name": "Hydrolyzed Oat Protein",
+      "purpose": "Protein / Conditioning",
+      "concern_level": "low",
+      "notes": "Helps strengthen hair and improve texture"
+    },
+    {
+      "name": "PEG-45M",
+      "purpose": "Thickener / Stabilizer",
+      "concern_level": "low",
+      "notes": "Improves texture and stability"
+    },
+    {
+      "name": "Pseudoalteromonas Ferment Extract",
+      "purpose": "Biological active / Scalp protection",
+      "concern_level": "low",
+      "notes": "Marine-derived ingredient that supports scalp defense"
+    },
+    {
+      "name": "Sodium Salicylate",
+      "purpose": "Preservative / Exfoliant",
+      "concern_level": "low",
+      "notes": "Helps remove dead skin cells and control flaking"
+    },
+    {
+      "name": "Climbazole",
+      "purpose": "Anti-dandruff agent",
+      "concern_level": "moderate",
+      "notes": "Antifungal that targets dandruff-causing Malassezia yeast"
+    },
+    {
+      "name": "CI 42090",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic blue dye used for product color"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Anti-dandruff shampoo",
+    "intended_use": "Daily cleansing and treatment of dandruff and scalp irritation",
+    "suitable_for": ["All hair types", "Dandruff-prone scalp", "Itchy scalp"],
+    "key_features": [
+      "Dual-Action Formula",
+      "Refreshing Menthol Burst",
+      "Scalp Care Solution",
+      "Reduces dandruff and scalp irritation",
+      "Prevents hair breakage",
+      "Protects against microbiological infections"
+    ],
+    "fragrance": "Menthol / Peppermint",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "technology": "Dual-Action Formula",
+      "key_actives": ["Tea Tree Oil", "Climbazole", "Pseudoalteromonas Ferment Extract"],
+      "ph_level": "Not specified on label"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Sodium Laureth Sulfate (may irritate very sensitive scalps)",
+      "Menthol (cooling effect may cause tingling or irritation in sensitive individuals)",
+      "Perfume"
+    ],
+    "key_concerns": [
+      "Avoid contact with eyes; if contact occurs, rinse thoroughly with water",
+      "For external use only",
+      "Discontinue if irritation develops"
+    ],
+    "usage_warnings": [
+      "Avoid contact with eyes. If eye contact occurs, rinse immediately with plenty of water.",
+      "Keep out of reach of children.",
+      "Do not swallow."
+    ],
+    "usage_instructions": "Wet hair thoroughly. Apply a generous amount of shampoo and massage gently into the scalp to create a lather. Rinse thoroughly with water. Repeat if needed. For best results, use regularly.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of soap and water. If irritation occurs, seek medical advice.",
+      "inhalation": "Move to fresh air. If symptoms persist, seek medical advice.",
+      "ingestion": "Do not induce vomiting. Rinse mouth with water. Seek medical advice immediately."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_dandruff_control",
+    "positive_aspects": [
+      "Contains anti-dandruff actives like Climbazole and Tea Tree Oil",
+      "Enriched with Argan Oil, Pumpkin Oil, and Keratin for hair nourishment",
+      "Provides a refreshing menthol cooling sensation",
+      "Reduces scalp irritation and prevents hair breakage"
+    ],
+    "potential_concerns": [
+      "Contains sulfates (SLES) which may be drying for very sensitive or damaged hair",
+      "Menthol and perfume may irritate extremely reactive scalps"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Follow with a conditioner to maintain hair softness",
+      "Use as directed; overuse of anti-dandruff agents may lead to scalp dryness"
+    ]
+  },
+
+  "manufacturer": "Remark HB Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + retailer listing (cartup.com, groomlybd.com) + official Lily page",
+    "verified": true
+  }
+}

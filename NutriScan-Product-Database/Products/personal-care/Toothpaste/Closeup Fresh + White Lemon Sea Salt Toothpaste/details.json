@@ -1,0 +1,201 @@
+{
+  "product_name": "Closeup Fresh + White Lemon Sea Salt Toothpaste",
+  "brand": "Closeup",
+  "variant": "Fresh + White Lemon Sea Salt",
+  "category": "Personal Care",
+  "subcategory": "Oral Care",
+  "description": "A whitening gel toothpaste infused with natural lemon essence and sea salt, designed to gently polish away yellow stains, deliver naturally whiter teeth, and provide long-lasting fresh breath for up to 12 hours.",
+  "net_content": "140 g",
+  "pack_type": "Laminated tube in carton box",
+  "barcode": "8941102469048",
+
+  "ingredients": [
+    {
+      "name": "Sorbitol",
+      "purpose": "Humectant / Sweetener",
+      "concern_level": "low",
+      "notes": "Helps retain moisture and provides a sweet taste without sugar"
+    },
+    {
+      "name": "Aqua (Water)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base for the formulation"
+    },
+    {
+      "name": "Hydrated Silica",
+      "purpose": "Abrasive / Cleaning agent",
+      "concern_level": "low",
+      "notes": "Gently polishes away surface stains and plaque"
+    },
+    {
+      "name": "Sodium Lauryl Sulfate",
+      "purpose": "Surfactant / Foaming agent",
+      "concern_level": "moderate",
+      "notes": "Creates foam for cleaning; may cause irritation in individuals with sensitive oral mucosa or mouth ulcers"
+    },
+    {
+      "name": "Sodium Chloride (Sea Salt)",
+      "purpose": "Active ingredient / Mild abrasive",
+      "concern_level": "low",
+      "notes": "Helps remove bacteria and provides a clean, fresh sensation"
+    },
+    {
+      "name": "Flavor (Lemon)",
+      "purpose": "Flavoring agent",
+      "concern_level": "low",
+      "notes": "Provides the refreshing lemon taste"
+    },
+    {
+      "name": "Cellulose Gum",
+      "purpose": "Thickener / Stabilizer",
+      "concern_level": "low",
+      "notes": "Controls viscosity and prevents separation"
+    },
+    {
+      "name": "Sodium Saccharin",
+      "purpose": "Artificial sweetener",
+      "concern_level": "low",
+      "notes": "Provides sweetness without calories"
+    },
+    {
+      "name": "Sodium Fluoride",
+      "purpose": "Anti-cavity agent (Fluoride source)",
+      "concern_level": "low",
+      "notes": "Provides up to 1000 ppm fluoride (as per label) to strengthen enamel and prevent cavities"
+    },
+    {
+      "name": "Zinc Sulfate",
+      "purpose": "Antibacterial / Fresh breath agent",
+      "concern_level": "low",
+      "notes": "Helps control bacteria that cause bad breath"
+    },
+    {
+      "name": "Sodium Hydroxide",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Balances the pH of the formulation"
+    },
+    {
+      "name": "Mica",
+      "purpose": "Opacifying / Pearlescent agent",
+      "concern_level": "low",
+      "notes": "Adds a subtle shimmer to the gel"
+    },
+    {
+      "name": "Titanium Dioxide (CI 77891)",
+      "purpose": "Colorant / Opacifying agent",
+      "concern_level": "low",
+      "notes": "Provides white color and opacity"
+    },
+    {
+      "name": "CI 74260",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic green dye"
+    },
+    {
+      "name": "CI 47005",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic yellow dye"
+    },
+    {
+      "name": "CI 42090",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic blue dye"
+    },
+    {
+      "name": "Citrus Limon (Lemon) Juice",
+      "purpose": "Natural whitening agent",
+      "concern_level": "low",
+      "notes": "Lemon essence helps brighten teeth and freshen breath"
+    },
+    {
+      "name": "Silica",
+      "purpose": "Thickener / Abrasive",
+      "concern_level": "low",
+      "notes": "Helps with texture and cleaning"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Gel Toothpaste",
+    "intended_use": "Daily brushing to whiten teeth, remove stains, and maintain fresh breath",
+    "suitable_for": ["Adults", "Daily use", "People looking for teeth whitening"],
+    "key_features": [
+      "2X power to whiten teeth and remove stains",
+      "Infused with natural lemon essence and sea salt",
+      "Provides fresh breath for up to 12 hours",
+      "Gently polishes away yellow stains",
+      "Contains fluoride for cavity protection",
+      "Safe for enamel"
+    ],
+    "fragrance": "Lemon / Mint",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "fluoride_content": "Maximum 1000 ppm (as per label)",
+      "key_actives": ["Sodium Chloride (Sea Salt)", "Citrus Limon Juice", "Sodium Fluoride", "Zinc Sulfate"],
+      "whitening_power": "2X"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Sodium Lauryl Sulfate (may cause irritation in individuals with sensitive gums or mouth ulcers)"
+    ],
+    "key_concerns": [
+      "Do not swallow",
+      "Keep out of reach of children",
+      "Not suitable for children under 6 years without adult supervision",
+      "If irritation occurs, discontinue use"
+    ],
+    "usage_warnings": [
+      "Do not swallow. Spit out after brushing.",
+      "Keep out of reach of children.",
+      "For children under 6 years, use a pea-sized amount and supervise brushing.",
+      "Consult a dentist if symptoms persist."
+    ],
+    "usage_instructions": "Brush twice a day (morning and evening) for at least two minutes. Minimise swallowing and spit out after brushing. Use as directed on the label.",
+    "storage_instructions": "Store in a cool, dry place. Do not use if the carton seal is broken.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of water. If irritation occurs, seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "If swallowed in large amounts, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_teeth_whitening_and_freshness",
+    "positive_aspects": [
+      "Contains natural lemon essence and sea salt for whitening",
+      "Provides up to 12 hours of fresh breath",
+      "Gently polishes away yellow stains without damaging enamel",
+      "Contains fluoride (1000 ppm) for cavity protection",
+      "Antibacterial mouthwash formula helps clean hard-to-reach areas"
+    ],
+    "potential_concerns": [
+      "Contains sodium lauryl sulfate (SLS), which may cause irritation in some users with sensitive gums or mouth ulcers"
+    ],
+    "recommendations": [
+      "Use as part of a twice-daily brushing routine",
+      "Do not use if you have a known allergy to any ingredient",
+      "Consult a dentist if sensitivity persists or worsens"
+    ]
+  },
+
+  "manufacturer": "Unilever Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + official Closeup page + retailer listings",
+    "verified": true
+  }
+}

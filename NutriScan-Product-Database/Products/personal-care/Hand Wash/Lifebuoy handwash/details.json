@@ -1,0 +1,284 @@
+{
+  "product_name": "Lifebuoy Mild Care Antibacterial Liquid Hand Wash",
+  "brand": "Lifebuoy",
+  "variant": "Mild Care (Total 10)",
+  "category": "Personal Care",
+  "subcategory": "Hand Wash",
+  "description": "A mild, moisturizing liquid hand wash enriched with milk cream and a multivitamin formula, specially designed for sensitive skin. Powered by Activ Silver Formula, it provides 99.9% germ protection in just 10 seconds while keeping hands soft, smooth, and nourished.",
+  "net_content": "200 ml",
+  "pack_type": "Plastic pump bottle",
+
+  "ingredients": [
+    {
+      "name": "Aqua (Water)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base of the formulation."
+    },
+    {
+      "name": "Sodium Laureth Sulfate (SLES)",
+      "purpose": "Primary surfactant / Cleansing agent",
+      "concern_level": "moderate",
+      "notes": "An anionic surfactant that provides excellent foaming and detergency. Can be drying to skin with frequent use."
+    },
+    {
+      "name": "Sodium Chloride",
+      "purpose": "Viscosity controller / Thickener",
+      "concern_level": "low",
+      "notes": "Common salt used to adjust the thickness of the liquid."
+    },
+    {
+      "name": "Glycol Distearate",
+      "purpose": "Pearlizing agent / Opacifier",
+      "concern_level": "low",
+      "notes": "Gives the product a pearlescent, creamy appearance."
+    },
+    {
+      "name": "Cocamide MEA",
+      "purpose": "Foam booster / Stabilizer",
+      "concern_level": "low",
+      "notes": "A non-ionic surfactant that enhances foam quality and stability."
+    },
+    {
+      "name": "Parfum (Fragrance)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides a pleasant scent. May cause sensitivity in some individuals."
+    },
+    {
+      "name": "Terpineol",
+      "purpose": "Fragrance component / Antibacterial",
+      "concern_level": "low",
+      "notes": "Contributes to the fragrance profile and has mild antibacterial properties."
+    },
+    {
+      "name": "Thymol",
+      "purpose": "Antibacterial agent / Fragrance",
+      "concern_level": "low",
+      "notes": "A natural monoterpene phenol with antibacterial properties, derived from thyme."
+    },
+    {
+      "name": "Silver Oxide",
+      "purpose": "Antibacterial active",
+      "concern_level": "low",
+      "notes": "Part of the Activ Silver Formula, providing long-lasting germ protection."
+    },
+    {
+      "name": "Citric Acid",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Balances the pH of the product to be skin-friendly."
+    },
+    {
+      "name": "Acrylates Copolymer",
+      "purpose": "Thickener / Stabilizer",
+      "concern_level": "low",
+      "notes": "Helps achieve the desired gel-like consistency."
+    },
+    {
+      "name": "Sodium Benzoate",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Standard cosmetic preservative to prevent microbial growth."
+    },
+    {
+      "name": "PPG-9",
+      "purpose": "Emollient / Solvent",
+      "concern_level": "low",
+      "notes": "Helps dissolve and spread ingredients."
+    },
+    {
+      "name": "Sodium Hydroxide",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Used in small amounts to balance pH."
+    },
+    {
+      "name": "Tetrasodium EDTA",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Helps maintain product stability and prevents mineral buildup."
+    },
+    {
+      "name": "VP/VA Copolymer",
+      "purpose": "Film former / Binder",
+      "concern_level": "low",
+      "notes": "Helps improve the texture and feel of the product on the skin."
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the skin, preventing dryness."
+    },
+    {
+      "name": "Pentasodium Pentetate",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Helps maintain product stability."
+    },
+    {
+      "name": "PEG-40 Hydrogenated Castor Oil",
+      "purpose": "Emulsifier / Solubilizer",
+      "concern_level": "low",
+      "notes": "Helps mix oil-based ingredients (like fragrance) with water."
+    },
+    {
+      "name": "Helianthus Annuus (Sunflower) Seed Oil",
+      "purpose": "Emollient / Conditioning",
+      "concern_level": "low",
+      "notes": "Nourishes and moisturizes the skin."
+    },
+    {
+      "name": "Prunus Persica (Peach) Juice",
+      "purpose": "Skin conditioning / Antioxidant",
+      "concern_level": "low",
+      "notes": "Provides antioxidant benefits and contributes to skin care."
+    },
+    {
+      "name": "Dried Cream",
+      "purpose": "Moisturizer / Nourishing",
+      "concern_level": "low",
+      "notes": "One of the key ingredients providing the 'Milk Cream' goodness for soft hands."
+    },
+    {
+      "name": "Lavandula Angustifolia (Lavender) Oil",
+      "purpose": "Fragrance / Soothing agent",
+      "concern_level": "low",
+      "notes": "Provides a calming scent and is known for soothing properties."
+    },
+    {
+      "name": "Prunus Amygdalus Dulcis (Sweet Almond) Oil",
+      "purpose": "Emollient / Nourishing",
+      "concern_level": "low",
+      "notes": "Rich in fatty acids, helps nourish and soften the skin."
+    },
+    {
+      "name": "Benzyl Alcohol",
+      "purpose": "Preservative / Solvent / Fragrance",
+      "concern_level": "low",
+      "notes": "A multi-functional ingredient used as a preservative and to impart a mild scent."
+    },
+    {
+      "name": "Benzyl Benzoate",
+      "purpose": "Fragrance / Solvent",
+      "concern_level": "low",
+      "notes": "Used as a fragrance ingredient and solvent."
+    },
+    {
+      "name": "Citronellol",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "A fragrance component. Potential allergen for some sensitive individuals."
+    },
+    {
+      "name": "Coumarin",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "A fragrance component. Potential allergen for some sensitive individuals."
+    },
+    {
+      "name": "Hexyl Cinnamal",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "A fragrance component. Potential allergen for some sensitive individuals."
+    },
+    {
+      "name": "Limonene",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "A fragrance component. Potential allergen for some sensitive individuals."
+    },
+    {
+      "name": "Linalool",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "A fragrance component. Potential allergen for some sensitive individuals."
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Liquid Hand Wash",
+    "intended_use": "Daily hand washing to cleanse and protect skin from germs",
+    "suitable_for": ["All skin types", "Sensitive skin", "Family use"],
+    "key_features": [
+      "99.9% germ protection in just 10 seconds",
+      "Advanced Activ Silver Formula",
+      "Enriched with Milk Cream and multivitamins",
+      "Dermatologically tested",
+      "Mild and moisturizing for sensitive skin",
+      "Provides 10x more germ protection and 10x more moisture"
+    ],
+    "fragrance": "Mild, creamy, and floral",
+    "additional_properties": {
+      "technology": "Activ Silver Formula",
+      "mrp": "130 BDT",
+      "manufacturing_date": "05/07/2026",
+      "expiry_date": "04/07/2028",
+      "batch_number": "014626",
+      "certifications": ["BSTI approved (Bangladesh)"]
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "hazard_classification": [
+      "Eye Irritant (Category 2)"
+    ],
+    "potential_irritants": [
+      "Sodium Laureth Sulfate (SLES) – can be drying to skin with very frequent use",
+      "Fragrance allergens (Citronellol, Coumarin, Hexyl Cinnamal, Limonene, Linalool) – potential allergens for sensitive individuals"
+    ],
+    "key_concerns": [
+      "Avoid contact with eyes",
+      "Keep out of reach of children",
+      "For external use only"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. In case of contact, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "Not edible."
+    ],
+    "usage_instructions": "Put a small quantity on the palm of your hand. Rub your hands together to make a foam. Rinse your hands thoroughly with water.",
+    "dilution_instructions": "No dilution required; use directly from the pump.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight.",
+    "ventilation_requirements": "Not applicable for typical use.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses if present and easy to do. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Do not induce vomiting. Rinse mouth with water. Seek medical advice immediately."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "excellent_for_sensitive_skin",
+    "positive_aspects": [
+      "Provides fast and effective germ protection (99.9% in 10 seconds)",
+      "Enriched with moisturizing ingredients like milk cream, glycerin, and sunflower oil",
+      "Dermatologically tested and suitable for sensitive skin",
+      "Contains multiple skin-conditioning agents to prevent dryness",
+      "Convenient pump bottle for hygienic dispensing"
+    ],
+    "potential_concerns": [
+      "Contains SLES, which may be drying for very sensitive skin with excessive use",
+      "Contains fragrance allergens that may trigger reactions in highly sensitive individuals"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have very sensitive skin",
+      "Follow with a hand moisturizer if you wash your hands very frequently",
+      "Avoid contact with eyes",
+      "Keep out of reach of children"
+    ]
+  },
+
+  "manufacturer": "Unilever Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + official brand website (lifebuoy.com) + retailer listings (cartup.com, nahdionline.com)",
+    "verified": true
+  }
+}

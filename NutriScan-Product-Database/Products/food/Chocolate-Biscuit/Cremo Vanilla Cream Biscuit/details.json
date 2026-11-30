@@ -1,0 +1,20 @@
+{
+  "product_name": "Cremo Vanilla Cream Biscuit",
+  "brand": "BelleAme",
+  "category": "Bakery",
+  "net_weight": "80g",
+  "barcode": "8941160034196",
+  "halal_status": "halal",
+  "child_suitability": "not_suitable",
+  "ingredients": "Wheat Flour, Sugar, Fortified Palm Olein, Glucose Syrup, Invert Syrup, Salt, Antioxidant (E-320, E-321), Food Emulsifier (E-322), Full Cream Milk Powder, Dextrose, Cocoa Powder (Alkalized), Leavening Agents (E-500 (ii), E-503 (ii)), Starch, Banaspati, Artificial Food Grade Flavor.",
+  "nutrition_per_100g": {
+    "total_fat_g": 15.2,
+    "saturated_fat_g": 7.5,
+    "trans_fat_g": "0",
+    "cholesterol_mg": 0,
+    "sodium_mg": 400,
+    "total_carbohydrate_g": 71.7,
+    "total_sugar_g": 16.5,
+    "protein_g": 6.5
+  }
+}

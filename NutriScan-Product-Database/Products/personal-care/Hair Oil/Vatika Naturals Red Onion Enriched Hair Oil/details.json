@@ -1,0 +1,153 @@
+{
+  "product_name": "Vatika Naturals Red Onion Enriched Hair Oil",
+  "brand": "Vatika (Dabur)",
+  "variant": "Red Onion Hair Fall Control",
+  "category": "Personal Care",
+  "subcategory": "Hair Care",
+  "description": "A uniquely enriched hair oil combining natural ingredients with Vitamins A, E, and F to intensely nourish hair from root to tip in just 20 minutes. Formulated with red onion oil, which has high sulphur content to help control hair fall, make hair thicker and stronger, and act as a natural conditioner to protect from dryness and control frizz.",
+  "net_content": "200 ml",
+  "pack_type": "Plastic bottle (100% recyclable, PVC free)",
+  "barcode": "0745125887593",
+
+  "ingredients": [
+    {
+      "name": "Onion Oil (زيت البصل / পেঁয়াজের তেল)",
+      "purpose": "Active botanical / Hair fall control",
+      "concern_level": "low",
+      "notes": "High sulphur content helps control hair fall, promotes thicker/stronger hair, and acts as a natural conditioner."
+    },
+    {
+      "name": "Coconut Oil (কোকোনাট অয়েল)",
+      "purpose": "Nourishing base / Emollient",
+      "concern_level": "low",
+      "notes": "Deeply moisturizes and nourishes hair from the roots."
+    },
+    {
+      "name": "Rosemary Oil (রোজমেরি অয়েল)",
+      "purpose": "Scalp stimulant / Conditioning",
+      "concern_level": "low",
+      "notes": "Stimulates blood circulation to the scalp and strengthens hair follicles."
+    },
+    {
+      "name": "Olive Oil (অলিভ অয়েল)",
+      "purpose": "Moisturizer / Emollient",
+      "concern_level": "low",
+      "notes": "Rich in antioxidants; conditions and softens hair."
+    },
+    {
+      "name": "Almond Oil (অলমন্ড অয়েল)",
+      "purpose": "Nourishing agent",
+      "concern_level": "low",
+      "notes": "Rich in Vitamin E and fatty acids; helps nourish and strengthen hair."
+    },
+    {
+      "name": "Sesame Oil (তিল অয়েল)",
+      "purpose": "Emollient / Conditioning",
+      "concern_level": "low",
+      "notes": "Helps prevent premature graying and provides deep conditioning."
+    },
+    {
+      "name": "Paraffin Oil (প্যারাফিন অয়েল)",
+      "purpose": "Base oil / Moisture sealant",
+      "concern_level": "low",
+      "notes": "Mineral oil that locks in moisture and gives a lightweight feel."
+    },
+    {
+      "name": "Vegetable Oil (ডিজিটেবল অয়েল / ভেজিটেবল অয়েল)",
+      "purpose": "Emollient / Carrier oil",
+      "concern_level": "low",
+      "notes": "Acts as a carrier for the active botanical extracts."
+    },
+    {
+      "name": "Perfume (عطر / পারফিউম)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides a pleasant scent; may trigger sensitivity in very reactive scalps."
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Hair Oil",
+    "intended_use": "Hair fall control, deep nourishment, and frizz control",
+    "suitable_for": ["All hair types", "Hair fall concerns", "Dry hair", "Frizzy hair"],
+    "key_features": [
+      "20 Minutes Nourishment",
+      "Enriched with Vitamins A, E, F",
+      "Red Onion extracts for Hair Fall Control",
+      "No Added Paraben",
+      "No Added Silicone",
+      "Against Animal Testing",
+      "100% Recyclable Plastic Bottle",
+      "PVC Free"
+    ],
+    "fragrance": "Yes (contains perfume)",
+    "is_fragrance_free": false,
+    "sulfate_free": true,
+    "paraben_free": true,
+    "additional_properties": {
+      "key_actives": ["Onion Oil", "Vitamins A, E, F"],
+      "certifications": ["BSTI (Bangladesh)"],
+      "batch_number": "86.007",
+      "mfg_date": "06.09.26",
+      "expiry_date": "05.03.29",
+      "mrp": "300 BDT"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Perfume – may irritate very sensitive scalps"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid contact with eyes",
+      "Keep out of reach of children"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Keep in a cool and dry place.",
+      "Avoid contact with eyes. In case of contact, rinse thoroughly with water.",
+      "Keep away from the reach of children."
+    ],
+    "usage_instructions": "Massage oil from root to tip. Leave it on for 20 minutes. Wash and get strong hair.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of soap and water. If irritation occurs, discontinue use.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Do not induce vomiting. Rinse mouth with water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_hair_fall_control",
+    "positive_aspects": [
+      "Contains onion oil, known for reducing hair fall and promoting hair growth",
+      "Enriched with multiple natural oils (coconut, rosemary, olive, almond, sesame)",
+      "Added Vitamins A, E, and F for comprehensive hair nourishment",
+      "Free from parabens and silicones",
+      "Quick 20-minute action formula",
+      "Eco-friendly packaging (recyclable and PVC free)"
+    ],
+    "potential_concerns": [
+      "Contains paraffin (mineral) oil as a base",
+      "Contains perfume which might irritate extremely sensitive skin"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have a sensitive scalp",
+      "Use 2-3 times a week for best results",
+      "Wash off thoroughly with a mild shampoo after 20 minutes"
+    ]
+  },
+
+  "manufacturer": "Dabur India Limited / Dabur Bangladesh Private Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image",
+    "verified": true
+  }
+}

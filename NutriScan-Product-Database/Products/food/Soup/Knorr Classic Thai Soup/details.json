@@ -1,0 +1,20 @@
+{
+  "product_name": "Classic Chicken Corn Soup",
+  "brand": "Knorr",
+  "category": "Instant Food",
+  "net_weight": "28g",
+  "barcode": "8941100616895",
+  "halal_status": "halal",
+  "child_suitability": "not_suitable",
+  "ingredients": "Corn Starch, Sugar, Salt, Dehydrated Corn Bits, Soya Protein, Flavor Enhancer (INS 621), Dehydrated Chicken Meat, Hydrogenated Vegetable Oil, Hydrolyzed Vegetable Protein, Flavors (Chicken and Corn - Natural Identical and Artificial), Flavor Enhancers (INS 627 and INS 631), Dehydrated Leeks, Spices. May contain Gluten, Shrimp, Celery, Mustard, Milk and Nuts.",
+  "nutrition_per_100g": {
+    "total_fat_g": 20.8,
+    "saturated_fat_g": 5.2,
+    "trans_fat_g": "0",
+    "cholesterol_mg": 0.08,
+    "sodium_mg": 8099,
+    "total_carbohydrate_g": 67.5,
+    "total_sugar_g": 5.6,
+    "protein_g": 6
+  }
+}

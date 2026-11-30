@@ -1,0 +1,302 @@
+{
+  "product_name": "Clean & Clear Morning Energy Berry Blast Face Wash",
+  "brand": "Clean & Clear",
+  "variant": "Morning Energy Berry Blast",
+  "category": "Personal Care",
+  "subcategory": "Facial Care",
+  "description": "A daily gel face wash formulated with cooling menthol, soft bursting beads, and a fresh berry fragrance. It deeply cleanses to remove oil and dirt without clogging pores, providing a cool, tingling sensation that refreshes and energizes the skin, leaving it clean, clear, and bright.",
+  "net_content": "100 ml",
+  "pack_type": "Plastic bottle",
+  "barcode": "8901012189368",
+
+  "ingredients": [
+    {
+      "name": "Water (Aqua)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base for the formulation"
+    },
+    {
+      "name": "Sodium Laureth Sulfate",
+      "purpose": "Primary surfactant / Cleansing agent",
+      "concern_level": "moderate",
+      "notes": "Effective cleanser with moderate irritation potential; sensitive skin may experience transient reactions[reference:0]"
+    },
+    {
+      "name": "Propylene Glycol",
+      "purpose": "Humectant / Solvent",
+      "concern_level": "low",
+      "notes": "Helps maintain moisture and texture"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the skin, preventing dryness after washing"
+    },
+    {
+      "name": "Acrylates Copolymer",
+      "purpose": "Thickener / Texture enhancer",
+      "concern_level": "low",
+      "notes": "Controls viscosity and gives the product a smooth gel texture"
+    },
+    {
+      "name": "Cocamidopropyl Betaine",
+      "purpose": "Secondary surfactant / Foam booster",
+      "concern_level": "low",
+      "notes": "Milder co-surfactant derived from coconut oil that enhances foam and reduces irritation potential"
+    },
+    {
+      "name": "Sodium Chloride",
+      "purpose": "Viscosity controller",
+      "concern_level": "low",
+      "notes": "Common salt, adjusts the thickness of the product"
+    },
+    {
+      "name": "Phenoxyethanol",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Widely used preservative considered safe at concentrations up to 1%[reference:1]"
+    },
+    {
+      "name": "Ethylhexylglycerin",
+      "purpose": "Skin conditioning / Preservative booster",
+      "concern_level": "low",
+      "notes": "Improves skin feel and enhances preservative efficacy"
+    },
+    {
+      "name": "Sodium Hydroxide",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Balances the pH of the formulation"
+    },
+    {
+      "name": "Mannitol",
+      "purpose": "Humectant / Texture modifier",
+      "concern_level": "low",
+      "notes": "Helps maintain moisture and contributes to the feel of the bursting beads"
+    },
+    {
+      "name": "Disodium EDTA",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Maintains product stability by binding metal ions"
+    },
+    {
+      "name": "Menthol",
+      "purpose": "Cooling agent / Fragrance",
+      "concern_level": "moderate",
+      "notes": "Provides a cooling, tingling sensation; can be irritating to sensitive skin or eyes[reference:2]"
+    },
+    {
+      "name": "Menthyl Lactate",
+      "purpose": "Cooling agent",
+      "concern_level": "low",
+      "notes": "A menthol derivative that provides a cooling effect with less irritation potential than pure menthol[reference:3]"
+    },
+    {
+      "name": "Fragrance (Parfum)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's berry scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Cellulose",
+      "purpose": "Thickener / Stabilizer",
+      "concern_level": "low",
+      "notes": "Helps control texture and prevent separation"
+    },
+    {
+      "name": "Citric Acid",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Balances pH and contributes to the product's stability"
+    },
+    {
+      "name": "CI 77891",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Titanium dioxide, provides white color and opacity"
+    },
+    {
+      "name": "CI 77491",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Iron oxide, provides a reddish-brown color"
+    },
+    {
+      "name": "Carrageenan",
+      "purpose": "Thickener / Stabilizer",
+      "concern_level": "low",
+      "notes": "Helps maintain the gel texture and stability"
+    },
+    {
+      "name": "Tocopheryl Acetate (Vitamin E)",
+      "purpose": "Antioxidant / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Provides antioxidant protection and helps maintain the skin's moisture barrier"
+    },
+    {
+      "name": "Agar",
+      "purpose": "Thickener / Bead-forming agent",
+      "concern_level": "low",
+      "notes": "Helps form the soft bursting beads"
+    },
+    {
+      "name": "Neopentyl Glycol Dicaprylate/Dicaprate",
+      "purpose": "Emollient / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Provides a smooth, silky feel to the skin"
+    },
+    {
+      "name": "Retinyl Palmitate (Vitamin A)",
+      "purpose": "Antioxidant / Skin conditioning",
+      "concern_level": "low",
+      "notes": "A form of Vitamin A that supports skin health and renewal"
+    },
+    {
+      "name": "Hydroxypropyl Methylcellulose",
+      "purpose": "Thickener / Film former",
+      "concern_level": "low",
+      "notes": "Improves texture and helps stabilize the bursting beads"
+    },
+    {
+      "name": "Caprylic/Capric Triglyceride",
+      "purpose": "Emollient / Skin conditioning",
+      "concern_level": "low",
+      "notes": "A lightweight emollient that helps soften and smooth the skin"
+    },
+    {
+      "name": "Caprylyl Glycol",
+      "purpose": "Skin conditioning / Preservative booster",
+      "concern_level": "low",
+      "notes": "Improves skin feel and supports product preservation"
+    },
+    {
+      "name": "CI 16035",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic red dye (Allura Red AC) used for product color"
+    },
+    {
+      "name": "Mica",
+      "purpose": "Opacifying / Pearlescent agent",
+      "concern_level": "low",
+      "notes": "Adds a subtle shimmer to the product"
+    },
+    {
+      "name": "Polyvinyl Alcohol",
+      "purpose": "Film former / Bead-coating agent",
+      "concern_level": "low",
+      "notes": "Helps form and stabilize the bursting beads"
+    },
+    {
+      "name": "Potassium Chloride",
+      "purpose": "Viscosity controller / Stabilizer",
+      "concern_level": "low",
+      "notes": "Helps maintain the consistency of the product"
+    },
+    {
+      "name": "CI 73360",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic red dye (Pigment Red 181) used for product color"
+    },
+    {
+      "name": "CI 42090",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic blue dye (Brilliant Blue FCF) used for product color"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Face Wash (Gel)",
+    "intended_use": "Daily facial cleansing for normal to oily skin",
+    "suitable_for": ["Normal Skin", "Oily Skin"],
+    "key_features": [
+      "Formulated with cooling menthol and menthyl lactate",
+      "Soft bursting beads provide gentle exfoliation",
+      "Refreshing berry fragrance",
+      "Removes oil without clogging pores",
+      "Creates a cool, tingling sensation on the skin",
+      "Enriched with Vitamin E and Vitamin A"
+    ],
+    "fragrance": "Berry Blast (fresh berry scent)",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "key_actives": ["Menthol", "Menthyl Lactate", "Tocopheryl Acetate", "Retinyl Palmitate"],
+      "ph_level": "Not specified on label",
+      "beads": "Soft bursting beads"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low to moderate (due to menthol and SLES)",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [
+      "Fragrance (Parfum)"
+    ],
+    "potential_irritants": [
+      "Menthol – can cause irritation, especially on sensitive or reactive skin[reference:4]",
+      "Sodium Laureth Sulfate (SLES) – moderate irritation potential[reference:5]",
+      "Fragrance (Parfum) – may irritate very sensitive skin"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid contact with eyes",
+      "Not suitable for very sensitive or compromised skin",
+      "Discontinue use if irritation or rash develops",
+      "Contains fragrance and menthol which may cause sensitivity"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "If irritation occurs, discontinue use and consult a physician.",
+      "Do a patch test before regular use if you have sensitive skin."
+    ],
+    "usage_instructions": "Wet your face and hands. Squeeze a small amount onto your palm and work into a lather. Gently massage onto your face, avoiding the eye area. Rinse thoroughly with lukewarm water and pat dry. Use twice daily.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_oily_skin_morning_cleansing",
+    "positive_aspects": [
+      "Provides a refreshing and energizing cleansing experience with menthol",
+      "Soft bursting beads offer gentle exfoliation",
+      "Glycerin helps maintain skin hydration",
+      "Contains antioxidants Vitamin E and Vitamin A",
+      "Effectively removes excess oil without clogging pores"
+    ],
+    "potential_concerns": [
+      "Contains menthol which can be irritating to sensitive skin[reference:6]",
+      "Contains SLES, which may be drying for some skin types[reference:7]",
+      "Fragrance may cause sensitivity in reactive skin",
+      "Bursting beads may aggravate active acne or irritated skin if used aggressively[reference:8]"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation or rash develops",
+      "Use a gentle, non-exfoliating cleanser at night if skin feels dry or tight",
+      "Best suited for normal to oily, resilient skin types"
+    ]
+  },
+
+  "manufacturer": "JNTL Consumer Health (India) Pvt. Ltd. (Manufactured by Johnson & Johnson Pvt. Ltd.)",
+  "country_of_origin": "India",
+
+  "source": {
+    "type": "product_label_image + retailer listings (1mg, Truemeds, Nykaa) + ingredient safety databases",
+    "verified": true
+  }
+}

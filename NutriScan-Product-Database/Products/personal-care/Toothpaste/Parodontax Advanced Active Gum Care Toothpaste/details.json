@@ -1,0 +1,159 @@
+{
+  "product_name": "Parodontax Advanced Active Gum Care Toothpaste",
+  "brand": "Parodontax",
+  "variant": "Advanced Active Gum Care",
+  "category": "Personal Care",
+  "subcategory": "Oral Care",
+  "description": "A daily fluoride toothpaste scientifically proven to improve gum health from week 1. Formulated with Advanced Mineral Salt Technology to actively help repair bleeding, swollen, and inflamed gums.",
+  "net_content": "75 g",
+  "pack_type": "Laminated tube in carton box",
+  "barcode": "8901571010677",
+
+  "ingredients": [
+    {
+      "name": "Sodium Bicarbonate",
+      "purpose": "Active ingredient / Mild abrasive",
+      "concern_level": "low",
+      "notes": "Key active that helps remove plaque and neutralize acids"
+    },
+    {
+      "name": "Aqua",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Water base for the formulation"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant",
+      "concern_level": "low",
+      "notes": "Helps retain moisture in the paste"
+    },
+    {
+      "name": "Sodium Lauryl Sulfate",
+      "purpose": "Surfactant / Foaming agent",
+      "concern_level": "moderate",
+      "notes": "Creates foam for cleaning; may cause irritation in individuals with sensitive oral mucosa or mouth ulcers"
+    },
+    {
+      "name": "Aroma",
+      "purpose": "Flavoring agent",
+      "concern_level": "low",
+      "notes": "Provides the minty flavor and fresh sensation"
+    },
+    {
+      "name": "Xanthan Gum",
+      "purpose": "Thickener / Stabilizer",
+      "concern_level": "low",
+      "notes": "Controls viscosity and prevents separation"
+    },
+    {
+      "name": "Cocamidopropyl Betaine",
+      "purpose": "Secondary surfactant / Foam booster",
+      "concern_level": "low",
+      "notes": "Milder co-surfactant that enhances foam quality"
+    },
+    {
+      "name": "Sodium Saccharin",
+      "purpose": "Artificial sweetener",
+      "concern_level": "low",
+      "notes": "Provides sweetness without calories"
+    },
+    {
+      "name": "Sodium Fluoride",
+      "purpose": "Anti-cavity agent",
+      "concern_level": "low",
+      "notes": "Provides 927 ppm of fluoride to strengthen enamel and prevent cavities"
+    },
+    {
+      "name": "Steviol Glycosides",
+      "purpose": "Natural sweetener",
+      "concern_level": "low",
+      "notes": "Derived from stevia leaves, provides sweetness"
+    },
+    {
+      "name": "CI 77491",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Iron oxide, provides the red color of the paste"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Toothpaste",
+    "intended_use": "Daily brushing to improve gum health and maintain oral hygiene",
+    "suitable_for": ["Adults", "People with bleeding, swollen, or inflamed gums"],
+    "key_features": [
+      "Scientifically proven to improve gum health from week 1",
+      "Actively helps repair bleeding, swollen & inflamed gums",
+      "Contains Advanced Mineral Salt Technology (Sodium Bicarbonate)",
+      "Removes 4x more plaque",
+      "2.5 times fewer bleeding sites vs. non-sodium bicarbonate pastes",
+      "Contains fluoride (927 ppm) for cavity protection"
+    ],
+    "fragrance": "Mint",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "fluoride_content": "Approximately 927 ppm (as per label)",
+      "key_actives": ["Sodium Bicarbonate", "Sodium Fluoride"],
+      "technology": "Advanced Mineral Salt Technology"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Sodium Lauryl Sulfate (may cause irritation in individuals with sensitive gums or mouth ulcers)"
+    ],
+    "key_concerns": [
+      "Do not swallow",
+      "Not suitable for children under 12 years unless advised by a dentist",
+      "If irritation occurs, discontinue use",
+      "Keep out of reach of children"
+    ],
+    "usage_warnings": [
+      "Always follow the label. Brush twice a day and not more than three times, minimise swallowing and spit out.",
+      "Keep out of reach of children.",
+      "Not suitable for children under 12 years unless advised by dentist.",
+      "Consult a dentist in case symptoms persist.",
+      "If irritation occurs discontinue use."
+    ],
+    "usage_instructions": "Brush twice a day (morning and evening) for at least two minutes. Minimise swallowing and spit out after brushing. Do not swallow.",
+    "storage_instructions": "Store in a cool, dry place. Do not accept if carton glued ends are torn or open.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of water. If irritation occurs, seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "If swallowed in large amounts, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_gum_health",
+    "positive_aspects": [
+      "Clinically proven to improve gum health from week 1",
+      "Contains sodium bicarbonate, an effective active for plaque removal and gum repair",
+      "Provides fluoride protection (927 ppm)",
+      "Dentist recommended brand"
+    ],
+    "potential_concerns": [
+      "Contains sodium lauryl sulfate (SLS), which may cause irritation in some users with sensitive gums or mouth ulcers"
+    ],
+    "recommendations": [
+      "Use as part of a twice-daily brushing routine",
+      "Do not use if you have a known allergy to any ingredient",
+      "Consult a dentist if gum problems persist or worsen"
+    ]
+  },
+
+  "manufacturer": "Global Health Care Products (Manufactured for Haleon)",
+  "country_of_origin": "India",
+
+  "source": {
+    "type": "product_label_image + official Parodontax/Haleon page + retailer listings",
+    "verified": true
+  }
+}

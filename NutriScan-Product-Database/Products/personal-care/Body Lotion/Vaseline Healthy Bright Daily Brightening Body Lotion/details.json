@@ -1,0 +1,323 @@
+{
+  "product_name": "Vaseline Healthy Bright Daily Brightening Body Lotion",
+  "brand": "Vaseline",
+  "variant": "Daily Brightening",
+  "category": "Personal Care",
+  "subcategory": "Bath & Body",
+  "description": "A daily brightening body lotion formulated with Vitamin B3 and triple sunscreens. It helps heal dry, damaged skin, inhibits melanin transfer to brighten the skin tone, and provides protection against UVA/UVB rays for naturally glowing skin.",
+  "net_content": "200 ml (198 g)",
+  "pack_type": "Plastic bottle",
+  "barcode": "8941102460366",
+
+  "ingredients": [
+    {
+      "name": "Water (Aqua)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base for the formulation"
+    },
+    {
+      "name": "Isopropyl Myristate",
+      "purpose": "Emollient / Texture enhancer",
+      "concern_level": "low",
+      "notes": "Helps soften the skin and improves the spreadability of the lotion"
+    },
+    {
+      "name": "Stearic Acid",
+      "purpose": "Emulsifier / Thickener",
+      "concern_level": "low",
+      "notes": "A fatty acid that helps give the lotion its consistency"
+    },
+    {
+      "name": "Mineral Oil",
+      "purpose": "Emollient / Moisturizer",
+      "concern_level": "low",
+      "notes": "Forms a protective barrier on the skin to prevent moisture loss"
+    },
+    {
+      "name": "Glyceryl Stearate",
+      "purpose": "Emulsifier / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Helps soften the skin and improves the texture of the lotion"
+    },
+    {
+      "name": "Ethylhexyl Methoxycinnamate",
+      "purpose": "UV filter (Sunscreen)",
+      "concern_level": "low",
+      "notes": "Part of the triple sunscreen system; protects skin from UVB rays"
+    },
+    {
+      "name": "Niacinamide (Vitamin B3)",
+      "purpose": "Key active / Skin brightening",
+      "concern_level": "low",
+      "notes": "Inhibits melanin transfer and production, helping to brighten skin tone and reduce dullness"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the skin, helping to keep it hydrated and soft"
+    },
+    {
+      "name": "Triethanolamine",
+      "purpose": "pH adjuster / Emulsifier",
+      "concern_level": "low",
+      "notes": "Used in small amounts to balance the pH of the formulation"
+    },
+    {
+      "name": "Phenoxyethanol",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth and extends shelf life"
+    },
+    {
+      "name": "Dimethicone",
+      "purpose": "Silicone / Skin protectant",
+      "concern_level": "low",
+      "notes": "Provides a smooth, silky feel and helps lock in moisture without a greasy afterfeel"
+    },
+    {
+      "name": "Butyl Methoxydibenzoylmethane",
+      "purpose": "UV filter (Sunscreen)",
+      "concern_level": "low",
+      "notes": "Part of the triple sunscreen system; protects skin from UVA rays"
+    },
+    {
+      "name": "Carbomer",
+      "purpose": "Thickening agent",
+      "concern_level": "low",
+      "notes": "Helps give the lotion its smooth gel-like consistency"
+    },
+    {
+      "name": "Petrolatum (Vaseline Jelly)",
+      "purpose": "Emollient / Skin protectant",
+      "concern_level": "low",
+      "notes": "Locks in moisture and helps heal dry skin"
+    },
+    {
+      "name": "Cetyl Alcohol",
+      "purpose": "Emollient / Emulsifier",
+      "concern_level": "low",
+      "notes": "A fatty alcohol that softens the skin and helps stabilize the lotion"
+    },
+    {
+      "name": "Methylparaben",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth; generally safe at cosmetic concentrations"
+    },
+    {
+      "name": "Sodium PCA",
+      "purpose": "Humectant / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Helps maintain skin hydration"
+    },
+    {
+      "name": "Glutamic Acid",
+      "purpose": "Skin conditioning / pH buffer",
+      "concern_level": "low",
+      "notes": "An amino acid that helps maintain skin's natural moisture factor"
+    },
+    {
+      "name": "Titanium Dioxide (and) Aluminum Hydroxide (and) Hydrated Silica (and) Alginic Acid",
+      "purpose": "Opacifying agent / UV filter / Texture enhancer",
+      "concern_level": "low",
+      "notes": "Provides a white appearance and aids in sun protection"
+    },
+    {
+      "name": "Yogurt Powder",
+      "purpose": "Skin conditioning",
+      "concern_level": "low",
+      "notes": "May provide mild exfoliating and brightening benefits"
+    },
+    {
+      "name": "Propylparaben",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth; generally safe at cosmetic concentrations"
+    },
+    {
+      "name": "Disodium EDTA",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Maintains product stability by binding metal ions"
+    },
+    {
+      "name": "Sodium Hydroxide",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Balances the pH of the formulation"
+    },
+    {
+      "name": "Soybean (Glycine Soja) Sterol",
+      "purpose": "Skin conditioning / Emollient",
+      "concern_level": "low",
+      "notes": "Plant-derived sterol that helps moisturize and soothe the skin"
+    },
+    {
+      "name": "Perfume (Fragrance)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Alpha-Isomethyl Ionone",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Benzyl Salicylate",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Butylphenylmethylpropional (Lilial)",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Citronellol",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Geraniol",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Hexyl Cinnamal",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Hydroxyisohexyl 3-Cyclohexene Carboxaldehyde (HICC)",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Hydroxycitronellal",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Limonene",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    },
+    {
+      "name": "Linalool",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity in some individuals"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Body Lotion",
+    "intended_use": "Daily moisturization and brightening of dull, dry skin",
+    "suitable_for": ["Dry Skin", "Dull Skin", "All Skin Types", "Men & Women"],
+    "key_features": [
+      "Enriched with Vitamin B3 (Niacinamide) to inhibit melanin transfer and brighten skin tone",
+      "Contains micro-droplets of Vaseline Jelly to lock in moisture and heal dry skin",
+      "Triple sunscreen system helps protect skin from UVA and UVB sun damage",
+      "Provides fast-absorbing, non-greasy hydration",
+      "Helps restore naturally glowing skin in 2 weeks",
+      "Paraben-free formula",
+      "Dermatologist tested",
+      "Suitable for all skin types"
+    ],
+    "fragrance": "Classic light floral scent",
+    "is_fragrance_free": false,
+    "sulfate_free": true,
+    "paraben_free": true,
+    "additional_properties": {
+      "ph_level": "5-8",
+      "key_actives": ["Niacinamide", "Petrolatum", "Ethylhexyl Methoxycinnamate", "Butyl Methoxydibenzoylmethane"],
+      "spf": "SPF 20 (approximate, as per retailer listings)",
+      "technology": "Triple Sunscreens + Vaseline Jelly Micro-droplets"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [
+      "Fragrance (Parfum)",
+      "Alpha-Isomethyl Ionone",
+      "Benzyl Salicylate",
+      "Butylphenylmethylpropional",
+      "Citronellol",
+      "Geraniol",
+      "Hexyl Cinnamal",
+      "Hydroxyisohexyl 3-Cyclohexene Carboxaldehyde",
+      "Hydroxycitronellal",
+      "Limonene",
+      "Linalool"
+    ],
+    "potential_irritants": [
+      "Fragrance (Parfum) – may irritate very sensitive skin",
+      "Parabens (Methylparaben, Propylparaben) – some individuals may prefer to avoid"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid direct contact with eyes",
+      "Keep out of reach of children",
+      "Discontinue if irritation or rash develops"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. In case of contact, rinse thoroughly with water.",
+      "Discontinue use if irritation or rash occurs.",
+      "Keep out of reach of children.",
+      "Do not swallow.",
+      "Store in a cool, dry place away from direct sunlight and heat."
+    ],
+    "usage_instructions": "Apply Vaseline Healthy Bright all over the body. Use at least twice a day for best results. Massage gently until fully absorbed.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight and heat.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_daily_brightening_and_hydration",
+    "positive_aspects": [
+      "Contains Niacinamide (Vitamin B3) which is effective for brightening skin tone and reducing dullness",
+      "Includes triple sunscreens for protection against UVA and UVB rays",
+      "Enriched with Vaseline Jelly micro-droplets for deep moisturization",
+      "Fast-absorbing and non-greasy formula suitable for daily use",
+      "Dermatologically tested and suitable for all skin types"
+    ],
+    "potential_concerns": [
+      "Contains fragrance and multiple fragrance allergens which may irritate very sensitive skin",
+      "Contains parabens (methylparaben, propylparaben) – although generally safe, some users may prefer to avoid them"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation or rash develops",
+      "Use twice daily for best results"
+    ]
+  },
+
+  "manufacturer": "Unilever Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + official Vaseline page + retailer listings (1mg, Flipkart, Daraz) + ingredient safety databases",
+    "verified": true
+  }
+}

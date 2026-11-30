@@ -1,0 +1,20 @@
+{
+  "product_name": "Fast choice Salted Biscuit",
+  "brand": "Olympic",
+  "category": "Bakery",
+  "net_weight": "180g",
+  "barcode": "0745114130686",
+  "halal_status": "halal",
+  "child_suitability": "not_suitable",
+  "ingredients": "Wheat Flour, Sugar, Invert Sugar, Corn Starch, Fortified Palm Olein, Liquid Glucose, Skimmed Milk Powder, Eggs, Soya Lecithin (E-322), Malt Extract, Black Cumin, Yeast, Iodized Salt, Antioxidant (E-319), Leavening Agents [Sodium Bicarbonate: E-500(ii) & Ammonium Bicarbonate: E-503(ii)], Acidity Regulator (E-450), Dough Conditioner (E-223) and Permitted Artificial Flavour.",
+  "nutrition_per_100g": {
+    "total_fat_g": 20,
+    "saturated_fat_g": 12,
+    "trans_fat_g": "0",
+    "cholesterol_mg": 2,
+    "sodium_mg": 500,
+    "total_carbohydrate_g": 66,
+    "total_sugar_g": 10,
+    "protein_g": 8
+  }
+}

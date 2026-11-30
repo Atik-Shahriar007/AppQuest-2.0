@@ -1,0 +1,163 @@
+{
+  "product_name": "Pepsodent Sensitive Expert Professional Toothpaste",
+  "brand": "Pepsodent",
+  "variant": "Sensitive Expert Professional",
+  "category": "Personal Care",
+  "subcategory": "Oral Care",
+  "description": "A professionally inspired daily toothpaste formulated for sensitive teeth, providing relief from sensitivity in 30 seconds while strengthening enamel, fighting cavities, and promoting overall oral health.",
+  "net_content": "70 g",
+  "pack_type": "Laminated tube in carton box",
+  "barcode": "8941102462582",
+
+  "ingredients": [
+    {
+      "name": "Sorbitol",
+      "purpose": "Humectant / Sweetener",
+      "concern_level": "low",
+      "notes": "Helps retain moisture and provides a sweet taste without sugar"
+    },
+    {
+      "name": "Water (Aqua)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base for the formulation"
+    },
+    {
+      "name": "Hydrated Silica",
+      "purpose": "Abrasive / Cleaning agent",
+      "concern_level": "low",
+      "notes": "Gently removes plaque and surface stains"
+    },
+    {
+      "name": "Trisodium Phosphate",
+      "purpose": "pH adjuster / Buffering agent",
+      "concern_level": "low",
+      "notes": "Helps maintain a stable pH and supports stain removal"
+    },
+    {
+      "name": "PEG-32",
+      "purpose": "Solubilizer / Binder",
+      "concern_level": "low",
+      "notes": "Helps dissolve ingredients and maintain texture"
+    },
+    {
+      "name": "Zinc Sulfate Trihydrate",
+      "purpose": "Antibacterial / Gum health agent",
+      "concern_level": "low",
+      "notes": "Helps fight bacteria that cause plaque and gum problems"
+    },
+    {
+      "name": "Calcium Hydroxyapatite",
+      "purpose": "Enamel remineralizing agent",
+      "concern_level": "low",
+      "notes": "A mineral that helps repair and strengthen tooth enamel, reducing sensitivity"
+    },
+    {
+      "name": "Sodium Lauryl Sulfate",
+      "purpose": "Surfactant / Foaming agent",
+      "concern_level": "moderate",
+      "notes": "Creates foam for cleaning; may cause irritation in individuals with sensitive oral mucosa or mouth ulcers"
+    },
+    {
+      "name": "Flavor",
+      "purpose": "Flavoring agent",
+      "concern_level": "low",
+      "notes": "Provides a fresh, minty taste"
+    },
+    {
+      "name": "Sodium Monofluorophosphate",
+      "purpose": "Anti-cavity agent (Fluoride source)",
+      "concern_level": "low",
+      "notes": "Provides up to 1000 ppm fluoride to strengthen enamel and prevent cavities"
+    },
+    {
+      "name": "Cellulose Gum",
+      "purpose": "Thickener / Stabilizer",
+      "concern_level": "low",
+      "notes": "Controls viscosity and prevents separation"
+    },
+    {
+      "name": "CI 77891",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Titanium dioxide, provides the white color of the paste"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Toothpaste",
+    "intended_use": "Daily brushing to relieve tooth sensitivity and maintain oral hygiene",
+    "suitable_for": ["Sensitive teeth", "Adults and children 12 years and older"],
+    "key_features": [
+      "Relieves sensitivity in 30 seconds",
+      "Contains Hydroxyapatite (HAP) minerals to repair and strengthen enamel",
+      "Enriched with Zinc Sulfate to fight bacteria and support gum health",
+      "Contains fluoride (up to 1000 ppm) for cavity protection",
+      "Provides fresh breath and a clean mouth feel"
+    ],
+    "fragrance": "Mint / Fresh",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "fluoride_content": "Maximum 1000 ppm (as per label)",
+      "key_actives": ["Calcium Hydroxyapatite", "Zinc Sulfate Trihydrate", "Sodium Monofluorophosphate"],
+      "technology": "HAP Mineral + Zinc"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Sodium Lauryl Sulfate (may cause irritation in individuals with sensitive gums or mouth ulcers)"
+    ],
+    "key_concerns": [
+      "Not for use by children under 12 years of age unless advised by a dentist",
+      "Do not swallow",
+      "If irritation occurs, discontinue use"
+    ],
+    "usage_warnings": [
+      "Keep out of reach of children.",
+      "Do not swallow. Spit out after brushing.",
+      "Not for use by children under 12 years of age.",
+      "If symptoms persist, consult a dentist."
+    ],
+    "usage_instructions": "Brush twice a day (morning and evening) for at least two minutes. Minimise swallowing and spit out after brushing. Use as directed on the label.",
+    "storage_instructions": "Store in a cool, dry place. Do not use if the carton seal is broken.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of water. If irritation occurs, seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "If swallowed in large amounts, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_daily_sensitivity_protection",
+    "positive_aspects": [
+      "Provides rapid relief from tooth sensitivity (in 30 seconds)",
+      "Contains Hydroxyapatite, a mineral that actively repairs and remineralizes enamel",
+      "Zinc Sulfate helps control bacteria and supports gum health",
+      "Fluoride content (up to 1000 ppm) protects against cavities",
+      "Recommended by dentists"
+    ],
+    "potential_concerns": [
+      "Contains sodium lauryl sulfate (SLS), which may cause irritation in some users with sensitive gums or mouth ulcers"
+    ],
+    "recommendations": [
+      "Use as part of a twice-daily brushing routine",
+      "Do not use if you have a known allergy to any ingredient",
+      "Consult a dentist if sensitivity persists or worsens"
+    ]
+  },
+
+  "manufacturer": "Unilever Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + official Pepsodent page + retailer listings",
+    "verified": true
+  }
+}

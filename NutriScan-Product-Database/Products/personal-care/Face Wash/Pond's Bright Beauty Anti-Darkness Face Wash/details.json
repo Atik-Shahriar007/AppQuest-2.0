@@ -1,0 +1,246 @@
+{
+  "product_name": "Pond's Bright Beauty Anti-Darkness Face Wash",
+  "brand": "Pond's",
+  "variant": "Bright Beauty (Niacinamide)",
+  "category": "Personal Care",
+  "subcategory": "Skin Care",
+  "description": "A daily gel face wash formulated with Niacinamide (Vitamin B3) that deeply cleanses pores, removes dullness, and reduces dark spots. It helps reveal a spotless, glowing complexion by washing away dead skin cells and impurities while being gentle enough for daily use.",
+  "net_content": "100 g",
+  "pack_type": "Plastic tube",
+  "barcode": "8941102462339",
+
+  "ingredients": [
+    {
+      "name": "Myristic Acid",
+      "purpose": "Surfactant / Cleansing agent",
+      "concern_level": "low",
+      "notes": "A fatty acid that helps create a rich lather and effectively cleanse the skin[reference:0]"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the skin, helping to prevent dryness after cleansing[reference:1]"
+    },
+    {
+      "name": "Water (Aqua)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base for the formulation"
+    },
+    {
+      "name": "Propylene Glycol",
+      "purpose": "Humectant / Solvent",
+      "concern_level": "low",
+      "notes": "Helps maintain moisture and texture"
+    },
+    {
+      "name": "Potassium Hydroxide",
+      "purpose": "pH adjuster / Saponifying agent",
+      "concern_level": "low",
+      "notes": "Used in soap-making to create the cleansing base; neutralized in the final product"
+    },
+    {
+      "name": "Stearic Acid",
+      "purpose": "Emulsifier / Thickener",
+      "concern_level": "low",
+      "notes": "Helps give the face wash its creamy texture"
+    },
+    {
+      "name": "Lauric Acid",
+      "purpose": "Surfactant / Cleansing agent",
+      "concern_level": "low",
+      "notes": "A fatty acid that contributes to cleansing and foaming"
+    },
+    {
+      "name": "Glycol Distearate",
+      "purpose": "Pearlescent / Opacifying agent",
+      "concern_level": "low",
+      "notes": "Gives the product a pearly appearance"
+    },
+    {
+      "name": "Decyl Glucoside",
+      "purpose": "Mild surfactant",
+      "concern_level": "low",
+      "notes": "A gentle, plant-derived cleanser suitable for sensitive skin"
+    },
+    {
+      "name": "Palmitic Acid",
+      "purpose": "Emulsifier / Skin conditioning",
+      "concern_level": "low",
+      "notes": "A fatty acid that helps soften the skin"
+    },
+    {
+      "name": "Hydroxystearic Acid",
+      "purpose": "Skin conditioning / Emollient",
+      "concern_level": "low",
+      "notes": "Helps improve the feel of the skin"
+    },
+    {
+      "name": "Glyceryl Stearate",
+      "purpose": "Emulsifier / Skin conditioning",
+      "concern_level": "low",
+      "notes": "Helps soften the skin and improves texture"
+    },
+    {
+      "name": "Sodium Hyaluronate",
+      "purpose": "Humectant / Skin conditioning",
+      "concern_level": "low",
+      "notes": "A form of hyaluronic acid that helps retain moisture[reference:2]"
+    },
+    {
+      "name": "Niacinamide (Vitamin B3)",
+      "purpose": "Key active / Skin brightening",
+      "concern_level": "low",
+      "notes": "Helps lighten dark spots, improve skin tone, and strengthen the skin barrier[reference:3]"
+    },
+    {
+      "name": "Disodium EDTA",
+      "purpose": "Chelating agent",
+      "concern_level": "low",
+      "notes": "Maintains product stability by binding metal ions"
+    },
+    {
+      "name": "Polyquaternium-7",
+      "purpose": "Conditioning agent / Film former",
+      "concern_level": "low",
+      "notes": "Helps improve the feel of the skin after rinsing"
+    },
+    {
+      "name": "Sodium Benzoate",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth"
+    },
+    {
+      "name": "Fragrance (Parfum)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides the product's scent; potential allergen for very sensitive skin"
+    },
+    {
+      "name": "Benzyl Alcohol",
+      "purpose": "Preservative / Fragrance component",
+      "concern_level": "low",
+      "notes": "Fragrance allergen and preservative"
+    },
+    {
+      "name": "Benzyl Salicylate",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity"
+    },
+    {
+      "name": "Citronellol",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity"
+    },
+    {
+      "name": "Hexyl Cinnamal",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity"
+    },
+    {
+      "name": "Limonene",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity"
+    },
+    {
+      "name": "Linalool",
+      "purpose": "Fragrance allergen",
+      "concern_level": "low",
+      "notes": "Component of fragrance; may cause sensitivity"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Face Wash",
+    "intended_use": "Daily facial cleansing to remove impurities, dead skin cells, and reduce dark spots",
+    "suitable_for": ["All skin types", "Dull skin", "Skin with dark spots"],
+    "key_features": [
+      "Infused with Niacinamide (Vitamin B3+) for brightening",
+      "Helps reduce dark spots and dullness",
+      "Removes dead skin cells and impurities",
+      "Clinically proven to give brightness from the first wash[reference:4]",
+      "Contains no added color or alcohol[reference:5]",
+      "Gel formula for deep cleansing[reference:6]",
+      "Dermatologically tested"
+    ],
+    "fragrance": "Light floral scent",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "ph_level": "8-10 (as per label)",
+      "key_actives": ["Niacinamide", "Sodium Hyaluronate"]
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [
+      "Fragrance (Parfum)",
+      "Benzyl Alcohol",
+      "Benzyl Salicylate",
+      "Citronellol",
+      "Hexyl Cinnamal",
+      "Limonene",
+      "Linalool"
+    ],
+    "potential_irritants": [
+      "Fragrance (Parfum) – may irritate very sensitive skin"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid direct contact with eyes",
+      "Keep out of reach of children",
+      "Discontinue if irritation or rash develops"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "Store in a cool, dry place away from direct sunlight."
+    ],
+    "usage_instructions": "Wet your face, squeeze a small amount onto your palm, and lather. Gently massage onto your face and neck in circular motions. Rinse thoroughly with water and pat dry. Use twice daily for best results.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight and heat.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Rinse with plenty of water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Not edible. If swallowed, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_daily_brightening",
+    "positive_aspects": [
+      "Contains Niacinamide, a clinically proven brightening ingredient[reference:7]",
+      "Helps reduce dark spots and dullness",
+      "Gel formula provides deep cleansing",
+      "Contains hydrating ingredients like Glycerin and Sodium Hyaluronate",
+      "Suitable for all skin types"
+    ],
+    "potential_concerns": [
+      "Contains fragrance and fragrance allergens which may irritate very sensitive skin"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Avoid contact with eyes",
+      "Discontinue use if irritation or rash develops",
+      "Use twice daily for best results"
+    ]
+  },
+
+  "manufacturer": "Unilever Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + retailer listings (Daraz, Rokomari) + ingredient analysis",
+    "verified": true
+  }
+}

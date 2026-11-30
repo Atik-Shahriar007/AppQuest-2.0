@@ -1,0 +1,241 @@
+{
+  "product_name": "Clear Complete Active Care Anti-Dandruff Shampoo",
+  "brand": "Clear",
+  "variant": "Complete Active Care",
+  "category": "Personal Care",
+  "subcategory": "Hair Care",
+  "description": "Anti-dandruff shampoo formulated with NUTRIUM 10, a blend of nutrients, vitamins & minerals that nourishes the scalp and provides up to 100% dandruff removal.",
+  "net_content": "170 ml",
+  "pack_type": "Plastic bottle",
+  "barcode": "8941102462155",
+
+  "ingredients": [
+    {
+      "name": "Water (Aqua)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base of the formulation"
+    },
+    {
+      "name": "Sodium Laureth Sulfate",
+      "purpose": "Primary surfactant / Cleansing agent",
+      "concern_level": "moderate",
+      "notes": "Can be drying to sensitive scalps with frequent use"
+    },
+    {
+      "name": "Dimethicone and Laureth-4 and Laureth-23 and Poloxamer 407",
+      "purpose": "Silicone blend for conditioning and smoothness",
+      "concern_level": "low",
+      "notes": "Provides softness and manageability"
+    },
+    {
+      "name": "Cocamidopropyl Betaine",
+      "purpose": "Secondary surfactant / Foam booster",
+      "concern_level": "low",
+      "notes": "Milder co-surfactant derived from coconut oil"
+    },
+    {
+      "name": "Zinc Pyrithione",
+      "purpose": "Anti-dandruff agent (antibacterial, antifungal, antimicrobial)",
+      "concern_level": "moderate",
+      "notes": "Active ingredient effective against Malassezia; regulated concentration in cosmetics"
+    },
+    {
+      "name": "Propylene Glycol",
+      "purpose": "Humectant / Solvent",
+      "concern_level": "low",
+      "notes": "Helps maintain moisture and texture"
+    },
+    {
+      "name": "Perfume (Parfum)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "May trigger sensitivity in very reactive scalps"
+    },
+    {
+      "name": "Carbomer",
+      "purpose": "Thickening agent",
+      "concern_level": "low",
+      "notes": "Controls viscosity"
+    },
+    {
+      "name": "Climbazole",
+      "purpose": "Anti-dandruff agent",
+      "concern_level": "moderate",
+      "notes": "Antifungal that targets dandruff-causing yeast"
+    },
+    {
+      "name": "Sodium Chloride",
+      "purpose": "Viscosity controller",
+      "concern_level": "low",
+      "notes": "Common salt, adjusts thickness"
+    },
+    {
+      "name": "Phenoxyethanol",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Standard cosmetic preservative"
+    },
+    {
+      "name": "Sodium Hydroxide",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Used in small amounts to balance pH"
+    },
+    {
+      "name": "Sodium Salicylate",
+      "purpose": "Preservative / Exfoliant",
+      "concern_level": "low",
+      "notes": "Helps remove dead skin cells"
+    },
+    {
+      "name": "Guar Hydroxypropyltrimonium Chloride",
+      "purpose": "Conditioning agent",
+      "concern_level": "low",
+      "notes": "Improves wet combing and softness"
+    },
+    {
+      "name": "Zinc Sulfate",
+      "purpose": "Anti-dandruff booster / Astringent",
+      "concern_level": "low",
+      "notes": "Supports scalp health"
+    },
+    {
+      "name": "Citric Acid",
+      "purpose": "pH adjuster",
+      "concern_level": "low",
+      "notes": "Balances formula pH"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant / Moisturizer",
+      "concern_level": "low",
+      "notes": "Attracts moisture to the scalp and hair"
+    },
+    {
+      "name": "PEG-45M",
+      "purpose": "Thickener / Stabilizer",
+      "concern_level": "low",
+      "notes": "Improves texture and stability"
+    },
+    {
+      "name": "PPG-9",
+      "purpose": "Emollient / Solvent",
+      "concern_level": "low",
+      "notes": "Helps dissolve and spread ingredients"
+    },
+    {
+      "name": "Helianthus Annuus (Sunflower) Seed Oil",
+      "purpose": "Emollient / Conditioning",
+      "concern_level": "low",
+      "notes": "Natural oil rich in fatty acids, nourishes hair"
+    },
+    {
+      "name": "Lysine Monohydrochloride",
+      "purpose": "Amino acid / Conditioning",
+      "concern_level": "low",
+      "notes": "Strengthens hair structure"
+    },
+    {
+      "name": "Panthenol",
+      "purpose": "Provitamin B5 / Moisturizer",
+      "concern_level": "low",
+      "notes": "Improves hair elasticity and shine"
+    },
+    {
+      "name": "Tocopheryl Acetate",
+      "purpose": "Vitamin E / Antioxidant",
+      "concern_level": "low",
+      "notes": "Protects scalp from oxidative stress"
+    },
+    {
+      "name": "Pyridoxine Hydrochloride",
+      "purpose": "Vitamin B6 / Scalp conditioner",
+      "concern_level": "low",
+      "notes": "Supports scalp health"
+    },
+    {
+      "name": "Sodium Ascorbyl Phosphate",
+      "purpose": "Vitamin C derivative / Antioxidant",
+      "concern_level": "low",
+      "notes": "Stabilized vitamin C for scalp care"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Anti-dandruff shampoo",
+    "intended_use": "Cleansing and treating dandruff on the scalp and hair",
+    "suitable_for": ["All hair types", "Dandruff-prone scalp", "Dry scalp"],
+    "key_features": [
+      "Up to 100% dandruff removal",
+      "10X moisturizer",
+      "NUTRIUM 10 technology with vitamins and minerals",
+      "Triple anti-dandruff technology",
+      "pH-balanced (pH 4-9)"
+    ],
+    "fragrance": "Fresh, clean scent",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "ph_level": "4-9",
+      "technology": "NUTRIUM 10",
+      "anti_dandruff_active": "Zinc Pyrithione, Climbazole"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Sodium Laureth Sulfate (may irritate very sensitive scalps)",
+      "Fragrance (Parfum)"
+    ],
+    "key_concerns": [
+      "Avoid contact with eyes; if contact occurs, rinse thoroughly with water",
+      "For external use only",
+      "Discontinue if irritation develops"
+    ],
+    "usage_warnings": [
+      "Avoid contact with eyes. If eye contact occurs, rinse immediately with plenty of water.",
+      "Keep out of reach of children.",
+      "Do not swallow."
+    ],
+    "usage_instructions": "Apply to wet hair and scalp. Massage gently to create a rich lather. Rinse thoroughly with water. Repeat if desired. For best results, use daily.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of soap and water. If irritation occurs, seek medical advice.",
+      "inhalation": "Move to fresh air. If symptoms persist, seek medical advice.",
+      "ingestion": "Do not induce vomiting. Rinse mouth with water. Seek medical advice immediately."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_dandruff_control",
+    "positive_aspects": [
+      "Contains proven anti-dandruff actives (Zinc Pyrithione, Climbazole)",
+      "Enriched with vitamins and amino acids for scalp nourishment",
+      "pH-balanced formula suitable for regular use",
+      "Provides moisturization to counter dryness"
+    ],
+    "potential_concerns": [
+      "Contains sulfates (SLES) which may be drying for very sensitive or damaged hair",
+      "Fragrance may irritate extremely reactive scalps"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have sensitive skin",
+      "Follow with a conditioner to maintain hair softness",
+      "Use as directed; overuse of anti-dandruff agents may lead to scalp dryness"
+    ]
+  },
+
+  "manufacturer": "Unilever Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + official brand website + retailer listing",
+    "verified": true
+  }
+}

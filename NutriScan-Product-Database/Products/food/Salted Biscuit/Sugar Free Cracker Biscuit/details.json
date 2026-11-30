@@ -1,0 +1,20 @@
+{
+  "product_name": "Sugar Free Cracker Biscuit",
+  "brand": "Bisk Club",
+  "category": "Bakery",
+  "net_weight": "200g",
+  "barcode": "8411651170117",
+  "halal_status": "not_specified",
+  "child_suitability": "suitable_with_caution",
+  "ingredients": "Wheat Flour, Palm Oil, Salt, Leavening Agents: Sodium Bicarbonate (E-500), Ammonium Bicarbonate (E-503), Milk Powder, Corn Starch, Yeast, Biscuit Improver, SMBS, Whey Powder, Soya Lecithin, Egg, RBD Coconut Oil, Embanox and Contains Added Flavor (Cheese & Butter).",
+  "nutrition_per_100g": {
+    "total_fat_g": 20,
+    "saturated_fat_g": 0,
+    "trans_fat_g": "0",
+    "cholesterol_mg": 5,
+    "sodium_mg": 380,
+    "total_carbohydrate_g": 44,
+    "total_sugar_g": 0,
+    "protein_g": 7
+  }
+}

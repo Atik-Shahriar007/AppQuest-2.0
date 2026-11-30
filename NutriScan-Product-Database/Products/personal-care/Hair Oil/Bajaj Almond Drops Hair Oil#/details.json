@@ -1,0 +1,146 @@
+{
+  "product_name": "Bajaj Almond Drops Hair Oil",
+  "brand": "Bajaj",
+  "variant": "6X Vitamin E Nourishment",
+  "category": "Personal Care",
+  "subcategory": "Hair Care",
+  "description": "A lightweight, non-sticky hair oil enriched with the goodness of sweet almond oil and 6X Vitamin E. It deeply nourishes the scalp, strengthens hair roots, helps reduce hair fall due to breakage, and leaves hair soft, shiny, and manageable without a greasy feel.",
+  "net_content": "300 ml",
+  "pack_type": "Plastic bottle with flip-top cap",
+  "barcode": "8906014765169",
+
+  "ingredients": [
+    {
+      "name": "Mineral Oil (Paraffinum Liquidum / LLP)",
+      "purpose": "Emollient / Base oil",
+      "concern_level": "low",
+      "notes": "Light mineral oil that seals in moisture and gives the product its non-sticky, lightweight texture. Cosmetic grade; present at approximately 76.8%."
+    },
+    {
+      "name": "Vegetable Oil including Sweet Almond Oil (Prunus Amygdalus Dulcis Oil)",
+      "purpose": "Nourishing agent / Conditioning",
+      "concern_level": "low",
+      "notes": "Rich in vitamins, minerals, and fatty acids; helps nourish the scalp, strengthen hair, and promote natural shine. Present at approximately 21%."
+    },
+    {
+      "name": "Perfume (Fragrance)",
+      "purpose": "Fragrance",
+      "concern_level": "low",
+      "notes": "Provides a mild, pleasant almond scent; may trigger sensitivity in very reactive scalps."
+    },
+    {
+      "name": "Vitamin E Acetate (Tocopheryl Acetate)",
+      "purpose": "Antioxidant / Hair strengthening",
+      "concern_level": "low",
+      "notes": "The key active for hair fall reduction; protects hair from oxidative damage, boosts shine, and supports overall hair health."
+    },
+    {
+      "name": "TBHQ (Tertiary Butylhydroquinone)",
+      "purpose": "Antioxidant / Preservative",
+      "concern_level": "low",
+      "notes": "Prevents oxidation of the oils, maintaining product stability and extending shelf life."
+    },
+    {
+      "name": "CI 47000 (Yellow 11)",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic yellow dye that gives the oil its characteristic golden hue."
+    },
+    {
+      "name": "CI 26100 (Solvent Red 23)",
+      "purpose": "Colorant",
+      "concern_level": "low",
+      "notes": "Synthetic red dye used in combination to achieve the final product color."
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Hair Oil",
+    "intended_use": "Daily scalp and hair nourishment; hair fall control; improving shine, softness, and manageability",
+    "suitable_for": ["All hair types", "Dry hair", "Frizzy hair", "Normal hair", "Oily hair types (due to non-sticky formulation)"],
+    "key_features": [
+      "Enriched with 6X Vitamin E and Sweet Almond Oil",
+      "Clinically proven to reduce hair fall due to breakage by up to 79%*",
+      "Increases hair shine by up to 50%*",
+      "Light and non-sticky formula",
+      "Nourishes hair from root to tip",
+      "Strengthens hair roots",
+      "Prevents split ends",
+      "Suitable for all hair types and lengths",
+      "100% vegetarian product"
+    ],
+    "fragrance": "Mild and pleasant almond fragrance",
+    "is_fragrance_free": false,
+    "sulfate_free": true,
+    "paraben_free": true,
+    "additional_properties": {
+      "key_actives": ["Vitamin E Acetate", "Sweet Almond Oil"],
+      "clinical_claims": [
+        "2X hair fall reduction vs unoiled hair (basis clinical study conducted in October 2021 in an independent lab)",
+        "Up to 50% more shine (basis instrumental studies in an external lab)"
+      ],
+      "shelf_life": "3 years from manufacturing",
+      "certifications": ["BSTI approved (Bangladesh)"]
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Perfume – may irritate very sensitive scalps",
+      "TBHQ – a synthetic antioxidant; generally well-tolerated but could be a concern for those preferring all-natural formulations"
+    ],
+    "key_concerns": [
+      "For external use only",
+      "Avoid contact with eyes",
+      "Keep out of reach of children",
+      "Discontinue if irritation or rash develops"
+    ],
+    "usage_warnings": [
+      "For external use only.",
+      "Avoid contact with eyes. If contact occurs, rinse thoroughly with water.",
+      "Keep out of reach of children.",
+      "Read the label carefully before use."
+    ],
+    "usage_instructions": "Apply the oil all over your hair and scalp. Gently massage with fingertips to aid absorption. Leave on for at least an hour, or overnight for deep conditioning, before rinsing off with a mild shampoo. Use daily for best results.",
+    "storage_instructions": "Store in a cool, dry place away from direct sunlight. Keep the cap tightly closed to prevent spillage and contamination.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of soap and water. If irritation occurs, discontinue use and seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "Do not induce vomiting. Rinse mouth with water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_hair_fall_and_nourishment",
+    "positive_aspects": [
+      "Contains sweet almond oil and 6X Vitamin E, both known for nourishing hair and reducing breakage",
+      "Clinically backed claims for hair fall reduction and increased shine",
+      "Lightweight and non-sticky texture makes it suitable for daily use across hair types",
+      "Helps prevent split ends and improves overall manageability",
+      "100% vegetarian formulation"
+    ],
+    "potential_concerns": [
+      "Mineral oil is the primary base; some users may prefer oils with a higher concentration of natural plant oils",
+      "Contains synthetic colorants (CI 47000, CI 26100)",
+      "Fragrance and TBHQ may be a concern for those seeking completely natural formulations"
+    ],
+    "recommendations": [
+      "Perform a patch test before first use if you have a sensitive scalp",
+      "Use daily or at least 2–3 times a week for optimal results",
+      "Follow with a gentle shampoo to remove oil residue",
+      "Store away from direct sunlight to maintain product stability"
+    ]
+  },
+
+  "manufacturer": "Bajaj Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + official Bajaj Consumer Care website (bajajconsumercare.com) + retailer listings (Apollo Pharmacy, Rokomari, Noon)",
+    "verified": true
+  }
+}

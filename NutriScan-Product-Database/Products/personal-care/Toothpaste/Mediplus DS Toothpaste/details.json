@@ -1,0 +1,167 @@
+{
+  "product_name": "Mediplus DS Toothpaste",
+  "brand": "Mediplus",
+  "variant": "DS (Dentin Sensitivity) Gentle Whitening",
+  "category": "Personal Care",
+  "subcategory": "Oral Care",
+  "description": "A specialized therapeutic toothpaste formulated for individuals with sensitive teeth, providing rapid relief from dentinal hypersensitivity while protecting against caries and gently whitening teeth.",
+  "net_content": "90 g",
+  "pack_type": "Laminated tube in carton box",
+  "barcode": "859875003049",
+
+  "ingredients": [
+    {
+      "name": "Hydrated Silica",
+      "purpose": "Low-abrasive cleaning agent",
+      "concern_level": "low",
+      "notes": "Gently removes plaque and surface stains without damaging enamel"
+    },
+    {
+      "name": "Sorbitol",
+      "purpose": "Humectant / Sweetener",
+      "concern_level": "low",
+      "notes": "Helps retain moisture and provides a sweet taste without sugar"
+    },
+    {
+      "name": "Glycerin",
+      "purpose": "Humectant",
+      "concern_level": "low",
+      "notes": "Prevents the paste from drying out"
+    },
+    {
+      "name": "Potassium Citrate",
+      "purpose": "Desensitizing agent / pH buffer",
+      "concern_level": "low",
+      "notes": "Helps soothe tooth nerve endings and maintain pH balance"
+    },
+    {
+      "name": "Potassium Nitrate",
+      "purpose": "Primary desensitizing agent",
+      "concern_level": "low",
+      "notes": "Clinically proven to depolarize nerve membranes, blocking pain signals from hot, cold, or acidic stimuli"
+    },
+    {
+      "name": "Sodium Monofluorophosphate",
+      "purpose": "Anti-cavity agent (Fluoride source)",
+      "concern_level": "low",
+      "notes": "Provides up to 1000 ppm fluoride ion to strengthen enamel and prevent cavities"
+    },
+    {
+      "name": "Sodium Chloride",
+      "purpose": "Viscosity controller / Mild abrasive",
+      "concern_level": "low",
+      "notes": "Adjusts thickness and aids cleaning"
+    },
+    {
+      "name": "Sodium Saccharin",
+      "purpose": "Artificial sweetener",
+      "concern_level": "low",
+      "notes": "Provides sweetness without calories"
+    },
+    {
+      "name": "Sodium Benzoate",
+      "purpose": "Preservative",
+      "concern_level": "low",
+      "notes": "Prevents microbial growth"
+    },
+    {
+      "name": "Sodium Lauryl Sulfate",
+      "purpose": "Surfactant / Foaming agent",
+      "concern_level": "moderate",
+      "notes": "Creates foam for cleaning; may cause irritation in individuals with sensitive oral mucosa or mouth ulcers"
+    },
+    {
+      "name": "Flavor",
+      "purpose": "Flavoring agent",
+      "concern_level": "low",
+      "notes": "Provides a long-lasting mint profile for fresh breath"
+    },
+    {
+      "name": "Aqua (Water)",
+      "purpose": "Solvent",
+      "concern_level": "low",
+      "notes": "Base for the formulation"
+    }
+  ],
+
+  "product_information": {
+    "product_type": "Therapeutic Toothpaste",
+    "intended_use": "Daily brushing for relief from tooth sensitivity, cavity protection, and gentle whitening",
+    "suitable_for": ["Sensitive teeth", "Adults and children 12 years and older"],
+    "key_features": [
+      "Proven in practice for sensitive teeth",
+      "Dual-Action Sensitivity Relief (immediate nerve soothing + long-term enamel reinforcement)",
+      "Protection against sensitivity and caries",
+      "Gentle whitening formula",
+      "Helps remove plaque build-up",
+      "Helps maintain healthy gums",
+      "Extra fresh sensation",
+      "Contains 1000 ppm fluoride"
+    ],
+    "fragrance": "Mint",
+    "is_fragrance_free": false,
+    "sulfate_free": false,
+    "paraben_free": true,
+    "additional_properties": {
+      "fluoride_content": "Up to 1000 ppm (as per label)",
+      "key_actives": ["Potassium Nitrate", "Potassium Citrate", "Sodium Monofluorophosphate"],
+      "abrasivity": "Low-abrasive silica (lower RDA profile)"
+    }
+  },
+
+  "safety_information": {
+    "hazard_level": "low",
+    "hazard_scale": "internal_low_moderate_high",
+    "allergens": [],
+    "potential_irritants": [
+      "Sodium Lauryl Sulfate (may cause irritation in individuals with sensitive gums or mouth ulcers)"
+    ],
+    "key_concerns": [
+      "Do not swallow",
+      "Keep out of reach of children",
+      "Not for use by children under 12 years of age unless advised by a dentist",
+      "If irritation occurs, discontinue use"
+    ],
+    "usage_warnings": [
+      "Do not swallow. Spit out after brushing.",
+      "Keep out of reach of children.",
+      "Not for use by children under 12 years of age.",
+      "If symptoms persist, consult a dentist."
+    ],
+    "usage_instructions": "Brush twice a day (morning and before bed) for at least two minutes. For targeted relief, apply a small amount directly to the sensitive area with a clean fingertip and massage gently for one minute before regular brushing. Minimise swallowing and spit out after brushing.",
+    "storage_instructions": "Store in a cool, dry place. Do not use if the carton seal is broken.",
+    "first_aid_information": {
+      "eyes": "Rinse cautiously with water for several minutes. If irritation persists, seek medical advice.",
+      "skin": "Wash with plenty of water. If irritation occurs, seek medical advice.",
+      "inhalation": "Not applicable for typical use.",
+      "ingestion": "If swallowed in large amounts, rinse mouth and drink water. Seek medical advice if symptoms occur."
+    }
+  },
+
+  "product_assessment": {
+    "overall_rating": "good_for_sensitive_teeth",
+    "positive_aspects": [
+      "Contains clinically proven desensitizing agents (Potassium Nitrate and Potassium Citrate) for rapid relief",
+      "Fluoride content (up to 1000 ppm) helps prevent cavities and strengthen enamel",
+      "Low-abrasive silica formula is gentle on enamel and dentin",
+      "Provides gentle whitening and plaque control",
+      "Helps maintain healthy gums and fresh breath"
+    ],
+    "potential_concerns": [
+      "Contains sodium lauryl sulfate (SLS), which may cause irritation in some users with sensitive gums or mouth ulcers"
+    ],
+    "recommendations": [
+      "Use as part of a twice-daily brushing routine for at least two minutes",
+      "Do not use if you have a known allergy to any ingredient",
+      "Consult a dentist if sensitivity persists or worsens"
+    ]
+  },
+
+  "manufacturer": "Anfords Bangladesh Limited",
+  "country_of_origin": "Bangladesh",
+
+  "source": {
+    "type": "product_label_image + MedEasy + pharmacyplusbd + retailer listings",
+    "verified": true
+  }
+}
