@@ -45,8 +45,18 @@ services:
         sync: false
       - key: APPLINK_SUBSCRIPTION_QUERY_BASE_URL
         sync: false
-      - key: APPLINK_SMS_SHORTCODE
+      - key: APPLINK_SUBSCRIPTION_CHARGING_INFO_URL
         sync: false
+      - key: APPLINK_OTP_REQUEST_URL
+        sync: false
+      - key: APPLINK_OTP_VERIFY_URL
+        sync: false
+      - key: APPLINK_CAAS_DEBIT_URL
+        sync: false
+      - key: APPLINK_CAAS_OTP_VERIFY_URL
+        sync: false
+      - key: APPLINK_SMS_SHORTCODE
+        value: "21213"
 
   # The web app, built once and served as files. Static sites never sleep.
   - type: web

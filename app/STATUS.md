@@ -65,9 +65,10 @@ Tests: `pnpm test` (unit) and with `TEST_DATABASE_URL` set (integration), 107 pa
 
 ## Team steps, in order
 
-1. **AppLink today**: create the app at user.applink.com.bd, enable SMS, USSD, Subscription,
-   OTP and CaaS; set the subscription to BDT 29 monthly; ask support for fast-track approval,
-   callback source IPs, a USSD code and a shortcode. Questions to ask are in Plan v2 section 3.
+1. **AppLink done for now** (see `deploy/APPLINK-PROVISIONING.md`): app `APP_019294` created,
+   SMS + Subscription + CaaS enabled, shortcode `21213`, default sender `21213`, subscription
+   BDT 30 monthly, callbacks set. Submitted for approval on 6 Dec 2026; waiting on AppLink for the
+   API password, the callback source IPs and approval. USSD is not enabled on this app.
 2. **VPS with a fixed IP** and a domain; follow `deploy/README.md`. Register the VPS IP and the
    five callback URLs on the AppLink app; whitelist team numbers.
 3. **Supabase**:
