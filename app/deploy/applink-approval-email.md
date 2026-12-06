@@ -18,10 +18,10 @@ Services configured
 - CaaS: Mobile Account (Banglalink) enabled
 
 Callback URLs set on the application
-- SMS receive: https://nutriscan-api.onrender.com/applink/sms/receive
-- SMS delivery report: https://nutriscan-api.onrender.com/applink/sms/report
-- Subscription notification: https://nutriscan-api.onrender.com/applink/subscription/notify
-- CaaS notification: https://nutriscan-api.onrender.com/applink/caas/notify
+- SMS receive: https://notify-references-pharmaceuticals-intent.trycloudflare.com/applink/sms/receive
+- SMS delivery report: https://notify-references-pharmaceuticals-intent.trycloudflare.com/applink/sms/report
+- Subscription notification: https://notify-references-pharmaceuticals-intent.trycloudflare.com/applink/subscription/notify
+- CaaS notification: https://notify-references-pharmaceuticals-intent.trycloudflare.com/applink/caas/notify
 
 Allowed host address registered: 103.82.173.153
 
