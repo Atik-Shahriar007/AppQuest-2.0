@@ -112,6 +112,24 @@ by AppLink, not from the portal. See `applink-ip-request-email.md`.
 The permanent fix is a host with a fixed address, which is what `deploy/README.md` already
 describes. Everything above still applies to it.
 
+There is no budget for a server right now, so the unblock plan is free, in this order.
+
+**1. Ask for a block of addresses** (free, one email, `applink-ip-request-email.md`). Both
+addresses seen so far, `.153` and `.158`, sit in `103.82.173.0/24`. If AppLink allows the block,
+every address the campus hands out is covered and the problem never returns. The likely answer
+is no, because they usually list single addresses.
+
+**2. Oracle Cloud always-free tier** (free, fixed public address). A card is needed for identity
+verification, usually a refunded hold, and nothing is charged monthly. Region: Mumbai,
+Hyderabad or Singapore. Deploy with the compose file in this folder. The only missing input is
+the Supabase connection string for `DATABASE_URL`, which currently points at the local Postgres.
+
+**3. Ask IUT's network office** to pin a static public address to one machine. Free if they
+agree, and outside our control.
+
+Registering only `.158` is the worst option: it works until the campus reassigns the address,
+and then the whole cycle repeats.
+
 ## Still missing
 
 1. **Callback source IPs** from AppLink, so `APPLINK_CALLBACK_ALLOWED_IPS` can stop allowing
@@ -122,7 +140,8 @@ describes. Everything above still applies to it.
 
 ## Local development
 
-`app/.env` points every AppLink endpoint at the mock, so no account is needed to work:
+`app/.env` points at the live platform since the key arrived. To work offline, set the endpoints
+to `http://127.0.0.1:8089` and `APPLINK_PASSWORD=mock-password`, then run:
 
 ```bash
 node ~/.claude/plugins/cache/applink/applink/1.0.0/scripts/mock-applink.mjs --port 8089
@@ -131,5 +150,5 @@ node ~/.claude/plugins/cache/applink/applink/1.0.0/scripts/mock-applink.mjs --po
 The mock validates every request body against AppLink's own catalog and reports `OK` or the
 `E13xx` code the platform would return. `GET /__report` lists what was sent.
 
-To call the real platform, swap the endpoint lines in `.env` for the commented
-`api.applink.com.bd` ones and set the real `APPLINK_PASSWORD`.
+The mock ignores source addresses, so the E1303 block does not stop local work: everything
+except real delivery can be built and tested today.
