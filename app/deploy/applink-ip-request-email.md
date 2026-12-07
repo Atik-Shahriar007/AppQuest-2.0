@@ -1,34 +1,34 @@
-Subject: APP_019294 - please add our current host address (E1303)
+Subject: APP_019294 blocked - request to allow 103.82.173.0/24
 
 Dear AppLink Support,
 
-Thank you for approving NutriScan (APP_019294) for testing with the remark "Approved for
-appquest 2.0". We are hitting one blocker.
-
-Calls to `subscription/query-base` are rejected with:
+NutriScan (APP_019294) is approved for testing, but every request is rejected:
 
     E1303 IP address, which the request originates from, is not listed within the
     allowed-host-address list.
 
-The application has `103.82.173.153` registered. Our requests now leave from
-`103.82.173.158`. The network here is our university's shared outbound address pool, so the
-address we egress from is not stable: it was `.153` when the application was created and it is
-`.158` today, without any change on our side.
+The application allows 103.82.173.153. Our requests leave from 103.82.173.158. Both addresses
+come from our university's shared outbound pool, which reassigns them without our involvement,
+so any single address will expire.
 
-Requests
+What I need, in order of preference:
 
-1. Please add `103.82.173.158` to the allowed host addresses for APP_019294, keeping
-   `103.82.173.153`.
-2. If your system supports it, please allow a small block instead of single addresses, for
-   example `103.82.173.0/24`. The address changes without our involvement, so a single address
-   means the integration breaks again the next time it moves. Please tell us which form you
-   accept.
-3. Please confirm whether changing the allowed host addresses on an approved application
-   requires the application to go through approval again. The portal shows the field as read
-   only since approval, and we would like to know the expected delay before we plan the demo.
+1. Allow the block 103.82.173.0/24 instead of single addresses. This is the only option that
+   does not need repeating, because every address the pool hands out falls inside it.
+2. If a block is not possible, add 103.82.173.158 alongside 103.82.173.153.
+3. If neither is possible, please tell me so, and I will move the API to a server with a fixed
+   address before testing further.
 
-We are building toward a dedicated server with its own fixed address, which will remove this
-problem permanently. In the meantime we need testing to work from this network.
+To confirm the change is done, a reply of either "block added" or "address added" is enough. If
+you add a single address, we will hit this again within days and have to come back to you, which
+is why I am asking for the block first.
+
+One question: since the application is already approved, does changing the allowed host
+addresses need approval again? The field is read only in the portal, and I need to know whether
+to expect a delay before we can demo.
+
+For reference, outbound calls only. Our callbacks are public HTTPS already and reach us without
+any address restriction.
 
 Thank you,
 Atik Shahriar

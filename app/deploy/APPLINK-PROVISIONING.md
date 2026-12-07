@@ -119,6 +119,11 @@ addresses seen so far, `.153` and `.158`, sit in `103.82.173.0/24`. If AppLink a
 every address the campus hands out is covered and the problem never returns. The likely answer
 is no, because they usually list single addresses.
 
+The first email got this wrong and the mistake is worth not repeating: it asked a soft question
+("is a shared address acceptable, or should we host on a dedicated server") buried among five
+items, so the reviewer approved the application and skipped the question. State the addresses,
+state the order of preference, and ask for a one-line confirmation instead of a judgement.
+
 **2. Oracle Cloud always-free tier** (free, fixed public address). A card is needed for identity
 verification, usually a refunded hold, and nothing is charged monthly. Region: Mumbai,
 Hyderabad or Singapore. Deploy with the compose file in this folder. The only missing input is
