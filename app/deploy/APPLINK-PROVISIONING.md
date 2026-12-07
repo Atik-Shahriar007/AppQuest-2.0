@@ -11,7 +11,7 @@ What is configured on the AppLink application, so nobody has to rediscover it.
 | Name | NutriScan |
 | Application ID | `APP_019294` |
 | Created | 2026-12-06 |
-| Status | **Pending Approval** (submitted 6 Dec 2026, 18:44) |
+| Status | **Limited Production** (approved 6 Dec 2026, "Approved for appquest 2.0") |
 | Start time | 6 Dec 2026, 05:21 PM |
 
 The previous record `APP_019269` (30 Nov 2026) was discarded on 6 Dec 2026 and cannot be
@@ -89,19 +89,36 @@ Delivery reports are on because `server/alerts.ts` sends `deliveryStatusRequest:
 API route `/applink/sms/report` consumes them. Turning the portal toggle off would leave that
 request unanswered.
 
-`103.82.173.153` is IUT's shared campus address. If it changes, sending fails with `E1303`
-and the new address must be registered. Add a second address on a new line if a teammate
-calls from somewhere else.
+`103.82.173.153` is IUT's shared campus address. It has already moved once (see below). Add a
+second address on a new line if a teammate calls from somewhere else.
+
+## Credentials
+
+The API key arrived by email on 6 Dec 2026 and lives in `app/.env` as `APPLINK_PASSWORD`.
+It is not in this file and not in the repository: `.env` is gitignored.
+
+`.env` now points at `https://api.applink.com.bd`. To go back to the local mock, set the
+endpoints to `http://127.0.0.1:8089` and `APPLINK_PASSWORD=mock-password`.
+
+## Blocked: the host address moves
+
+`query-base` fails with **E1303** because requests leave from `103.82.173.158` while only
+`103.82.173.153` is registered. The campus pool hands out different addresses over time.
+
+An approved application is read-only: the card offers `View App` only, the wizard will not
+open (`Loading draft data`), and the host field is disabled. So the address can only be changed
+by AppLink, not from the portal. See `applink-ip-request-email.md`.
+
+The permanent fix is a host with a fixed address, which is what `deploy/README.md` already
+describes. Everything above still applies to it.
 
 ## Still missing
 
-1. **API password.** AppLink emails it when the application is approved. `APPLINK_PASSWORD`
-   stays `mock-password` (local mock only) until that email arrives.
-2. **Approval.** The portal has no submit button; Draft applications are moved forward by
-   emailing `support@applink.com.bd`. Ask for fast-track approval, the callback source IPs,
-   and confirmation of the shortcode `21213`.
-3. **Public host.** Deploy the API, then re-point the three callback URLs if the host differs
-   from `nutriscan-api.onrender.com`.
+1. **Callback source IPs** from AppLink, so `APPLINK_CALLBACK_ALLOWED_IPS` can stop allowing
+   every source. Right now the API accepts callbacks from anywhere.
+2. **Active Production.** After testing on whitelisted numbers, request it from
+   `devsupport@applink.com`.
+3. **A stable host.** The callback URLs point at a laptop tunnel that dies on sleep.
 
 ## Local development
 
