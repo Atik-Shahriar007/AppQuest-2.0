@@ -30,5 +30,18 @@ to expect a delay before we can demo.
 For reference, outbound calls only. Our callbacks are public HTTPS already and reach us without
 any address restriction.
 
+Two items from my earlier email are still open, and both are quick:
+
+- Please confirm that shortcode 21213 is assigned to APP_019294, and that the default sender
+  address should be set to it.
+- In your reply you confirmed "the SMS delivery report callback URL you provided" is registered
+  correctly. The URLs on the portal are not the ones in that email: they were updated before
+  submission. Please confirm against the application record, not the email, so we know the live
+  values are the ones you validated.
+
+For clarity on your answer about the host address: our network does not use a fixed outbound
+address, which is why the call fails. That is the reason for the block request above, not a
+preference for a dedicated server.
+
 Thank you,
 Atik Shahriar
