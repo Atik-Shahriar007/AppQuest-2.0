@@ -1,47 +1,39 @@
-Subject: APP_019294 blocked - request to allow 103.82.173.0/24
+Subject: APP_019294 - please allow our two static proxy addresses
 
 Dear AppLink Support,
 
-NutriScan (APP_019294) is approved for testing, but every request is rejected:
+NutriScan (APP_019294) is approved for testing, but every outbound call is rejected:
 
     E1303 IP address, which the request originates from, is not listed within the
     allowed-host-address list.
 
-The application allows 103.82.173.153. Our requests leave from 103.82.173.158. Both addresses
-come from our university's shared outbound pool, which reassigns them without our involvement,
-so any single address will expire.
+Your earlier reply said that if our network uses a fixed outbound address we can register it,
+and that a dedicated server is not mandatory. We have done exactly that: our calls now leave
+through a static-address proxy, so the address no longer depends on our university network.
+For reference, our university address changed three times today (103.82.173.153, then .158,
+then .159), which is why a registered campus address never held.
 
-What I need, in order of preference:
+The proxy presents two static addresses, and traffic alternates between them. Both must be
+allowed, or roughly half of our calls will fail:
 
-1. Allow the block 103.82.173.0/24 instead of single addresses. This is the only option that
-   does not need repeating, because every address the pool hands out falls inside it.
-2. If a block is not possible, add 103.82.173.158 alongside 103.82.173.153.
-3. If neither is possible, please tell me so, and I will move the API to a server with a fixed
-   address before testing further.
+- 52.5.155.132
+- 52.87.82.133
 
-To confirm the change is done, a reply of either "block added" or "address added" is enough. If
-you add a single address, we will hit this again within days and have to come back to you, which
-is why I am asking for the block first.
+Request
+1. Please add both addresses above to the allowed host addresses for APP_019294.
+2. You can keep 103.82.173.153 if removing it needs extra work; it is simply no longer used.
+3. Please reply with one line confirming both were added, so we know when to re-run the test.
 
 One question: since the application is already approved, does changing the allowed host
 addresses need approval again? The field is read only in the portal, and I need to know whether
-to expect a delay before we can demo.
+to expect a delay before we demo.
 
-For reference, outbound calls only. Our callbacks are public HTTPS already and reach us without
-any address restriction.
-
-Two items from my earlier email are still open, and both are quick:
-
+Still open from my earlier email
 - Please confirm that shortcode 21213 is assigned to APP_019294, and that the default sender
-  address should be set to it.
-- In your reply you confirmed "the SMS delivery report callback URL you provided" is registered
-  correctly. The URLs on the portal are not the ones in that email: they were updated before
-  submission. Please confirm against the application record, not the email, so we know the live
-  values are the ones you validated.
-
-For clarity on your answer about the host address: our network does not use a fixed outbound
-address, which is why the call fails. That is the reason for the block request above, not a
-preference for a dedicated server.
+  address should be set to it. This was question 3 in my earlier email and was not answered.
+- You confirmed "the SMS delivery report callback URL you provided" is registered correctly. The
+  URLs on the portal are not the ones in that email, because they were updated before
+  submission. Please confirm against the application record rather than the email.
 
 Thank you,
 Atik Shahriar

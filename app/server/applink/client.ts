@@ -20,6 +20,8 @@
 import http from "node:http";
 import https from "node:https";
 import { randomUUID } from "node:crypto";
+import { HttpsProxyAgent } from "https-proxy-agent";
+import { env } from "../env";
 import { credentials, requireEndpoint } from "./config";
 import type {
   ApplinkBaseResponse,
@@ -56,6 +58,21 @@ const CURRENCY = "BDT";
  * subscribers. See references/09-security-best-practices.md.
  */
 const agent = new https.Agent({ keepAlive: true });
+
+/**
+ * AppLink only accepts calls from an address registered on the application, and a free host
+ * spins up with a different outgoing address each time. Setting APPLINK_PROXY_URL sends every
+ * call through a static-address proxy instead, so one registered address keeps working.
+ *
+ * HttpsProxyAgent opens a CONNECT tunnel; the TLS session to AppLink is established inside it,
+ * so the proxy never sees the applicationId or password.
+ */
+const proxyAgent = env.APPLINK_PROXY_URL ? new HttpsProxyAgent(env.APPLINK_PROXY_URL) : null;
+
+/** Says whether outbound calls use the proxy, without ever printing the credential in the URL. */
+export function isProxied(): boolean {
+  return proxyAgent !== null;
+}
 
 /* ── Errors ──────────────────────────────────────────────────────────────── */
 
@@ -196,7 +213,7 @@ function request<T>(url: string, body: string): Promise<T> {
         port: parsed.port || (plain ? 80 : 443),
         path: parsed.pathname + parsed.search,
         method: "POST",
-        agent: plain ? undefined : agent,
+        agent: plain ? undefined : (proxyAgent ?? agent),
         timeout: TIMEOUT_MS,
         headers: {
           "Content-Type": "application/json;charset=utf-8",

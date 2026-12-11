@@ -55,6 +55,8 @@ services:
         sync: false
       - key: APPLINK_CAAS_OTP_VERIFY_URL
         sync: false
+      - key: APPLINK_PROXY_URL
+        sync: false
       - key: APPLINK_SMS_SHORTCODE
         value: "21213"
 

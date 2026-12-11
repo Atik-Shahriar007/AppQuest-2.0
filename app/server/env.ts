@@ -48,6 +48,12 @@ const schema = z.object({
   APPLINK_CAAS_DEBIT_URL: optionalUrl,
   APPLINK_CAAS_OTP_VERIFY_URL: optionalUrl,
   /** Comma-separated source IPs allowed to post callbacks. Empty = allow all (development only). */
+  /**
+   * Optional static-address proxy (for example Fixie) for outbound calls. AppLink rejects calls
+   * from an address that is not registered on the application, and hosted platforms change the
+   * outgoing address. Leave empty to call directly.
+   */
+  APPLINK_PROXY_URL: optionalUrl,
   APPLINK_CALLBACK_ALLOWED_IPS: z.string().default(""),
   /** SMS shortcode shown to users (e.g. 21213), once AppLink provisions one. */
   APPLINK_SMS_SHORTCODE: z.string().default(""),

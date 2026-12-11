@@ -112,7 +112,34 @@ by AppLink, not from the portal. See `applink-ip-request-email.md`.
 The permanent fix is a host with a fixed address, which is what `deploy/README.md` already
 describes. Everything above still applies to it.
 
-There is no budget for a server right now, so the unblock plan is free, in this order.
+## Fixed address: Fixie proxy (free plan)
+
+Solved without a server. `APPLINK_PROXY_URL` in `app/.env` sends every outbound AppLink call
+through Fixie, which presents two static addresses that never change:
+
+- `52.5.155.132`
+- `52.87.82.133`
+
+Traffic alternates between them, so **both** must be registered with AppLink or about half of the
+calls fail. Measured from this machine: direct egress `103.82.173.159`, through the proxy the two
+addresses above.
+
+Free plan is Tricycle: 500 requests and 100 MB per month. Enough for testing and a demo, reset
+monthly. Paid tiers start at 5 USD for 2,500 requests. Upgrading keeps the same addresses.
+
+The proxy is used through `HttpsProxyAgent`, which opens a CONNECT tunnel; TLS to AppLink is
+established inside it, so Fixie never sees the applicationId or password. Port 443 speaks TLS to
+the proxy as well, keeping those credentials off the wire. Integration is in
+`server/applink/client.ts` (`proxyAgent`, `isProxied()`), and applies only to HTTPS calls, so the
+local mock on loopback still works with no proxy.
+
+The campus address changed three times in one day (.153, .158, .159) while this was being
+written, which is the argument for the proxy over registering a campus address.
+
+### Historic: the free-server plan
+
+Kept for reference if the proxy is ever unavailable. There is no budget for a server right now,
+so the unblock plan is free, in this order.
 
 **1. Ask for a block of addresses** (free, one email, `applink-ip-request-email.md`). Both
 addresses seen so far, `.153` and `.158`, sit in `103.82.173.0/24`. If AppLink allows the block,
