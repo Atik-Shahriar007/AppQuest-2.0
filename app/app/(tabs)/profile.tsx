@@ -1,84 +1,41 @@
-import { Pressable, View } from "react-native";
+import { useState } from "react";
 import { useRouter } from "expo-router";
+import { Image, Platform, Pressable, View } from "react-native";
+import * as ImagePicker from "expo-image-picker";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+
+import { useAuth } from "@/lib/auth";
 import {
   AppText,
   Card,
-  IconTile,
+  GradientPanel,
+  ListRow,
   PageHeader,
   Pill,
   PremiumBadge,
+  PrimaryButton,
+  SecondaryButton,
+  Sheet,
   Screen,
   SectionHeading,
+  StatTile,
+  useGradients,
   usePalette,
 } from "@/components/nutriscan-ui";
+import { RADIUS } from "@/lib/design/tokens";
 import { t } from "@/lib/nutriscan-data";
 import { useNutriScan } from "@/lib/nutriscan-state";
-import { useAuth } from "@/lib/auth";
-
-type MenuRowProps = {
-  icon: keyof typeof MaterialCommunityIcons.glyphMap;
-  title: string;
-  subtitle?: string;
-  tone?: "green" | "amber";
-  right?: React.ReactNode;
-  onPress?: () => void;
-};
-
-function MenuRow({
-  icon,
-  title,
-  subtitle,
-  tone = "green",
-  right,
-  onPress,
-}: MenuRowProps) {
-  const palette = usePalette();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={title}
-      onPress={onPress}
-      style={({ pressed }) => ({
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 12,
-        paddingVertical: 10,
-        minHeight: 52,
-        opacity: pressed && onPress ? 0.82 : 1,
-      })}
-    >
-      <IconTile icon={icon} tone={tone} />
-      <View style={{ flex: 1, gap: 2 }}>
-        <AppText weight="medium" style={{ fontSize: 15 }}>
-          {title}
-        </AppText>
-        {subtitle ? (
-          <AppText
-            style={{ color: palette.muted, fontSize: 12, lineHeight: 16 }}
-          >
-            {subtitle}
-          </AppText>
-        ) : null}
-      </View>
-      {right ?? (
-        <MaterialCommunityIcons
-          name="chevron-right"
-          size={20}
-          color={palette.muted}
-        />
-      )}
-    </Pressable>
-  );
-}
 
 export default function ProfileHubScreen() {
   const router = useRouter();
   const auth = useAuth();
   const palette = usePalette();
+  const gradients = useGradients();
   const {
     language,
     profile,
+    avatarUri,
+    setAvatarUri,
     demoAccount,
     isAuthenticated,
     isPremium,
@@ -87,9 +44,59 @@ export default function ProfileHubScreen() {
     childSafeMode,
     setChildSafeMode,
     compareIds,
+    favorites,
+    history,
   } = useNutriScan();
 
+  const en = language === "en";
+  const [photoSheet, setPhotoSheet] = useState(false);
+  const [photoError, setPhotoError] = useState<string | null>(null);
   const displayName = profile.displayName.trim() || demoAccount.name;
+
+  const choosePhoto = async () => {
+    setPhotoError(null);
+    try {
+      if (Platform.OS !== "web") {
+        const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+        if (!perm.granted) {
+          setPhotoError(en ? "Photo access is off. Allow it in settings to pick a photo." : "ছবির অনুমতি বন্ধ। সেটিংসে অনুমতি দিয়ে ছবি বাছুন।");
+          return;
+        }
+      }
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ["images"],
+        allowsEditing: true,
+        aspect: [1, 1],
+        quality: 0.4,
+        base64: true,
+      });
+      if (result.canceled) return;
+      const asset = result.assets[0];
+      if (!asset?.base64) {
+        setPhotoError(en ? "That photo could not be read. Try another one." : "ছবিটি পড়া যায়নি। অন্য ছবি চেষ্টা করুন।");
+        return;
+      }
+      if (asset.base64.length > 2_500_000) {
+        setPhotoError(en ? "That photo is too large. Pick a smaller one." : "ছবিটি খুব বড়। ছোট ছবি বাছুন।");
+        return;
+      }
+      const mime =
+        asset.mimeType === "image/png"
+          ? "image/png"
+          : asset.mimeType === "image/webp"
+            ? "image/webp"
+            : "image/jpeg";
+      setAvatarUri(`data:${mime};base64,${asset.base64}`);
+      setPhotoSheet(false);
+    } catch {
+      setPhotoError(en ? "Could not open your photos. Try again." : "ছবি খোলা যায়নি। আবার চেষ্টা করুন।");
+    }
+  };
+
+  const removePhoto = () => {
+    setAvatarUri(null);
+    setPhotoSheet(false);
+  };
   const initials = displayName
     .split(/\s+/)
     .filter(Boolean)
@@ -98,276 +105,359 @@ export default function ProfileHubScreen() {
     .join("");
 
   return (
-    <Screen contentStyle={{ gap: 18 }}>
+    <Screen contentStyle={{ gap: 20 }}>
       <PageHeader title={t(language, "profile")} />
 
-      <View style={{ gap: 12 }}>
+      <GradientPanel colors={gradients.hero} radius={RADIUS.xxl} style={{ padding: 18 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
-          <View
-            style={{
-              width: 60,
-              height: 60,
-              borderRadius: 30,
-              backgroundColor: palette.neutralSoft,
-              alignItems: "center",
-              justifyContent: "center",
-            }}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={en ? "Change profile photo" : "প্রোফাইল ছবি বদলান"}
+            onPress={() => setPhotoSheet(true)}
+            hitSlop={6}
+            style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}
           >
-            {initials ? (
-              <AppText display
-                weight="semibold"
-                style={{ fontSize: 20, color: palette.ink }}
-              >
-                {initials}
-              </AppText>
-            ) : (
-              <MaterialCommunityIcons
-                name="account-outline"
-                size={28}
-                color={palette.green}
-              />
-            )}
-          </View>
-          <View style={{ flex: 1, gap: 4 }}>
             <View
               style={{
-                flexDirection: "row",
+                width: 66,
+                height: 66,
+                borderRadius: 22,
+                backgroundColor: palette.heroBorder,
+                borderWidth: 1,
+                borderColor: palette.heroBorder,
                 alignItems: "center",
-                gap: 8,
-                flexWrap: "wrap",
+                justifyContent: "center",
               }}
             >
-              <AppText weight="semibold" style={{ fontSize: 17 }}>
+              {avatarUri ? (
+                <Image
+                  source={{ uri: avatarUri }}
+                  resizeMode="cover"
+                  style={{ width: 66, height: 66, borderRadius: 22 }}
+                />
+              ) : initials ? (
+                <AppText display weight="bold" style={{ fontSize: 23, color: palette.heroInk }}>
+                  {initials}
+                </AppText>
+              ) : (
+                <MaterialCommunityIcons name="account-outline" size={28} color={palette.heroInk} />
+              )}
+              <View
+                style={{
+                  position: "absolute",
+                  right: -4,
+                  bottom: -4,
+                  width: 24,
+                  height: 24,
+                  borderRadius: 12,
+                  backgroundColor: palette.heroSurface,
+                  borderWidth: 1,
+                  borderColor: palette.line,
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <MaterialCommunityIcons name="camera-plus-outline" size={13} color={palette.green} />
+              </View>
+            </View>
+          </Pressable>
+          <View style={{ flex: 1, gap: 4, minWidth: 0 }}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+              <AppText display weight="semibold" style={{ fontSize: 21, lineHeight: 27, color: palette.heroInk }}>
                 {displayName}
               </AppText>
               {isPremium ? <PremiumBadge /> : null}
             </View>
-            {isAuthenticated ? (
-              <AppText style={{ color: palette.muted, fontSize: 12 }}>
-                {demoAccount.email}
-              </AppText>
-            ) : null}
+            <AppText style={{ color: palette.heroMuted, fontSize: 12.5 }}>
+              {isAuthenticated
+                ? demoAccount.email
+                : en
+                  ? "Browsing on this device"
+                  : "এই ডিভাইসে দেখছেন"}
+            </AppText>
           </View>
         </View>
-        <View style={{ flexDirection: "row", gap: 20 }}>
-          <Pressable accessibilityRole="button" onPress={() => router.push("/account/health-profile")} style={({ pressed }) => ({ minHeight: 36, justifyContent: "center", opacity: pressed ? 0.7 : 1 })}>
-            <AppText weight="semibold" style={{ fontSize: 14, color: palette.green }}>
-              {language === "en" ? "Edit profile" : "প্রোফাইল সম্পাদনা"}
+
+        <View style={{ flexDirection: "row", gap: 10, marginTop: 16 }}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push("/account/health-profile")}
+            style={({ pressed }) => ({
+              flex: 1,
+              minHeight: 44,
+              borderRadius: RADIUS.md,
+              backgroundColor: palette.heroSurface,
+              alignItems: "center",
+              justifyContent: "center",
+              flexDirection: "row",
+              gap: 7,
+              opacity: pressed ? 0.9 : 1,
+            })}
+          >
+            <MaterialCommunityIcons name="account-edit-outline" size={17} color={palette.green} />
+            <AppText weight="semibold" style={{ fontSize: 13.5, color: palette.green }}>
+              {en ? "Edit profile" : "প্রোফাইল সম্পাদনা"}
             </AppText>
           </Pressable>
-          {auth.session ? (
-            <Pressable accessibilityRole="button" onPress={() => void auth.signOut()} style={({ pressed }) => ({ minHeight: 36, justifyContent: "center", opacity: pressed ? 0.7 : 1 })}>
-              <AppText weight="semibold" style={{ fontSize: 14, color: palette.muted }}>
-                {language === "en" ? "Sign out" : "সাইন আউট"}
-              </AppText>
-            </Pressable>
-          ) : (
-            <Pressable accessibilityRole="button" onPress={() => router.push("/onboarding")} style={({ pressed }) => ({ minHeight: 36, justifyContent: "center", opacity: pressed ? 0.7 : 1 })}>
-              <AppText weight="semibold" style={{ fontSize: 14, color: palette.green }}>
-                {language === "en" ? "Sign in or create account" : "সাইন ইন বা অ্যাকাউন্ট খুলুন"}
-              </AppText>
-            </Pressable>
-          )}
+          <Pressable
+            accessibilityRole="button"
+            onPress={() =>
+              auth.session ? void auth.signOut() : router.push("/onboarding")
+            }
+            style={({ pressed }) => ({
+              minHeight: 44,
+              paddingHorizontal: 16,
+              borderRadius: RADIUS.md,
+              borderWidth: 1,
+              borderColor: palette.heroBorder,
+              alignItems: "center",
+              justifyContent: "center",
+              opacity: pressed ? 0.8 : 1,
+            })}
+          >
+            <AppText weight="semibold" style={{ fontSize: 13.5, color: palette.heroInk }}>
+              {auth.session ? (en ? "Sign out" : "সাইন আউট") : en ? "Sign in" : "সাইন ইন"}
+            </AppText>
+          </Pressable>
         </View>
+      </GradientPanel>
+
+      <View style={{ flexDirection: "row", gap: 10 }}>
+        <StatTile
+          label={en ? "Scans" : "স্ক্যান"}
+          value={String(history.length)}
+          icon="history"
+          tone="green"
+        />
+        <StatTile
+          label={en ? "Favorites" : "পছন্দ"}
+          value={String(favorites.length)}
+          icon="star-outline"
+          tone="amber"
+        />
+        <StatTile
+          label={en ? "Compare" : "তুলনা"}
+          value={`${compareIds.length}/2`}
+          icon="compare-horizontal"
+          tone="neutral"
+        />
       </View>
 
-      <View style={{ gap: 8 }}>
-        <SectionHeading
-          title={language === "en" ? "My health" : "আমার স্বাস্থ্য"}
-        />
-        <Card style={{ paddingVertical: 4, gap: 0 }}>
-          <MenuRow
+      <View style={{ gap: 10 }}>
+        <SectionHeading title={en ? "My health" : "আমার স্বাস্থ্য"} />
+        <Card style={{ paddingVertical: 2, paddingHorizontal: 14, gap: 0 }}>
+          <ListRow
+            first
             icon="account-heart-outline"
             title={t(language, "healthProfile")}
-            subtitle={
-              language === "en"
-                ? "Food, skin, hair and oral care"
-                : "খাদ্য, ত্বক, চুল ও মুখের যত্ন"
-            }
+            subtitle={en ? "Food, skin, hair and oral care" : "খাদ্য, ত্বক, চুল ও মুখের যত্ন"}
             onPress={() => router.push("/account/health-profile")}
           />
-          <View style={{ height: 1, backgroundColor: palette.line }} />
-          <MenuRow
+          <ListRow
             icon="target-account"
             title={t(language, "nutritionGoals")}
-            
             onPress={() => router.push("/account/nutrition-goals")}
           />
-          <View style={{ height: 1, backgroundColor: palette.line }} />
-          <MenuRow
+          <ListRow
             icon="food-apple-outline"
             title={t(language, "viewFoodPreferences")}
-            
             onPress={() => router.push("/account/preferences")}
           />
         </Card>
       </View>
 
-      <View style={{ gap: 8 }}>
-        <SectionHeading
-          title={language === "en" ? "My stuff" : "আমার তালিকা"}
-        />
-        <Card style={{ paddingVertical: 4, gap: 0 }}>
-          <MenuRow
+      <View style={{ gap: 10 }}>
+        <SectionHeading title={en ? "My stuff" : "আমার তালিকা"} />
+        <Card style={{ paddingVertical: 2, paddingHorizontal: 14, gap: 0 }}>
+          <ListRow
+            first
             icon="star-outline"
-            title={language === "en" ? "Favorites" : "পছন্দের পণ্য"}
-            
+            tone="amber"
+            title={en ? "Favorites" : "পছন্দের পণ্য"}
+            subtitle={en ? `${favorites.length} saved` : `${favorites.length}টি সংরক্ষিত`}
             onPress={() => router.push("/(tabs)/history")}
           />
-          <View style={{ height: 1, backgroundColor: palette.line }} />
-          <MenuRow
+          <ListRow
             icon="history"
             title={t(language, "history")}
-            
             onPress={() => router.push("/(tabs)/history")}
           />
-          <View style={{ height: 1, backgroundColor: palette.line }} />
-          <MenuRow
+          <ListRow
             icon="lightbulb-on-outline"
-            title={language === "en" ? "Tips for me" : "আমার জন্য টিপস"}
+            tone="amber"
+            title={en ? "Tips for me" : "আমার জন্য টিপস"}
             onPress={() => router.push("/account/tips")}
           />
-          <View style={{ height: 1, backgroundColor: palette.line }} />
-          <MenuRow
+          <ListRow
             icon="calendar-clock-outline"
-            title={
-              language === "en" ? "Expiry reminders" : "মেয়াদের রিমাইন্ডার"
-            }
-            
+            title={en ? "Expiry reminders" : "মেয়াদের রিমাইন্ডার"}
             onPress={() => router.push("/account/expiry-reminders")}
           />
         </Card>
       </View>
 
-      <View style={{ gap: 8 }}>
-        <SectionHeading title={language === "en" ? "Features" : "ফিচারসমূহ"} />
-        <Card style={{ paddingVertical: 4, gap: 0 }}>
-          <MenuRow
+      <View style={{ gap: 10 }}>
+        <SectionHeading title={en ? "Features" : "ফিচারসমূহ"} />
+        <Card style={{ paddingVertical: 2, paddingHorizontal: 14, gap: 0 }}>
+          <ListRow
+            first
             icon="compare-horizontal"
             title={t(language, "compareProducts")}
-            
-            right={
+            onPress={() => router.push("/compare")}
+            trailing={
               compareIds.length > 0 ? (
-                <Pill tone="green">{compareIds.length}/2</Pill>
+                <Pill tone="green">{`${compareIds.length}/2`}</Pill>
               ) : undefined
             }
-            onPress={() => router.push("/compare")}
           />
-          <View style={{ height: 1, backgroundColor: palette.line }} />
-          <MenuRow
+          <ListRow
             icon="crown-outline"
             tone="amber"
             title={t(language, "premium")}
             subtitle={
-              language === "en"
+              en
                 ? "BDT 29 a month. More Nouri messages and full comparisons"
                 : "মাসে ২৯ টাকা। আরও নৌরি বার্তা ও পূর্ণ তুলনা"
             }
             onPress={() => router.push("/account/premium")}
           />
-          <View style={{ height: 1, backgroundColor: palette.line }} />
-          <MenuRow
+          <ListRow
             icon="shield-check-outline"
             title={t(language, "halalMode")}
             subtitle={t(language, "halalModeDescription")}
-            right={
+            onPress={() => setHalalMode(!halalMode)}
+            trailing={
               <Pill tone={halalMode ? "green" : "neutral"}>
-                {halalMode
-                  ? language === "en"
-                    ? "On"
-                    : "চালু"
-                  : language === "en"
-                    ? "Off"
-                    : "বন্ধ"}
+                {halalMode ? (en ? "On" : "চালু") : en ? "Off" : "বন্ধ"}
               </Pill>
             }
-            onPress={() => setHalalMode(!halalMode)}
           />
-          <View style={{ height: 1, backgroundColor: palette.line }} />
-          <MenuRow
+          <ListRow
             icon="baby-face-outline"
             title={t(language, "childSafeMode")}
-            subtitle={
-              language === "en"
-                ? "Hide products marked not suitable for children"
-                : "শিশুদের জন্য অনুপযুক্ত পণ্য লুকান"
-            }
-            right={
+            subtitle={en ? "Hide products marked not suitable for children" : "শিশুদের জন্য অনুপযুক্ত পণ্য লুকান"}
+            onPress={() => setChildSafeMode(!childSafeMode)}
+            trailing={
               <Pill tone={childSafeMode ? "green" : "neutral"}>
-                {childSafeMode
-                  ? language === "en"
-                    ? "On"
-                    : "চালু"
-                  : language === "en"
-                    ? "Off"
-                    : "বন্ধ"}
+                {childSafeMode ? (en ? "On" : "চালু") : en ? "Off" : "বন্ধ"}
               </Pill>
             }
-            onPress={() => setChildSafeMode(!childSafeMode)}
           />
         </Card>
       </View>
 
-      <View style={{ gap: 8 }}>
-        <SectionHeading title={language === "en" ? "Explore" : "আরও দেখুন"} />
-        <Card style={{ paddingVertical: 4, gap: 0 }}>
-          <MenuRow
+      <View style={{ gap: 10 }}>
+        <SectionHeading title={en ? "Explore" : "আরও দেখুন"} />
+        <Card style={{ paddingVertical: 2, paddingHorizontal: 14, gap: 0 }}>
+          <ListRow
+            first
             icon="lightbulb-on-outline"
+            tone="amber"
             title={t(language, "openNutriFacts")}
-            
             onPress={() => router.push("/(tabs)/nutrifacts")}
           />
-          <View style={{ height: 1, backgroundColor: palette.line }} />
-          <MenuRow
+          <ListRow
             icon="podium-gold"
+            tone="accent"
             title={t(language, "community")}
-            
             onPress={() => router.push("/(tabs)/community")}
           />
-          <View style={{ height: 1, backgroundColor: palette.line }} />
-          <MenuRow
+          <ListRow
             icon="camera-plus-outline"
             title={t(language, "contribute")}
-            
             onPress={() => router.push("/(tabs)/contribute")}
           />
         </Card>
       </View>
 
-      <View style={{ gap: 8 }}>
-        <SectionHeading title={language === "en" ? "App" : "অ্যাপ"} />
-        <Card style={{ paddingVertical: 4, gap: 0 }}>
-          <MenuRow
+      <View style={{ gap: 10 }}>
+        <SectionHeading title={en ? "App" : "অ্যাপ"} />
+        <Card style={{ paddingVertical: 2, paddingHorizontal: 14, gap: 0 }}>
+          <ListRow
+            first
             icon="cog-outline"
-            title={language === "en" ? "Settings" : "সেটিংস"}
-            
+            title={en ? "Settings" : "সেটিংস"}
             onPress={() => router.push("/account/settings")}
           />
-          <View style={{ height: 1, backgroundColor: palette.line }} />
-          <MenuRow
+          <ListRow
             icon="heart-outline"
+            tone="clay"
             title={t(language, "support")}
-            
             onPress={() => router.push("/(tabs)/support")}
           />
-          <View style={{ height: 1, backgroundColor: palette.line }} />
-          <MenuRow
+          <ListRow
             icon="information-outline"
-            title={language === "en" ? "About" : "সম্পর্কে"}
-            subtitle={language === "en" ? "A nutrition guide, not medical advice" : "পুষ্টি নির্দেশিকা, চিকিৎসা পরামর্শ নয়"}
-            right={<View />}
+            title={en ? "About" : "সম্পর্কে"}
+            subtitle={en ? "A nutrition guide, not medical advice" : "পুষ্টি নির্দেশিকা, চিকিৎসা পরামর্শ নয়"}
+            trailing={<View />}
           />
         </Card>
       </View>
 
-      <AppText
-        style={{
-          color: palette.muted,
-          textAlign: "center",
-          fontSize: 12,
-          paddingBottom: 8,
-        }}
+      <Sheet
+        visible={photoSheet}
+        onClose={() => setPhotoSheet(false)}
+        title={en ? "Profile photo" : "প্রোফাইল ছবি"}
+        subtitle={
+          en
+            ? "A photo stays on this device with your profile."
+            : "ছবিটি এই ডিভাইসেই আপনার প্রোফাইলের সঙ্গে থাকবে।"
+        }
       >
+        <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
+          <View
+            style={{
+              width: 56,
+              height: 56,
+              borderRadius: 18,
+              backgroundColor: palette.greenSoft,
+              borderWidth: 1,
+              borderColor: palette.line,
+              alignItems: "center",
+              justifyContent: "center",
+              overflow: "hidden",
+            }}
+          >
+            {avatarUri ? (
+              <Image source={{ uri: avatarUri }} resizeMode="cover" style={{ width: 56, height: 56 }} />
+            ) : (
+              <AppText display weight="bold" style={{ fontSize: 20 }}>
+                {initials || "N"}
+              </AppText>
+            )}
+          </View>
+          <AppText style={{ flex: 1, color: palette.muted, fontSize: 12.5, lineHeight: 18 }}>
+            {en
+              ? "Leave it as your initials, or pick a square photo."
+              : "নামের আদ্যক্ষর রাখুন, অথবা একটি বর্গাকার ছবি বাছুন।"}
+          </AppText>
+        </View>
+
+        {photoError ? (
+          <AppText style={{ color: palette.clayInk, fontSize: 12.5, lineHeight: 18 }}>
+            {photoError}
+          </AppText>
+        ) : null}
+
+        <PrimaryButton
+          title={avatarUri ? (en ? "Choose another photo" : "অন্য ছবি বাছুন") : en ? "Choose a photo" : "ছবি বাছুন"}
+          icon="image-plus"
+          onPress={() => void choosePhoto()}
+        />
+        {avatarUri ? (
+          <SecondaryButton
+            title={en ? "Remove photo" : "ছবি সরান"}
+            icon="trash-can-outline"
+            onPress={removePhoto}
+          />
+        ) : null}
+        <SecondaryButton
+          title={en ? "Cancel" : "বাতিল"}
+          onPress={() => setPhotoSheet(false)}
+        />
+      </Sheet>
+
+      <AppText style={{ color: palette.muted, textAlign: "center", fontSize: 11.5, paddingBottom: 6 }}>
         NutriScan · NQSS v1.1
       </AppText>
     </Screen>

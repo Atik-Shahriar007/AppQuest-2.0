@@ -85,10 +85,13 @@ type StoredState = {
   savedTips: string[];
   nouriHistory: NouriMessage[];
   compareIds: string[];
+  /** Optional profile photo as a data URI so it survives a reload. */
+  avatarUri: string | null;
 };
 
 type AppState = StoredState & {
   ready: boolean;
+  setAvatarUri: (uri: string | null) => void;
   setLanguage: (language: Language) => void;
   setAppearance: (appearance: Appearance) => void;
   halalMode: boolean;
@@ -151,6 +154,8 @@ export function NutriScanProvider({ children }: { children: React.ReactNode }) {
   const [appearance, setAppearance] = useState<Appearance>("light");
   const [halalMode, setHalalMode] = useState(false);
   const [profile, setProfile] = useState<ProfileInfo>(EMPTY_PROFILE);
+  const [avatarUri, setAvatarUriState] = useState<string | null>(null);
+  const setAvatarUri = useCallback((uri: string | null) => setAvatarUriState(uri), []);
   const [productReactions, setProductReactions] = useState<
     Record<string, ProductReaction>
   >({});
@@ -190,6 +195,8 @@ export function NutriScanProvider({ children }: { children: React.ReactNode }) {
             setAppearance(parsed.appearance);
           if (typeof parsed.halalMode === "boolean")
             setHalalMode(parsed.halalMode);
+          if (typeof parsed.avatarUri === "string" && parsed.avatarUri.startsWith("data:image/"))
+            setAvatarUriState(parsed.avatarUri);
           if (
             parsed.profile &&
             typeof parsed.profile.displayName === "string" &&
@@ -287,6 +294,7 @@ export function NutriScanProvider({ children }: { children: React.ReactNode }) {
       savedTips,
       nouriHistory,
       compareIds,
+      avatarUri,
     };
     AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(payload)).catch(
       () => undefined,
@@ -433,6 +441,8 @@ export function NutriScanProvider({ children }: { children: React.ReactNode }) {
       savedTips,
       nouriHistory,
       compareIds,
+      avatarUri,
+      setAvatarUri,
       ready,
       setLanguage,
       setAppearance,
