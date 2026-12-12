@@ -1,17 +1,24 @@
 import { useEffect, useMemo, useState } from "react";
-import { Image, Pressable, ScrollView, TextInput, View } from "react-native";
+import { Image, Pressable, ScrollView, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+
 import {
   AppText,
   Card,
+  EmptyState,
+  Field,
+  GradientPanel,
   PageHeader,
   Screen,
-  SectionHeading,
+  ScoreChip,
   SecondaryButton,
-  fontFamily,
+  SectionHeading,
+  useElevation,
+  useGradients,
   usePalette,
 } from "@/components/nutriscan-ui";
+import { RADIUS } from "@/lib/design/tokens";
 import {
   categoryLabel,
   filterProductsByChildSafe,
@@ -25,181 +32,129 @@ import {
 import type { Category } from "@/lib/nutriscan-data";
 import { useNutriScan } from "@/lib/nutriscan-state";
 
-const filters: (Category | "all")[] = [
-  "food",
-  "all",
-  "personalCare",
-  "household",
-];
+const filters: (Category | "all")[] = ["food", "all", "personalCare", "household"];
 const filterKey = (category: Category | "all") =>
   category === "all" ? "allProducts" : category;
 const categoryFromParam = (value?: string): Category | "all" =>
-  value === "all" ||
-  value === "personalCare" ||
-  value === "household" ||
-  value === "food"
+  value === "all" || value === "personalCare" || value === "household" || value === "food"
     ? value
     : "food";
 
 export default function DiscoverScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ category?: string }>();
-  const { language, halalMode, childSafeMode, setChildSafeMode } =
-    useNutriScan();
+  const { language, halalMode, childSafeMode, setChildSafeMode } = useNutriScan();
   const palette = usePalette();
+  const gradients = useGradients();
+  const shadow = useElevation();
+  const en = language === "en";
+
   const [category, setCategory] = useState<Category | "all">(() =>
     categoryFromParam(params.category),
   );
   const [query, setQuery] = useState("");
+
   useEffect(() => {
     // Route params can change while the tab remains mounted; sync the selected filter.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (params.category) setCategory(categoryFromParam(params.category));
   }, [params.category]);
+
   const catalogVersion = useCatalogVersion();
   const visibleProducts = useMemo(
     () =>
-      filterProductsByChildSafe(
-        filterProductsByHalal(products, halalMode),
-        childSafeMode,
-      ).filter((product) => {
-        const words =
-          `${product.name.en} ${product.name.bn} ${product.brand.en} ${product.brand.bn} ${product.size.en}`.toLocaleLowerCase();
-        return (
-          (category === "all" || product.category === category) &&
-          (!query.trim() || words.includes(query.trim().toLocaleLowerCase()))
-        );
-      }),
+      filterProductsByChildSafe(filterProductsByHalal(products, halalMode), childSafeMode).filter(
+        (product) => {
+          const words =
+            `${product.name.en} ${product.name.bn} ${product.brand.en} ${product.brand.bn} ${product.size.en}`.toLocaleLowerCase();
+          return (
+            (category === "all" || product.category === category) &&
+            (!query.trim() || words.includes(query.trim().toLocaleLowerCase()))
+          );
+        },
+      ),
     // catalogVersion: community products arrive after the first render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [category, childSafeMode, halalMode, query, catalogVersion],
   );
 
+  const title =
+    category === "food"
+      ? t(language, "foodShelf")
+      : category === "all"
+        ? t(language, "allCategories")
+        : categoryLabel(category, language);
+
   return (
-    <Screen contentStyle={{ gap: 16 }}>
-      <PageHeader
-        title={t(language, "discoverTitle")}
-        subtitle={t(language, "discoverSubtitle")}
-      />
+    <Screen contentStyle={{ gap: 18 }}>
+      <PageHeader title={t(language, "discoverTitle")} subtitle={t(language, "discoverSubtitle")} />
+
       {childSafeMode ? (
         <Card
+          variant="flat"
           style={{
             flexDirection: "row",
             alignItems: "center",
             gap: 10,
             backgroundColor: palette.amberSoft,
-            borderColor: palette.line,
             paddingVertical: 11,
           }}
         >
-          <MaterialCommunityIcons
-            name="baby-face-outline"
-            size={20}
-            color={palette.amberInk}
-          />
-          <View style={{ flex: 1, gap: 2 }}>
-            <AppText
-              weight="semibold"
-              style={{ color: palette.amberInk, fontSize: 12, lineHeight: 17 }}
-            >
-              {language === "en"
-                ? "Child Safe Mode is ON, products marked not suitable for children are hidden"
-                : "শিশু-নিরাপদ মোড চালু, শিশুদের জন্য অনুপযুক্ত পণ্য লুকানো আছে"}
-            </AppText>
-          </View>
+          <MaterialCommunityIcons name="baby-face-outline" size={19} color={palette.amberInk} />
+          <AppText
+            weight="semibold"
+            style={{ flex: 1, color: palette.amberInk, fontSize: 12, lineHeight: 17 }}
+          >
+            {en
+              ? "Child Safe Mode is on — products marked not suitable for children are hidden."
+              : "শিশু-নিরাপদ মোড চালু — শিশুদের জন্য অনুপযুক্ত পণ্য লুকানো আছে।"}
+          </AppText>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={
-              language === "en"
-                ? "Turn off Child Safe Mode"
-                : "শিশু-নিরাপদ মোড বন্ধ করুন"
-            }
+            accessibilityLabel={en ? "Turn off Child Safe Mode" : "শিশু-নিরাপদ মোড বন্ধ করুন"}
             onPress={() => setChildSafeMode(false)}
             hitSlop={8}
             style={({ pressed }) => ({
               paddingHorizontal: 8,
               paddingVertical: 6,
-              opacity: pressed ? 0.72 : 1,
+              opacity: pressed ? 0.7 : 1,
             })}
           >
-            <AppText
-              weight="semibold"
-              style={{
-                color: palette.amberInk,
-                fontSize: 12,
-                textDecorationLine: "underline",
-              }}
-            >
-              {language === "en" ? "Turn off" : "বন্ধ করুন"}
+            <AppText weight="semibold" style={{ color: palette.amberInk, fontSize: 12 }}>
+              {en ? "Turn off" : "বন্ধ করুন"}
             </AppText>
           </Pressable>
         </Card>
       ) : null}
-      <View
-        style={{
-          height: 48,
-          borderRadius: 8,
-          backgroundColor: palette.card,
-          borderWidth: 1,
-          borderColor: palette.line,
-          flexDirection: "row",
-          alignItems: "center",
-          gap: 9,
-          paddingHorizontal: 13,
-        }}
-      >
-        <MaterialCommunityIcons
-          name="magnify"
-          size={19}
-          color={palette.muted}
-        />
-        <TextInput
-          value={query}
-          onChangeText={setQuery}
-          placeholder={t(language, "searchCatalog")}
-          placeholderTextColor={palette.muted}
-          accessibilityLabel={t(language, "searchCatalog")}
-          accessibilityHint={
-            language === "en"
-              ? "Search product and brand names"
-              : "পণ্য ও ব্র্যান্ডের নাম খুঁজুন"
-          }
-          returnKeyType="search"
-          style={{
-            flex: 1,
-            color: palette.ink,
-            fontFamily: fontFamily(language),
-            fontSize: 14,
-            paddingVertical: 8,
-          }}
-        />
-        {query ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={
-              language === "en" ? "Clear search" : "অনুসন্ধান মুছুন"
-            }
-            onPress={() => setQuery("")}
-            hitSlop={8}
-            style={{
-              width: 44,
-              height: 44,
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <MaterialCommunityIcons
-              name="close-circle"
-              size={18}
-              color={palette.muted}
-            />
-          </Pressable>
-        ) : null}
-      </View>
+
+      <Field
+        value={query}
+        onChangeText={setQuery}
+        placeholder={t(language, "searchCatalog")}
+        accessibilityLabel={t(language, "searchCatalog")}
+        accessibilityHint={en ? "Search product and brand names" : "পণ্য ও ব্র্যান্ডের নাম খুঁজুন"}
+        returnKeyType="search"
+        icon="magnify"
+        right={
+          query ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={en ? "Clear search" : "অনুসন্ধান মুছুন"}
+              onPress={() => setQuery("")}
+              hitSlop={10}
+              style={{ width: 32, height: 32, alignItems: "center", justifyContent: "center" }}
+            >
+              <MaterialCommunityIcons name="close-circle" size={18} color={palette.muted} />
+            </Pressable>
+          ) : null
+        }
+      />
+
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ gap: 8, paddingRight: 6 }}
+        contentContainerStyle={{ gap: 8, paddingRight: 6, paddingVertical: 4 }}
+        style={{ marginHorizontal: -2 }}
       >
         {filters.map((item) => {
           const active = category === item;
@@ -210,26 +165,26 @@ export default function DiscoverScreen() {
               accessibilityLabel={t(language, filterKey(item))}
               accessibilityState={{ selected: active }}
               onPress={() => setCategory(item)}
-              style={({ pressed }) => [
-                {
-                  minHeight: 40,
-                  borderRadius: 8,
-                  borderWidth: 1,
-                  borderColor: active ? palette.ink : palette.line,
-                  backgroundColor: active ? palette.ink : "transparent",
-                  paddingHorizontal: 12,
-                  alignItems: "center",
-                  justifyContent: "center",
-                  opacity: pressed ? 0.76 : 1,
-                },
-              ]}
+              hitSlop={4}
+              style={({ pressed }) => ({
+                minHeight: 42,
+                borderRadius: RADIUS.pill,
+                borderWidth: 1,
+                borderColor: active ? palette.green : palette.line,
+                backgroundColor: active ? palette.green : palette.card,
+                paddingHorizontal: 16,
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 6,
+                ...(active ? shadow.green : shadow.subtle),
+                opacity: pressed ? 0.86 : 1,
+                transform: [{ scale: pressed ? 0.97 : 1 }],
+              })}
             >
+              {active ? <MaterialCommunityIcons name="check" size={13} color={palette.onGreen} /> : null}
               <AppText
-                weight="medium"
-                style={{
-                  color: active ? palette.paper : palette.ink,
-                  fontSize: 13,
-                }}
+                weight="semibold"
+                style={{ color: active ? palette.onGreen : palette.ink, fontSize: 13 }}
               >
                 {t(language, filterKey(item))}
               </AppText>
@@ -238,25 +193,27 @@ export default function DiscoverScreen() {
         })}
       </ScrollView>
 
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-      >
-        <SectionHeading
-          title={
-            category === "food"
-              ? t(language, "foodShelf")
-              : category === "all"
-                ? t(language, "allCategories")
-                : categoryLabel(category, language)
-          }
-        />
-        <AppText style={{ fontSize: 13, color: palette.muted, fontVariant: ["tabular-nums"], paddingTop: 11 }}>
-          {visibleProducts.length}
-        </AppText>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+        <View style={{ flex: 1 }}>
+          <SectionHeading title={title} />
+        </View>
+        <View
+          style={{
+            paddingHorizontal: 10,
+            paddingVertical: 5,
+            borderRadius: RADIUS.pill,
+            backgroundColor: palette.surfaceAlt,
+            borderWidth: 1,
+            borderColor: palette.line,
+          }}
+        >
+          <AppText
+            weight="semibold"
+            style={{ color: palette.ink, fontSize: 11.5, fontVariant: ["tabular-nums"] }}
+          >
+            {visibleProducts.length}
+          </AppText>
+        </View>
       </View>
 
       {visibleProducts.length ? (
@@ -272,126 +229,113 @@ export default function DiscoverScreen() {
             <Pressable
               key={product.id}
               accessibilityRole="button"
-              accessibilityLabel={`${productName(product, language)}, ${productBrand(product, language)}, ${language === "en" ? "View details" : "বিস্তারিত দেখুন"}`}
-              accessibilityHint={
-                language === "en"
-                  ? "Opens the product preview"
-                  : "পণ্যের প্রিভিউ খুলুন"
+              accessibilityLabel={`${productName(product, language)}, ${productBrand(product, language)}, ${en ? "View details" : "বিস্তারিত দেখুন"}`}
+              accessibilityHint={en ? "Opens the product preview" : "পণ্যের প্রিভিউ খুলুন"}
+              onPress={() =>
+                router.push({ pathname: "/product/[id]", params: { id: product.id } })
               }
-              onPress={() => {
-                router.push({
-                  pathname: "/product/[id]",
-                  params: { id: product.id },
-                });
-              }}
-              style={({ pressed }) => [
-                {
-                  width: "48.5%",
-                  borderRadius: 10,
-                  overflow: "hidden",
-                  backgroundColor: palette.card,
-                  opacity: pressed ? 0.88 : 1,
-                },
-              ]}
+              style={({ pressed }) => ({
+                width: "48.4%",
+                borderRadius: RADIUS.xl,
+                overflow: "hidden",
+                backgroundColor: palette.card,
+                borderWidth: 1,
+                borderColor: palette.line,
+                transform: [{ scale: pressed ? 0.98 : 1 }],
+                ...shadow.card,
+              })}
             >
-              <View
-                style={{
-                  position: "relative",
-                  backgroundColor: palette.photo,
-                  padding: 7,
-                }}
-              >
+              <View style={{ backgroundColor: palette.photo, overflow: "hidden" }}>
+                <GradientPanel
+                  colors={gradients.cardSheen}
+                  style={{ position: "absolute", left: 0, right: 0, top: 0, height: 56 }}
+                />
                 <Image
                   source={product.image}
                   resizeMode="contain"
-                  style={{ width: "100%", height: 132 }}
+                  style={{ width: "100%", height: 128 }}
                 />
+                {product.score !== undefined ? (
+                  <View style={{ position: "absolute", top: 9, right: 9 }}>
+                    <ScoreChip score={product.score} size="sm" />
+                  </View>
+                ) : null}
               </View>
-              <View style={{ padding: 12, gap: 4 }}>
+              <View style={{ padding: 12, gap: 3 }}>
                 <AppText
-                  style={{ color: palette.muted, fontSize: 12, lineHeight: 16 }}
+                  numberOfLines={1}
+                  style={{
+                    color: palette.muted,
+                    fontSize: 10,
+                    lineHeight: 13,
+                    letterSpacing: 0.5,
+                  }}
                 >
-                  {productBrand(product, language)}
+                  {productBrand(product, language).toUpperCase()}
                 </AppText>
                 <AppText
                   weight="semibold"
                   numberOfLines={2}
-                  style={{ minHeight: 38, fontSize: 14, lineHeight: 19 }}
+                  style={{ minHeight: 36, fontSize: 13, lineHeight: 18 }}
                 >
                   {productName(product, language)}
                 </AppText>
-                <AppText style={{ color: palette.muted, fontSize: 12 }}>
+                <AppText style={{ color: palette.muted, fontSize: 11.5 }}>
                   {product.size[language]}
                 </AppText>
-                <View
-                  style={{
-                    flexDirection: "row",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    marginTop: 5,
-                  }}
-                >
-                  {product.score !== undefined ? (
-                    <AppText display
-                      weight="semibold"
-                      style={{
-                        fontSize: 18,
-                        fontVariant: ["tabular-nums"],
-                        color: product.score >= 60 ? palette.green : product.score >= 40 ? palette.amberInk : palette.clay,
-                      }}
-                    >
-                      {product.score}
-                    </AppText>
-                  ) : (
-                    <AppText style={{ fontSize: 12, color: palette.muted }}>{t(language, "noGrade")}</AppText>
-                  )}
-                </View>
+                {product.score === undefined ? (
+                  <AppText style={{ color: palette.muted, fontSize: 11.5, marginTop: 4 }}>
+                    {t(language, "noGrade")}
+                  </AppText>
+                ) : null}
               </View>
             </Pressable>
           ))}
         </View>
       ) : (
-        <Card style={{ alignItems: "center", paddingVertical: 28, gap: 7 }}>
-          <MaterialCommunityIcons
-            name={halalMode ? "shield-off-outline" : "magnify-close"}
-            size={30}
-            color={palette.muted}
+        <Card style={{ paddingVertical: 6 }}>
+          <EmptyState
+            icon={halalMode ? "shield-off-outline" : "magnify-close"}
+            title={
+              halalMode
+                ? t(language, "halalEmptyTitle")
+                : en
+                  ? "No matching products"
+                  : "মিল থাকা পণ্য নেই"
+            }
+            body={
+              halalMode
+                ? t(language, "halalEmptyBody")
+                : en
+                  ? "Try another product or brand name."
+                  : "অন্য পণ্য বা ব্র্যান্ডের নাম দিয়ে দেখুন।"
+            }
+            action={
+              halalMode
+                ? {
+                    label: t(language, "turnOffHalalMode"),
+                    onPress: () => router.push("/(tabs)/more"),
+                  }
+                : query.trim()
+                  ? {
+                      label: en ? "Clear search" : "অনুসন্ধান মুছুন",
+                      onPress: () => setQuery(""),
+                    }
+                  : undefined
+            }
           />
-          <AppText weight="semibold" style={{ fontSize: 14 }}>
-            {halalMode
-              ? t(language, "halalEmptyTitle")
-              : language === "en"
-                ? "No matching products"
-                : "মিল থাকা পণ্য নেই"}
-          </AppText>
-          <AppText
-            style={{ color: palette.muted, fontSize: 12, textAlign: "center" }}
-          >
-            {halalMode
-              ? t(language, "halalEmptyBody")
-              : language === "en"
-                ? "Try another product or brand name."
-                : "অন্য পণ্য বা ব্র্যান্ডের নাম দিয়ে দেখুন।"}
-          </AppText>
-          {halalMode ? (
-            <SecondaryButton
-              title={t(language, "turnOffHalalMode")}
-              icon="shield-off-outline"
-              onPress={() => router.push("/(tabs)/more")}
-              style={{ alignSelf: "stretch", minHeight: 44 }}
-            />
-          ) : query.trim() ? (
-            <SecondaryButton
-              title={language === "en" ? "Clear search" : "অনুসন্ধান মুছুন"}
-              icon="close-circle-outline"
-              onPress={() => setQuery("")}
-              style={{ alignSelf: "stretch", minHeight: 44 }}
-            />
-          ) : null}
         </Card>
       )}
 
-      <AppText style={{ fontSize: 12, lineHeight: 18, color: palette.muted }}>
+      {halalMode && visibleProducts.length ? (
+        <SecondaryButton
+          title={t(language, "turnOffHalalMode")}
+          icon="shield-off-outline"
+          onPress={() => router.push("/(tabs)/more")}
+        />
+      ) : null}
+
+      <AppText style={{ fontSize: 11.5, lineHeight: 17, color: palette.muted }}>
         {t(language, "demoProductCaveat")}
       </AppText>
     </Screen>
