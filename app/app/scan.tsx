@@ -56,6 +56,47 @@ export default function ScanScreen() {
   const lastScanRef = useRef<{ code: string; at: number } | null>(null);
 
 
+  /**
+   * Web camera quality: expo-camera asks for `video: { facingMode }` with no
+   * resolution, so browsers hand back 640x480 and the preview looks soft on a
+   * high-DPI screen. Raise the same track the barcode detector reads and ask for
+   * continuous autofocus when the device exposes it.
+   */
+  useEffect(() => {
+    if (Platform.OS !== "web" || !permission?.granted) return;
+    let tries = 0;
+    const timer = setInterval(() => {
+      const video = typeof document !== "undefined" ? document.querySelector("video") : null;
+      const stream = video?.srcObject as MediaStream | null;
+      const track = stream?.getVideoTracks?.()[0];
+      if (!track) {
+        if (++tries > 40) clearInterval(timer);
+        return;
+      }
+      clearInterval(timer);
+      void (async () => {
+        try {
+          // focusMode is an image-capture extension missing from lib.dom.
+          const caps = (track.getCapabilities?.() ?? {}) as MediaTrackCapabilities & {
+            focusMode?: string[];
+          };
+          const constraints: Record<string, unknown> = {};
+          if (caps.width?.max) constraints.width = { ideal: Math.min(1920, caps.width.max) };
+          if (caps.height?.max) constraints.height = { ideal: Math.min(1080, caps.height.max) };
+          if (Array.isArray(caps.focusMode) && caps.focusMode.includes("continuous")) {
+            constraints.focusMode = "continuous";
+          }
+          if (Object.keys(constraints).length) {
+            await track.applyConstraints(constraints as MediaTrackConstraints);
+          }
+        } catch {
+          // Keep whatever stream the browser already gave us.
+        }
+      })();
+    }, 250);
+    return () => clearInterval(timer);
+  }, [permission?.granted]);
+
   useEffect(() => {
     // The scanner route can be revisited with a new barcode while mounted.
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -131,7 +172,7 @@ export default function ScanScreen() {
           {permission?.granted ? (
             <View
               style={{
-                height: 245,
+                aspectRatio: 4 / 3,
                 borderRadius: 22,
                 overflow: "hidden",
                 backgroundColor: palette.forestDeep,
