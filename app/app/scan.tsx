@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { scoreTone } from "@/lib/nutrition-utils";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import {
-  ActivityIndicator,
-  Modal,
   Pressable,
   Platform,
   TextInput,
@@ -16,12 +13,11 @@ import {
   Card,
   DemoNotice,
   PageHeader,
-  Pill,
   PrimaryButton,
   ProductRow,
   Screen,
   SecondaryButton,
-  TabSwitcher,
+  Pill,
   fontFamily,
   usePalette,
 } from "@/components/nutriscan-ui";
@@ -33,96 +29,11 @@ import {
   t,
 } from "@/lib/nutriscan-data";
 import { useNutriScan } from "@/lib/nutriscan-state";
-import { useAuth } from "@/lib/auth";
-import { trpc } from "@/lib/trpc";
-import { buildProduct } from "@/shared/catalog/build";
-import * as ImagePicker from "expo-image-picker";
 
 const normalizeBarcode = (value: string) =>
   value
     .trim()
     .replace(/[০-৯]/g, (digit) => String("০১২৩৪৫৬৭৮৯".indexOf(digit)));
-
-type OcrNutritionValues = {
-  energy: string;
-  totalFat: string;
-  saturatedFat: string;
-  transFat: string;
-  sodium: string;
-  totalCarb: string;
-  sugars: string;
-  fibre: string;
-  protein: string;
-};
-
-const EMPTY_OCR: OcrNutritionValues = {
-  energy: "",
-  totalFat: "",
-  saturatedFat: "",
-  transFat: "",
-  sodium: "",
-  totalCarb: "",
-  sugars: "",
-  fibre: "",
-  protein: "",
-};
-
-/** Field names the label reader uses for each review field. */
-const OCR_FIELD: Record<keyof OcrNutritionValues, string> = {
-  energy: "energyKcal",
-  totalFat: "totalFatG",
-  saturatedFat: "saturatedFatG",
-  transFat: "transFatG",
-  sodium: "sodiumMg",
-  totalCarb: "totalCarbohydrateG",
-  sugars: "totalSugarG",
-  fibre: "fibreG",
-  protein: "proteinG",
-};
-
-/** "12 g" -> "12", "<0.1g" -> "<0.1", "" -> null. Never invents a value. */
-const cleanValue = (raw: string): string | null => {
-  const m = raw.replace(",", ".").match(/(<)?\s*(\d+(?:\.\d+)?)/);
-  return m ? `${m[1] ?? ""}${m[2]}` : null;
-};
-
-/** Score the reviewed values with the same NQSS engine the catalog uses. */
-const scoreReviewedLabel = (
-  values: OcrNutritionValues,
-  basis: "per_100g" | "per_100ml",
-  ingredients: string,
-) => {
-  const n: Record<string, string> = {};
-  const map: Record<keyof OcrNutritionValues, string> = {
-    energy: "energy_kcal",
-    totalFat: "total_fat_g",
-    saturatedFat: "saturated_fat_g",
-    transFat: "trans_fat_g",
-    sodium: "sodium_mg",
-    totalCarb: "total_carbohydrate_g",
-    sugars: "total_sugar_g",
-    fibre: "fibre_g",
-    protein: "protein_g",
-  };
-  for (const k of Object.keys(map) as (keyof OcrNutritionValues)[]) {
-    const v = cleanValue(values[k]);
-    if (v !== null) n[map[k]] = v;
-  }
-  return buildProduct(
-    {
-      product_name: "Scanned label",
-      barcode: "00000000",
-      ingredients,
-      nutrition_per_100g: n,
-    },
-    {
-      kindDir: "food",
-      group: basis === "per_100ml" ? "Juice" : "Other",
-      imageKey: "",
-      overrides: {},
-    },
-  ).nqss;
-};
 
 export default function ScanScreen() {
   const router = useRouter();
@@ -130,7 +41,6 @@ export default function ScanScreen() {
   const { language, halalMode } = useNutriScan();
   const palette = usePalette();
   const [permission, requestPermission] = useCameraPermissions();
-  const [scanTab, setScanTab] = useState<"barcode" | "ocr">("barcode");
   const [barcode, setBarcode] = useState(
     typeof params.barcode === "string" ? params.barcode : "",
   );
@@ -145,27 +55,6 @@ export default function ScanScreen() {
   // A live camera reports the same barcode every few hundred milliseconds.
   const lastScanRef = useRef<{ code: string; at: number } | null>(null);
 
-  const [ocrStatus, setOcrStatus] = useState<
-    "idle" | "extracting" | "extracted"
-  >("idle");
-  const [ocrValues, setOcrValues] = useState<OcrNutritionValues>(EMPTY_OCR);
-  const [ocrName, setOcrName] = useState<string | null>(null);
-  const [ocrBasis, setOcrBasis] = useState<"per_100g" | "per_100ml">(
-    "per_100g",
-  );
-  const [ocrIngredients, setOcrIngredients] = useState("");
-  const [ocrError, setOcrError] = useState<string | null>(null);
-  const [ocrUncertain, setOcrUncertain] = useState<string[]>([]);
-  const auth = useAuth();
-  const readLabel = trpc.nouri.readLabel.useMutation();
-  const [nqssModalVisible, setNqssModalVisible] = useState(false);
-  const extractTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (extractTimerRef.current) clearTimeout(extractTimerRef.current);
-    };
-  }, []);
 
   useEffect(() => {
     // The scanner route can be revisited with a new barcode while mounted.
@@ -230,172 +119,22 @@ export default function ScanScreen() {
       params: { barcode: notFoundCode || normalizeBarcode(barcode) },
     });
 
-  const handleCaptureLabel = async () => {
-    setOcrError(null);
-    if (!auth.session) {
-      setOcrError(
-        language === "en"
-          ? "Please sign in to read labels from a photo."
-          : "ছবি থেকে লেবেল পড়তে সাইন ইন করুন।",
-      );
-      return;
-    }
-    const opts: ImagePicker.ImagePickerOptions = {
-      mediaTypes: ["images"],
-      base64: true,
-      quality: 0.6,
-    };
-    let result: ImagePicker.ImagePickerResult;
-    if (Platform.OS === "web") {
-      result = await ImagePicker.launchImageLibraryAsync(opts);
-    } else {
-      const perm = await ImagePicker.requestCameraPermissionsAsync();
-      result = perm.granted
-        ? await ImagePicker.launchCameraAsync(opts)
-        : await ImagePicker.launchImageLibraryAsync(opts);
-    }
-    const asset = result.canceled ? null : result.assets[0];
-    if (!asset?.base64) return;
-    const mediaType =
-      asset.mimeType === "image/png"
-        ? "image/png"
-        : asset.mimeType === "image/webp"
-          ? "image/webp"
-          : "image/jpeg";
-    setOcrStatus("extracting");
-    try {
-      const label = await readLabel.mutateAsync({
-        base64: asset.base64,
-        mediaType,
-      });
-      if (!label || !label.readable) {
-        setOcrStatus("idle");
-        setOcrError(
-          language === "en"
-            ? "No readable nutrition table found. Take a clear, straight photo of the nutrition facts panel."
-            : "পড়ার মতো পুষ্টি তালিকা পাওয়া যায়নি। পুষ্টি তথ্যের টেবিলের পরিষ্কার, সোজা ছবি তুলুন।",
-        );
-        return;
-      }
-      setOcrValues({
-        energy:
-          label.energyKcal ??
-          (label.energyKj
-            ? String(
-                Math.round(
-                  Number(cleanValue(label.energyKj)?.replace("<", "") ?? 0) /
-                    4.184,
-                ),
-              )
-            : ""),
-        totalFat: label.totalFatG ?? "",
-        saturatedFat: label.saturatedFatG ?? "",
-        transFat: label.transFatG ?? "",
-        sodium:
-          label.sodiumMg ??
-          (label.saltG
-            ? String(
-                Math.round(
-                  Number(cleanValue(label.saltG)?.replace("<", "") ?? 0) * 400,
-                ),
-              )
-            : ""),
-        totalCarb: label.totalCarbohydrateG ?? "",
-        sugars: label.totalSugarG ?? "",
-        fibre: label.fibreG ?? "",
-        protein: label.proteinG ?? "",
-      });
-      setOcrName(label.productName);
-      setOcrBasis(label.basis === "per_100ml" ? "per_100ml" : "per_100g");
-      setOcrIngredients(label.ingredients ?? "");
-      setOcrUncertain(label.uncertainFields);
-      if (label.basis === "per_serving" || label.basis === "unknown") {
-        setOcrError(
-          language === "en"
-            ? "This label shows values per serving. Convert them to per 100 g/ml before scoring, or the score will be wrong."
-            : "এই লেবেলে প্রতি পরিবেশনের মান আছে। স্কোরের আগে প্রতি ১০০ গ্রাম/মি.লি.-তে রূপান্তর করুন, নইলে স্কোর ভুল হবে।",
-        );
-      }
-      setOcrStatus("extracted");
-    } catch (err) {
-      setOcrStatus("idle");
-      const m = err instanceof Error ? err.message : "";
-      setOcrError(
-        m === "ocr_limit"
-          ? language === "en"
-            ? "Daily label-reading limit reached. Try again tomorrow."
-            : "আজকের লেবেল পড়ার সীমা শেষ। আগামীকাল চেষ্টা করুন।"
-          : language === "en"
-            ? "Could not read the label right now. Please try again."
-            : "এখন লেবেল পড়া যাচ্ছে না। আবার চেষ্টা করুন।",
-      );
-    }
-  };
-
-  const handleResetOcr = () => {
-    setNqssModalVisible(false);
-    setOcrStatus("idle");
-    setOcrValues(EMPTY_OCR);
-    setOcrName(null);
-    setOcrIngredients("");
-    setOcrError(null);
-    setOcrUncertain([]);
-  };
-
-  const ocrResult =
-    ocrStatus === "extracted"
-      ? scoreReviewedLabel(ocrValues, ocrBasis, ocrIngredients)
-      : null;
-  const estimatedScore = ocrResult?.score ?? 0;
-
-  const ocrFieldDefs: { key: keyof OcrNutritionValues; label: string }[] = [
-    { key: "energy", label: language === "en" ? "Energy" : "শক্তি" },
-    { key: "totalFat", label: language === "en" ? "Total fat" : "মোট চর্বি" },
-    {
-      key: "saturatedFat",
-      label: language === "en" ? "Saturated fat" : "সম্পৃক্ত চর্বি",
-    },
-    { key: "sodium", label: language === "en" ? "Sodium" : "সোডিয়াম" },
-    {
-      key: "totalCarb",
-      label: language === "en" ? "Total carb" : "মোট শর্করা",
-    },
-    {
-      key: "transFat",
-      label: language === "en" ? "Trans fat" : "ট্রান্স ফ্যাট",
-    },
-    { key: "sugars", label: language === "en" ? "Total sugars" : "মোট চিনি" },
-    { key: "fibre", label: language === "en" ? "Fibre" : "আঁশ" },
-    { key: "protein", label: language === "en" ? "Protein" : "প্রোটিন" },
-  ];
-
   return (
     <Screen contentStyle={{ gap: 17 }}>
       <PageHeader
         title={t(language, "scannerTitle")}
         subtitle={t(language, "scannerHelp")}
-      />
-      <TabSwitcher
-        tabs={[
-          { key: "barcode", label: language === "en" ? "Barcode" : "বারকোড" },
-          {
-            key: "ocr",
-            label: language === "en" ? "Nutrition label" : "পুষ্টি তালিকা",
-          },
-        ]}
-        activeKey={scanTab}
-        onSelect={(key) => setScanTab(key as "barcode" | "ocr")}
+        back={() => (router.canGoBack() ? router.back() : router.replace("/"))}
       />
 
-      {scanTab === "barcode" ? (
-        <>
+      <>
           {permission?.granted ? (
             <View
               style={{
                 height: 245,
                 borderRadius: 22,
                 overflow: "hidden",
-                backgroundColor: "#18261D",
+                backgroundColor: palette.forestDeep,
                 borderWidth: 1,
                 borderColor: palette.line,
               }}
@@ -458,6 +197,7 @@ export default function ScanScreen() {
                       : "বারকোডটি ফ্রেমের ভেতরে রাখুন"}
                 </AppText>
               </View>
+              <ScanFrame />
               {Platform.OS === "web" ? (
                 <Pressable
                   accessibilityRole="button"
@@ -771,292 +511,45 @@ export default function ScanScreen() {
               : "এই স্ক্যানার নিউট্রিস্ক্যান ক্যাটালগে খোঁজে। কোড না মিললে তা নিরাপত্তা সম্পর্কে কিছু বলে না: পণ্যটি যোগ করুন যাতে অন্যরা দেখতে পায়।"}
           </DemoNotice>
         </>
-      ) : (
-        <>
-          <View
-            style={{
-              height: 225,
-              borderRadius: 22,
-              overflow: "hidden",
-              backgroundColor: "#18261D",
-              borderWidth: 1,
-              borderColor: palette.green,
-            }}
-          >
-            <View
-              style={{
-                flex: 1,
-                alignItems: "center",
-                justifyContent: "center",
-                backgroundColor: "#20392B",
-                paddingHorizontal: 20,
-              }}
-            >
-              <MaterialCommunityIcons
-                name="table-eye"
-                size={44}
-                color="#B8E6C4"
-              />
-              <AppText
-                style={{
-                  color: "#DDF6E3",
-                  fontSize: 12,
-                  marginTop: 8,
-                  textAlign: "center",
-                }}
-              >
-                {language === "en"
-                  ? "Simulated OCR label preview"
-                  : "সিমুলেটেড OCR লেবেল প্রিভিউ"}
-              </AppText>
-            </View>
-            <View
-              pointerEvents="none"
-              style={{
-                position: "absolute",
-                top: 0,
-                left: 0,
-                right: 0,
-                bottom: 0,
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <View
-                style={{
-                  width: "80%",
-                  height: 110,
-                  borderWidth: 2,
-                  borderColor: palette.amber,
-                  borderRadius: 16,
-                  backgroundColor: "rgba(255,255,255,0.04)",
-                }}
-              />
-              <AppText
-                weight="semibold"
-                style={{
-                  position: "absolute",
-                  bottom: 16,
-                  color: palette.cameraText,
-                  fontSize: 12,
-                  textAlign: "center",
-                  paddingHorizontal: 16,
-                }}
-              >
-                {language === "en"
-                  ? "Point camera at the nutrition facts table"
-                  : "পুষ্টি তথ্যের টেবিলের দিকে ক্যামেরা ধরুন"}
-              </AppText>
-            </View>
-          </View>
 
-          {ocrStatus === "idle" ? (
-            <PrimaryButton
-              title={
-                language === "en" ? "Capture label" : "লেবেল ক্যাপচার করুন"
-              }
-              icon="camera-outline"
-              onPress={() => void handleCaptureLabel()}
-            />
-          ) : null}
-          {ocrError ? (
-            <AppText style={{ color: palette.clay, fontSize: 12 }}>
-              {ocrError}
-            </AppText>
-          ) : null}
-
-          {ocrStatus === "extracting" ? (
-            <Card
-              style={{ alignItems: "center", paddingVertical: 24, gap: 10 }}
-            >
-              <ActivityIndicator size="large" color={palette.green} />
-              <AppText weight="semibold" style={{ fontSize: 14 }}>
-                {language === "en" ? "Extracting..." : "তথ্য বের করা হচ্ছে..."}
-              </AppText>
-              <AppText
-                style={{
-                  color: palette.muted,
-                  fontSize: 12,
-                  textAlign: "center",
-                }}
-              >
-                {language === "en"
-                  ? "Reading nutrition values from the table"
-                  : "টেবিল থেকে পুষ্টিমান পড়া হচ্ছে"}
-              </AppText>
-            </Card>
-          ) : null}
-
-          {ocrStatus === "extracted" ? (
-            <Card style={{ gap: 12 }}>
-              <View
-                style={{
-                  flexDirection: "row",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                }}
-              >
-                <AppText weight="semibold" style={{ fontSize: 14 }}>
-                  {language === "en"
-                    ? "Extracted nutrition values"
-                    : "প্রাপ্ত পুষ্টিমান"}
-                </AppText>
-                <Pill tone="green">
-                  {ocrName ??
-                    (ocrBasis === "per_100ml" ? "per 100 ml" : "per 100 g")}
-                </Pill>
-              </View>
-              <View style={{ gap: 10 }}>
-                {ocrFieldDefs.map((field) => (
-                  <View
-                    key={field.key}
-                    style={{
-                      flexDirection: "row",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      gap: 10,
-                    }}
-                  >
-                    <AppText
-                      weight="medium"
-                      style={{
-                        flex: 1,
-                        fontSize: 12,
-                        color: ocrUncertain.includes(OCR_FIELD[field.key])
-                          ? palette.clay
-                          : palette.ink,
-                      }}
-                    >
-                      {field.label}
-                      {ocrUncertain.includes(OCR_FIELD[field.key])
-                        ? language === "en"
-                          ? " (check)"
-                          : " (যাচাই করুন)"
-                        : ""}
-                    </AppText>
-                    <TextInput
-                      value={ocrValues[field.key]}
-                      onChangeText={(text) =>
-                        setOcrValues((prev) => ({ ...prev, [field.key]: text }))
-                      }
-                      accessibilityLabel={field.label}
-                      style={{
-                        width: 120,
-                        minHeight: 40,
-                        borderRadius: 11,
-                        backgroundColor: palette.paper,
-                        borderWidth: 1,
-                        borderColor: palette.line,
-                        paddingHorizontal: 12,
-                        color: palette.ink,
-                        fontFamily: fontFamily(language),
-                        fontSize: 12,
-                        textAlign: "right",
-                      }}
-                    />
-                  </View>
-                ))}
-              </View>
-              <PrimaryButton
-                title={
-                  language === "en"
-                    ? "Save & view score"
-                    : "সংরক্ষণ ও স্কোর দেখুন"
-                }
-                icon="check-circle-outline"
-                onPress={() => setNqssModalVisible(true)}
-              />
-              <SecondaryButton
-                title={
-                  language === "en" ? "Scan another" : "আরেকটি স্ক্যান করুন"
-                }
-                icon="refresh"
-                onPress={handleResetOcr}
-              />
-            </Card>
-          ) : null}
-
-          <DemoNotice>
-            {language === "en"
-              ? "Values are read from your photo by AI and can be wrong. Check every number against the label before saving. Empty means not on the label, never zero."
-              : "এআই আপনার ছবি থেকে মান পড়ে, ভুল হতে পারে। সংরক্ষণের আগে প্রতিটি সংখ্যা লেবেলের সঙ্গে মিলিয়ে নিন। খালি ঘর মানে লেবেলে নেই, শূন্য নয়।"}
-          </DemoNotice>
-        </>
-      )}
-
-      <Modal
-        visible={nqssModalVisible}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setNqssModalVisible(false)}
-      >
-        <View
-          style={{
-            flex: 1,
-            backgroundColor: "rgba(0,0,0,0.45)",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 24,
-          }}
-        >
-          <Card style={{ width: "100%", maxWidth: 380, gap: 14, padding: 20 }}>
-            <View
-              style={{ flexDirection: "row", alignItems: "center", gap: 10 }}
-            >
-              <MaterialCommunityIcons
-                name="chart-donut"
-                size={24}
-                color={palette.green}
-              />
-              <AppText weight="semibold" style={{ fontSize: 16, flex: 1 }}>
-                {language === "en"
-                  ? "Estimated NQSS score"
-                  : "আনুমানিক NQSS স্কোর"}
-              </AppText>
-            </View>
-            <AppText
-              style={{ fontSize: 13, lineHeight: 20, color: palette.ink }}
-            >
-              {ocrResult?.status === "withheld" || !ocrResult
-                ? language === "en"
-                  ? "Not enough values on this label to give a meaningful score."
-                  : "অর্থবহ স্কোর দেওয়ার মতো যথেষ্ট মান এই লেবেলে নেই।"
-                : language === "en"
-                  ? `Based on these values, ${ocrResult.status === "complete" ? "" : "estimated "}NQSS: ${estimatedScore}/100`
-                  : `এই মানগুলোর ভিত্তিতে ${ocrResult.status === "complete" ? "" : "আনুমানিক "}NQSS: ${estimatedScore}/১০০`}
-            </AppText>
-            <Pill tone={scoreTone(estimatedScore)}>
-              {estimatedScore >= 60
-                ? language === "en"
-                  ? "Good nutrition balance"
-                  : "ভালো পুষ্টি ভারসাম্য"
-                : estimatedScore >= 40
-                  ? language === "en"
-                    ? "Moderate: watch sugar/sodium"
-                    : "মাঝারি, চিনি/সোডিয়াম লক্ষ্য রাখুন"
-                  : language === "en"
-                    ? "Low: high sugar or sodium"
-                    : "কম, অতিরিক্ত চিনি বা সোডিয়াম"}
-            </Pill>
-            <PrimaryButton
-              title={language === "en" ? "Scan another" : "আরেকটি স্ক্যান করুন"}
-              icon="refresh"
-              onPress={handleResetOcr}
-            />
-            <SecondaryButton
-              title={language === "en" ? "Close" : "বন্ধ করুন"}
-              onPress={() => setNqssModalVisible(false)}
-            />
-          </Card>
-        </View>
-      </Modal>
-      <SecondaryButton
-        title={
-          language === "en" ? "Back to NutriScan" : "নিউট্রিস্ক্যানে ফিরুন"
-        }
-        icon="arrow-left"
-        onPress={() => router.back()}
-      />
     </Screen>
+  );
+}
+
+/** Viewfinder frame: corner brackets and a soft scrim, drawn over the camera. */
+function ScanFrame() {
+  const palette = usePalette();
+  const corners = [
+    { top: 14, left: 14, borderTopWidth: 3, borderLeftWidth: 3, borderTopLeftRadius: 14 },
+    { top: 14, right: 14, borderTopWidth: 3, borderRightWidth: 3, borderTopRightRadius: 14 },
+    { bottom: 14, left: 14, borderBottomWidth: 3, borderLeftWidth: 3, borderBottomLeftRadius: 14 },
+    { bottom: 14, right: 14, borderBottomWidth: 3, borderRightWidth: 3, borderBottomRightRadius: 14 },
+  ] as const;
+  return (
+    <View pointerEvents="none" style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }}>
+      {corners.map((corner, index) => (
+        <View
+          key={index}
+          style={{
+            position: "absolute",
+            width: 34,
+            height: 34,
+            borderColor: palette.heroAccent,
+            ...corner,
+          }}
+        />
+      ))}
+      <View
+        style={{
+          position: "absolute",
+          left: 60,
+          right: 60,
+          top: "52%",
+          height: 2,
+          borderRadius: 1,
+          backgroundColor: "rgba(196,232,106,0.55)",
+        }}
+      />
+    </View>
   );
 }
