@@ -65,7 +65,9 @@ services:
     name: nutriscan-web
     runtime: static
     rootDir: app
-    buildCommand: corepack enable && pnpm install --frozen-lockfile && CI=1 pnpm build:web
+    # No corepack line here: a static site's runtime already installs pnpm and its /usr/bin is
+    # read-only, so `corepack enable` fails with EROFS before the build starts.
+    buildCommand: CI=1 pnpm build:web
     staticPublishPath: dist
     routes:
       # Product pages and other dynamic routes fall back to the app shell.
