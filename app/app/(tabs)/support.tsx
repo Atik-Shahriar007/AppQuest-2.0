@@ -1,26 +1,28 @@
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { AppText, Card, DemoNotice, IconTile, PageHeader, Pill, Screen, SecondaryButton, usePalette } from "@/components/nutriscan-ui";
+import { AppText, Card, DemoNotice, GradientPanel, IconTile, PageHeader, Pill, Screen, SecondaryButton, useGradients, usePalette } from "@/components/nutriscan-ui";
+import { RADIUS } from "@/lib/design/tokens";
 import { t } from "@/lib/nutriscan-data";
 import { useNutriScan } from "@/lib/nutriscan-state";
 
 export default function SupportScreen() {
   const { language } = useNutriScan();
   const palette = usePalette();
+  const gradients = useGradients();
   const [showPurpose, setShowPurpose] = useState(true);
   const fundUses = [t(language, "fundsOne"), t(language, "fundsTwo"), t(language, "fundsThree")];
   return (
     <Screen contentStyle={{ gap: 18 }}>
       <PageHeader title={t(language, "support")} subtitle={language === "en" ? "A clear, optional way to help maintain an independent catalog." : "স্বাধীন ক্যাটালগ সচল রাখতে স্বচ্ছ ও ঐচ্ছিক সহায়তার পথ।"} />
-      <Card style={{ backgroundColor: palette.green, borderColor: palette.green, padding: 19 }}>
+      <GradientPanel colors={gradients.hero} radius={RADIUS.xl} style={{ padding: 19, gap: 12 }}>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" }}>
-          <View style={{ width: 46, height: 46, borderRadius: 16, backgroundColor: "rgba(255,255,255,0.14)", alignItems: "center", justifyContent: "center" }}><MaterialCommunityIcons name="heart-outline" size={24} color={palette.white} /></View>
+          <View style={{ width: 46, height: 46, borderRadius: 16, backgroundColor: palette.heroBorder, alignItems: "center", justifyContent: "center" }}><MaterialCommunityIcons name="heart-outline" size={24} color={palette.heroInk} /></View>
           <Pill tone="amber">{t(language, "voluntary")}</Pill>
         </View>
-        <AppText display weight="semibold" style={{ color: palette.white, fontSize: 24, lineHeight: 33 }}>{t(language, "supportTitle")}</AppText>
-        <AppText style={{ color: palette.onGreen, fontSize: 12, lineHeight: 19 }}>{t(language, "supportBody")}</AppText>
-      </Card>
+        <AppText display weight="semibold" style={{ color: palette.heroInk, fontSize: 24, lineHeight: 33 }}>{t(language, "supportTitle")}</AppText>
+        <AppText style={{ color: palette.heroMuted, fontSize: 13, lineHeight: 19 }}>{t(language, "supportBody")}</AppText>
+      </GradientPanel>
       <Card style={{ gap: 12 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 9 }}><IconTile icon="wallet-outline" tone="amber" /><View style={{ flex: 1 }}><AppText weight="semibold" style={{ fontSize: 15 }}>{language === "en" ? "Donation details" : "অনুদানের তথ্য"}</AppText><AppText style={{ color: palette.muted, fontSize: 12 }}>{language === "en" ? "Payment setup not connected" : "পেমেন্ট ব্যবস্থা যুক্ত নয়"}</AppText></View></View>
         <View style={{ flexDirection: "row", gap: 8 }}>

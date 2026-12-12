@@ -59,9 +59,28 @@ export default function CommunityScreen() {
               >
                 <AppText weight="semibold" style={{ color: palette.green, fontSize: 12, fontVariant: ["tabular-nums"] }}>{num(person.rank)}</AppText>
               </View>
-              <View style={{ flex: 1 }}>
-                <AppText weight="semibold" style={{ fontSize: 13 }}>{person.name}</AppText>
-                <AppText style={{ color: palette.muted, fontSize: 12 }}>
+              <View
+                style={{
+                  width: 38,
+                  height: 38,
+                  borderRadius: 14,
+                  backgroundColor: index === 0 ? palette.amberSoft : palette.greenSoft,
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <AppText display weight="bold" style={{ fontSize: 14, color: palette.ink }}>
+                  {person.name
+                    .split(/\s+/)
+                    .filter(Boolean)
+                    .slice(0, 2)
+                    .map((part: string) => part[0]?.toUpperCase() ?? "")
+                    .join("")}
+                </AppText>
+              </View>
+              <View style={{ flex: 1, gap: 1 }}>
+                <AppText weight="semibold" style={{ fontSize: 14 }}>{person.name}</AppText>
+                <AppText style={{ color: palette.muted, fontSize: 11.5 }}>
                   {en ? `${person.approved} approved` : `${bn(person.approved)}টি অনুমোদিত`}
                 </AppText>
               </View>
