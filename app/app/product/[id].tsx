@@ -11,6 +11,7 @@ import {
   DemoNotice,
   PageHeader,
   Pill,
+  Meter,
   ProductRow,
   ScoreRing,
   Screen,
@@ -487,53 +488,64 @@ export default function ProductDetailScreen() {
         }
       />
 
-      <Card
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          padding: 13,
-          gap: 14,
-        }}
-      >
-        <View
-          style={{
-            width: 128,
-            height: 144,
-            borderRadius: 8,
-            backgroundColor: palette.photo,
-            overflow: "hidden",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <Image
-            source={product.image}
-            resizeMode="contain"
-            style={{ width: 118, height: 134 }}
-          />
-        </View>
-        <View style={{ flex: 1, gap: 6 }}>
-          <AppText style={{ color: palette.muted, fontSize: 12 }}>
-            {productBrand(product, language)}
-          </AppText>
-          <AppText display weight="semibold" style={{ fontSize: 21, lineHeight: 27 }}>
-            {productName(product, language)}
-          </AppText>
-          <AppText style={{ color: palette.muted, fontSize: 12 }}>
-            {product.size[language]}
-          </AppText>
-          {product.barcode ? (
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
-              <MaterialCommunityIcons
-                name="barcode-scan"
-                size={13}
-                color={palette.muted}
-              />
-              <AppText style={{ color: palette.muted, fontSize: 12 }}>
-                {product.barcode}
-              </AppText>
+      <Card variant="raised" style={{ padding: 0, gap: 0 }}>
+        <View style={{ flexDirection: "row", padding: 14, gap: 14 }}>
+          <View
+            style={{
+              width: 124,
+              height: 140,
+              borderRadius: 22,
+              backgroundColor: palette.photo,
+              overflow: "hidden",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Image
+              source={product.image}
+              resizeMode="contain"
+              style={{ width: 110, height: 124 }}
+            />
+          </View>
+          <View style={{ flex: 1, gap: 5, justifyContent: "center", minWidth: 0 }}>
+            <AppText
+              style={{ color: palette.muted, fontSize: 10, lineHeight: 13, letterSpacing: 0.7 }}
+              numberOfLines={1}
+            >
+              {productBrand(product, language).toUpperCase()}
+            </AppText>
+            <AppText display weight="semibold" style={{ fontSize: 20, lineHeight: 26 }}>
+              {productName(product, language)}
+            </AppText>
+            <AppText style={{ color: palette.muted, fontSize: 12, lineHeight: 16 }}>
+              {product.size[language]}
+            </AppText>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 3 }}>
+              <Pill tone="neutral">{categoryLabel(product.category, language)}</Pill>
+              {product.catalog?.halal.badge === "caution" ? (
+                <Pill tone="amber" icon="alert-circle-outline">
+                  {language === "en" ? "Check halal" : "হালাল যাচাই"}
+                </Pill>
+              ) : (
+                <Pill tone="green" icon="shield-check-outline">
+                  {language === "en" ? "Halal" : "হালাল"}
+                </Pill>
+              )}
+              {product.catalog?.child.badge === "caution" ? (
+                <Pill tone="clay" icon="baby-face-outline">
+                  {language === "en" ? "Kids: caution" : "শিশু: সতর্কতা"}
+                </Pill>
+              ) : null}
             </View>
-          ) : null}
+            {product.barcode ? (
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 5, marginTop: 2 }}>
+                <MaterialCommunityIcons name="barcode" size={13} color={palette.muted} />
+                <AppText style={{ color: palette.muted, fontSize: 11, fontVariant: ["tabular-nums"] }}>
+                  {product.barcode}
+                </AppText>
+              </View>
+            ) : null}
+          </View>
         </View>
       </Card>
 
@@ -618,9 +630,9 @@ export default function ProductDetailScreen() {
       ) : null}
 
       {product.category === "food" && product.score !== undefined ? (
-        <Card style={{ gap: 14, padding: 15 }}>
+        <Card variant="raised" style={{ gap: 14, padding: 16 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 15 }}>
-            <ScoreRing score={product.score} size={88} />
+            <ScoreRing score={product.score} size={112} showLabel />
             <View style={{ flex: 1, gap: 4 }}>
               <AppText style={{ color: palette.muted, fontSize: 12 }}>
                 {language === "en" ? "NQSS score" : "NQSS স্কোর"}
@@ -638,64 +650,23 @@ export default function ProductDetailScreen() {
 
           <View
             style={{
-              gap: 10,
-              paddingTop: 4,
+              gap: 12,
+              paddingTop: 6,
               borderTopWidth: 1,
               borderTopColor: palette.line,
             }}
           >
-            {product.factors.filter((f) => f.label.en !== "Ingredient quality").map((factor) => {
-              const val = factor.value ?? 0;
-              const barColor =
-                val >= 75
-                  ? palette.green
-                  : val >= 55
-                    ? palette.amber
-                    : palette.clay;
-              return (
-                <View key={factor.label.en} style={{ gap: 5 }}>
-                  <View
-                    style={{
-                      flexDirection: "row",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                    }}
-                  >
-                    <AppText weight="medium" style={{ fontSize: 12 }}>
-                      {factor.label[language]}{" "}
-                      {factor.weight ? (
-                        <AppText style={{ color: palette.muted, fontSize: 12 }}>
-                          ({factor.weight})
-                        </AppText>
-                      ) : null}
-                    </AppText>
-                    <AppText
-                      weight="semibold"
-                      style={{ fontSize: 12, color: barColor }}
-                    >
-                      {factor.value ?? "-"}
-                    </AppText>
-                  </View>
-                  <View
-                    style={{
-                      height: 7,
-                      borderRadius: 4,
-                      backgroundColor: palette.neutralSoft,
-                      overflow: "hidden",
-                    }}
-                  >
-                    <View
-                      style={{
-                        height: "100%",
-                        width: factor.value === null ? 0 : `${Math.max(4, Math.min(100, val))}%`,
-                        borderRadius: 4,
-                        backgroundColor: barColor,
-                      }}
-                    />
-                  </View>
-                </View>
-              );
-            })}
+            {product.factors
+              .filter((f) => f.label.en !== "Ingredient quality")
+              .map((factor) => (
+                <Meter
+                  key={factor.label.en}
+                  label={`${factor.label[language]}${factor.weight ? ` · ${factor.weight}` : ""}`}
+                  value={factor.value ?? 0}
+                  tone={factor.value === null ? "amber" : undefined}
+                  suffix={factor.value === null ? "—" : ""}
+                />
+              ))}
           </View>
 
           <Pressable
