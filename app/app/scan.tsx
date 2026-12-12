@@ -580,17 +580,6 @@ function ScanFrame() {
           }}
         />
       ))}
-      <View
-        style={{
-          position: "absolute",
-          left: 60,
-          right: 60,
-          top: "52%",
-          height: 2,
-          borderRadius: 1,
-          backgroundColor: "rgba(196,232,106,0.55)",
-        }}
-      />
     </View>
   );
 }
