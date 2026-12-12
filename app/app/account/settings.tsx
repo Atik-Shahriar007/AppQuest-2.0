@@ -5,6 +5,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import {
   AppText,
   Card,
+  IconTile,
   PageHeader,
   PrimaryButton,
   Screen,
@@ -13,6 +14,7 @@ import {
   usePalette,
 } from "@/components/nutriscan-ui";
 import { useNutriScan } from "@/lib/nutriscan-state";
+import { RADIUS } from "@/lib/design/tokens";
 import { useAuth } from "@/lib/auth";
 import { trpc } from "@/lib/trpc";
 
@@ -89,7 +91,7 @@ export default function SettingsScreen() {
       />
 
       {/* First on the screen: the two settings people look for most. */}
-      <View style={{ gap: 4 }}>
+      <View style={{ gap: 10 }}>
         <SettingSwitch
           icon="translate"
           label={language === "en" ? "Language" : "ভাষা"}
@@ -354,28 +356,29 @@ function SettingSwitch({
   onChange: (v: string) => void;
 }) {
   const palette = usePalette();
+  const active = value;
+
   return (
-    <View
-      style={{
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 12,
-        paddingVertical: 12,
-        borderBottomWidth: 1,
-        borderBottomColor: palette.line,
-      }}
-    >
-      <MaterialCommunityIcons name={icon} size={20} color={palette.muted} />
-      <AppText weight="medium" style={{ flex: 1, fontSize: 15 }}>
+    <Card style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 11 }}>
+      <IconTile icon={icon} tone="neutral" size={38} />
+      <AppText weight="semibold" style={{ flex: 1, fontSize: 14.5 }}>
         {label}
       </AppText>
       <View
         accessibilityRole="radiogroup"
         accessibilityLabel={label}
-        style={{ flexDirection: "row", borderRadius: 8, borderWidth: 1, borderColor: palette.line, overflow: "hidden" }}
+        style={{
+          flexDirection: "row",
+          padding: 3,
+          borderRadius: RADIUS.pill,
+          backgroundColor: palette.surfaceAlt,
+          borderWidth: 1,
+          borderColor: palette.line,
+          gap: 3,
+        }}
       >
         {options.map((o) => {
-          const on = o.value === value;
+          const on = o.value === active;
           return (
             <Pressable
               key={o.value}
@@ -383,15 +386,29 @@ function SettingSwitch({
               accessibilityState={{ selected: on }}
               accessibilityLabel={o.label}
               onPress={() => onChange(o.value)}
-              style={{ minWidth: 72, minHeight: 36, paddingHorizontal: 12, alignItems: "center", justifyContent: "center", backgroundColor: on ? palette.ink : "transparent" }}
+              hitSlop={4}
+              style={{
+                minWidth: 62,
+                minHeight: 34,
+                paddingHorizontal: 10,
+                borderRadius: RADIUS.pill,
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: on ? palette.card : "transparent",
+                borderWidth: 1,
+                borderColor: on ? palette.line : "transparent",
+              }}
             >
-              <AppText weight="medium" style={{ fontSize: 14, color: on ? palette.paper : palette.ink }}>
+              <AppText
+                weight={on ? "semibold" : "medium"}
+                style={{ fontSize: 12.5, color: on ? palette.ink : palette.muted }}
+              >
                 {o.label}
               </AppText>
             </Pressable>
           );
         })}
       </View>
-    </View>
+    </Card>
   );
 }

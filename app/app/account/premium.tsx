@@ -11,12 +11,15 @@ import {
   AppText,
   Card,
   DemoNotice,
+  GradientPanel,
   PageHeader,
   Pill,
   PrimaryButton,
   Screen,
   SecondaryButton,
   SectionHeading,
+  useElevation,
+  useGradients,
   usePalette,
 } from "@/components/nutriscan-ui";
 import { useAuth } from "@/lib/auth";
@@ -36,6 +39,8 @@ const FINAL = new Set(["CHARGED", "FAILED", "EXPIRED", "PARTIAL"]);
 export default function PremiumScreen() {
   const router = useRouter();
   const palette = usePalette();
+  const gradients = useGradients();
+  const shadow = useElevation();
   const { language, setIsPremium } = useNutriScan();
   const auth = useAuth();
   const en = language === "en";
@@ -260,23 +265,20 @@ export default function PremiumScreen() {
         back={() => router.back()}
       />
 
-      <Card
-        style={{
-          backgroundColor: palette.green,
-          borderColor: palette.green,
-          gap: 8,
-          paddingVertical: 20,
-        }}
+      <GradientPanel
+        colors={gradients.hero}
+        radius={26}
+        style={{ gap: 8, padding: 20, ...shadow.raised }}
       >
         <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
           <MaterialCommunityIcons
             name="crown"
             size={28}
-            color={palette.onGreen}
+            color={palette.heroInk}
           />
           <AppText
             weight="semibold"
-            style={{ fontSize: 18, color: palette.onGreen }}
+            style={{ fontSize: 18, color: palette.heroInk }}
           >
             {signedIn
               ? statusLine
@@ -286,20 +288,20 @@ export default function PremiumScreen() {
           </AppText>
         </View>
         {a && !a.premium && (a.comparePassUses > 0 || a.nouriPassUses > 0) ? (
-          <AppText style={{ color: palette.onGreen, fontSize: 12 }}>
+          <AppText style={{ color: palette.heroInk, fontSize: 12 }}>
             {en
               ? `Passes: ${a.comparePassUses} comparisons, ${a.nouriPassUses} Nouri messages left.`
               : `পাস: ${a.comparePassUses}টি তুলনা, ${a.nouriPassUses}টি নৌরি বার্তা বাকি।`}
           </AppText>
         ) : null}
         {a ? (
-          <AppText style={{ color: palette.onGreen, fontSize: 12 }}>
+          <AppText style={{ color: palette.heroInk, fontSize: 12 }}>
             {en
               ? `Nouri today: ${a.nouriUsedToday} of ${a.nouriDailyLimit} messages.`
               : `আজ নৌরি: ${a.nouriDailyLimit}টির মধ্যে ${a.nouriUsedToday}টি বার্তা।`}
           </AppText>
         ) : null}
-      </Card>
+      </GradientPanel>
 
       {!signedIn ? (
         <PrimaryButton
