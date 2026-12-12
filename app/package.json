@@ -24,6 +24,7 @@
   },
   "dependencies": {
     "@expo-google-fonts/fraunces": "^0.4.1",
+    "@expo-google-fonts/manrope": "^0.4.3",
     "@expo-google-fonts/noto-sans-bengali": "^0.4.4",
     "@expo/metro-runtime": "~57.0.16",
     "@expo/vector-icons": "^15.0.2",
@@ -60,6 +61,7 @@
     "expo-video": "~57.0.4",
     "expo-web-browser": "~57.0.3",
     "express": "^4.22.1",
+    "https-proxy-agent": "^7.0.6",
     "jose": "6.1.0",
     "nativewind": "^4.2.1",
     "postgres": "^4.1.1",
@@ -76,8 +78,7 @@
     "react-native-worklets": "0.10.1",
     "superjson": "^1.13.3",
     "tailwind-merge": "^2.6.0",
-    "zod": "^4.2.1",
-    "https-proxy-agent": "^7.0.6"
+    "zod": "^4.2.1"
   },
   "devDependencies": {
     "@expo/ngrok": "^4.1.3",
