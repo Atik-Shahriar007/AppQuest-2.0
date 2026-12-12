@@ -103,8 +103,8 @@ export default function DiscoverScreen() {
               style={{ color: palette.amberInk, fontSize: 12, lineHeight: 17 }}
             >
               {language === "en"
-                ? "Child Safe Mode is ON, products scoring below 60 are hidden"
-                : "শিশু-নিরাপদ মোড চালু, ৬০-এর নিচে স্কোর করা পণ্য লুকানো আছে"}
+                ? "Child Safe Mode is ON, products marked not suitable for children are hidden"
+                : "শিশু-নিরাপদ মোড চালু, শিশুদের জন্য অনুপযুক্ত পণ্য লুকানো আছে"}
             </AppText>
           </View>
           <Pressable

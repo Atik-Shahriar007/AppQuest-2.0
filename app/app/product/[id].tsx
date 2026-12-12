@@ -323,8 +323,13 @@ export default function ProductDetailScreen() {
   const [expandedRows, setExpandedRows] = useState<string[]>([]);
   const [expandedIngredients, setExpandedIngredients] = useState<number[]>([]);
   const [showPreferencesNote, setShowPreferencesNote] = useState(false);
-  const [nutritionTab, setNutritionTab] = useState<"serving" | "100g">("100g");
+  const [nutritionTab, setNutritionTab] = useState<"serving" | "100g">("serving");
   const product = productById(typeof id === "string" ? id : undefined);
+  // Per serving is the default view; products without a serving size can only show per 100.
+  const activeNutritionTab: "serving" | "100g" =
+    nutritionTab === "serving" && !product?.servingNutrition
+      ? "100g"
+      : nutritionTab;
 
   useEffect(() => {
     if (product && (!halalMode || isHalalEligible(product)))
@@ -408,7 +413,7 @@ export default function ProductDetailScreen() {
     );
 
   const shown =
-    nutritionTab === "serving" && product.servingNutrition
+    activeNutritionTab === "serving" && product.servingNutrition
       ? product.servingNutrition
       : product.nutrition;
   const foodItems = shown?.items ?? [];
@@ -432,7 +437,7 @@ export default function ProductDetailScreen() {
         {language === "en" ? "Nutrient" : "পুষ্টি উপাদান"}
       </AppText>
       <AppText weight="semibold" style={{ fontSize: 12, color: palette.muted }}>
-        {nutritionTab === "100g"
+        {activeNutritionTab === "100g"
           ? product.catalog?.nutrition?.basis === "per_100ml"
             ? language === "en"
               ? "Per 100 ml"
@@ -841,10 +846,10 @@ export default function ProductDetailScreen() {
                     ]
                   : []),
               ]}
-              activeKey={nutritionTab}
+              activeKey={activeNutritionTab}
               onSelect={(k) => setNutritionTab(k as "serving" | "100g")}
             />
-            {nutritionTab === "serving" && product.servingNutrition ? (
+            {activeNutritionTab === "serving" && product.servingNutrition ? (
               <DemoNotice>
                 {language === "en"
                   ? `${product.servingNutrition.serving.en}. Serving size is estimated; the score always uses per 100 values.`

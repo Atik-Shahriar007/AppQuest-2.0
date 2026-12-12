@@ -289,8 +289,8 @@ export default function ProfileHubScreen() {
             title={t(language, "childSafeMode")}
             subtitle={
               language === "en"
-                ? "Highlight products scored 60 or higher"
-                : "৬০ বা তার বেশি স্কোরের পণ্য দেখান"
+                ? "Hide products marked not suitable for children"
+                : "শিশুদের জন্য অনুপযুক্ত পণ্য লুকান"
             }
             right={
               <Pill tone={childSafeMode ? "green" : "neutral"}>

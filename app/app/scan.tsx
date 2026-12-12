@@ -4,7 +4,6 @@ import { CameraView, useCameraPermissions } from "expo-camera";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import {
   ActivityIndicator,
-  Animated,
   Modal,
   Pressable,
   Platform,
@@ -139,8 +138,12 @@ export default function ScanScreen() {
   const [halalBlockedCode, setHalalBlockedCode] = useState("");
   const [permissionMessage, setPermissionMessage] = useState("");
   const [inputMessage, setInputMessage] = useState("");
-  const [mockCameraEnabled, setMockCameraEnabled] = useState(false);
-  const [scanBeam] = useState(() => new Animated.Value(0));
+  // Web can open the device camera through getUserMedia (https or localhost only).
+  const [webCameraSupported, setWebCameraSupported] = useState(true);
+  // Back/front switch for browsers that expose more than one camera.
+  const [facing, setFacing] = useState<"back" | "front">("back");
+  // A live camera reports the same barcode every few hundred milliseconds.
+  const lastScanRef = useRef<{ code: string; at: number } | null>(null);
 
   const [ocrStatus, setOcrStatus] = useState<
     "idle" | "extracting" | "extracted"
@@ -171,26 +174,14 @@ export default function ScanScreen() {
   }, [params.barcode]);
 
   useEffect(() => {
-    if (Platform.OS !== "web" || !mockCameraEnabled) return;
-    const animation = Animated.loop(
-      Animated.sequence([
-        Animated.timing(scanBeam, {
-          toValue: 1,
-          duration: 950,
-          useNativeDriver: true,
-        }),
-        Animated.delay(500),
-        Animated.timing(scanBeam, {
-          toValue: 0,
-          duration: 950,
-          useNativeDriver: true,
-        }),
-        Animated.delay(500),
-      ]),
-    );
-    animation.start();
-    return () => animation.stop();
-  }, [mockCameraEnabled, scanBeam]);
+    // Kept out of render so the static web export and the app render identically.
+    if (Platform.OS !== "web") return;
+    const supported =
+      typeof navigator !== "undefined" &&
+      Boolean(navigator.mediaDevices?.getUserMedia);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (!supported) setWebCameraSupported(false);
+  }, []);
 
   const openCode = (raw: string) => {
     const code = normalizeBarcode(raw);
@@ -222,6 +213,17 @@ export default function ScanScreen() {
       }
     }
   };
+  const handleBarcodeScanned = ({ data }: { data: string }) => {
+    const code = normalizeBarcode(data);
+    if (!code) return;
+    // Ignore the same code while the detector is still reading it (web polls the frame).
+    const now = Date.now();
+    const last = lastScanRef.current;
+    if (last && last.code === code && now - last.at < 2000) return;
+    lastScanRef.current = { code, at: now };
+    openCode(code);
+  };
+
   const openContribution = () =>
     router.push({
       pathname: "/(tabs)/contribute",
@@ -387,7 +389,7 @@ export default function ScanScreen() {
 
       {scanTab === "barcode" ? (
         <>
-          {Platform.OS !== "web" && permission?.granted ? (
+          {permission?.granted ? (
             <View
               style={{
                 height: 245,
@@ -400,14 +402,22 @@ export default function ScanScreen() {
             >
               <CameraView
                 style={{ flex: 1 }}
-                facing="back"
+                facing={facing}
                 barcodeScannerSettings={{
+                  // EAN-13, EAN-8, UPC-A, UPC-E (+ Code 128 for shipping labels).
                   barcodeTypes: ["ean13", "ean8", "upc_a", "upc_e", "code128"],
+                }}
+                onMountError={() => {
+                  setPermissionMessage(
+                    language === "en"
+                      ? "The camera could not start. Check the browser's camera permission, or type the barcode below."
+                      : "ক্যামেরা চালু হয়নি। ব্রাউজারের ক্যামেরা অনুমতি দেখুন, অথবা নিচে বারকোড লিখুন।",
+                  );
                 }}
                 onBarcodeScanned={
                   notFoundCode || halalBlockedCode
                     ? undefined
-                    : ({ data }) => openCode(data)
+                    : handleBarcodeScanned
                 }
               />
               <View
@@ -441,117 +451,44 @@ export default function ScanScreen() {
                     fontSize: 12,
                   }}
                 >
-                  {language === "en"
-                    ? "Place barcode within the frame"
-                    : "বারকোডটি ফ্রেমের ভেতরে রাখুন"}
+                  {permissionMessage
+                    ? permissionMessage
+                    : language === "en"
+                      ? "Place barcode within the frame"
+                      : "বারকোডটি ফ্রেমের ভেতরে রাখুন"}
                 </AppText>
               </View>
-            </View>
-          ) : Platform.OS === "web" && mockCameraEnabled ? (
-            <View style={{ gap: 10 }}>
-              <View
-                style={{
-                  height: 245,
-                  borderRadius: 22,
-                  overflow: "hidden",
-                  backgroundColor: "#18261D",
-                  borderWidth: 1,
-                  borderColor: palette.green,
-                }}
-              >
-                <View
-                  style={{
-                    flex: 1,
+              {Platform.OS === "web" ? (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={
+                    language === "en" ? "Switch camera" : "ক্যামেরা বদলান"
+                  }
+                  onPress={() =>
+                    setFacing((current) =>
+                      current === "back" ? "front" : "back",
+                    )
+                  }
+                  style={({ pressed }) => ({
+                    position: "absolute",
+                    top: 10,
+                    right: 10,
+                    width: 40,
+                    height: 40,
+                    borderRadius: 20,
                     alignItems: "center",
                     justifyContent: "center",
-                    backgroundColor: "#20392B",
-                  }}
+                    backgroundColor: "rgba(24,38,29,0.7)",
+                    opacity: pressed ? 0.75 : 1,
+                  })}
                 >
                   <MaterialCommunityIcons
-                    name="camera-wireless-outline"
-                    size={46}
-                    color="#B8E6C4"
+                    name="camera-flip-outline"
+                    size={21}
+                    color={palette.cameraText}
                   />
-                  <AppText
-                    style={{ color: "#DDF6E3", fontSize: 12, marginTop: 8 }}
-                  >
-                    {language === "en"
-                      ? "Mock camera preview"
-                      : "মক ক্যামেরা প্রিভিউ"}
-                  </AppText>
-                </View>
-                <View
-                  pointerEvents="none"
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <View
-                    style={{
-                      width: "76%",
-                      height: 96,
-                      borderWidth: 2,
-                      borderColor: palette.amber,
-                      borderRadius: 16,
-                      backgroundColor: "rgba(255,255,255,0.04)",
-                    }}
-                  />
-                  <Animated.View
-                    style={{
-                      position: "absolute",
-                      width: "72%",
-                      height: 2,
-                      borderRadius: 2,
-                      backgroundColor: palette.amber,
-                      transform: [
-                        {
-                          translateY: scanBeam.interpolate({
-                            inputRange: [0, 1],
-                            outputRange: [-42, 42],
-                          }),
-                        },
-                      ],
-                    }}
-                  />
-                  <AppText
-                    weight="semibold"
-                    style={{
-                      position: "absolute",
-                      bottom: 17,
-                      color: palette.cameraText,
-                      fontSize: 12,
-                    }}
-                  >
-                    {language === "en"
-                      ? "Mock scan beam is active"
-                      : "মক স্ক্যান বিম সক্রিয়"}
-                  </AppText>
-                </View>
-              </View>
-              <PrimaryButton
-                title={
-                  language === "en"
-                    ? "Simulate barcode scan"
-                    : "বারকোড স্ক্যান অনুকরণ করুন"
-                }
-                icon="barcode-scan"
-                onPress={() => openCode(products[0].barcode)}
-              />
-              <SecondaryButton
-                title={
-                  language === "en"
-                    ? "Exit mock camera"
-                    : "মক ক্যামেরা বন্ধ করুন"
-                }
-                icon="close"
-                onPress={() => setMockCameraEnabled(false)}
-              />
+                </Pressable>
+              ) : null}
             </View>
           ) : (
             <Card
@@ -581,38 +518,48 @@ export default function ScanScreen() {
                 weight="semibold"
                 style={{ fontSize: 15, textAlign: "center" }}
               >
-                {Platform.OS === "web"
+                {!webCameraSupported
                   ? t(language, "cameraUnavailable")
                   : permission?.granted === false
                     ? t(language, "cameraPermission")
                     : t(language, "scannerTitle")}
               </AppText>
-              {Platform.OS === "web" ? (
-                <SecondaryButton
-                  title={
-                    language === "en"
-                      ? "Try mock camera"
-                      : "মক ক্যামেরা চালু করুন"
-                  }
-                  icon="camera-outline"
-                  onPress={() => setMockCameraEnabled(true)}
-                  style={{ alignSelf: "stretch" }}
-                />
-              ) : null}
-              {Platform.OS !== "web" && permission?.granted === false ? (
+              {!webCameraSupported ? (
+                <AppText
+                  style={{
+                    color: palette.muted,
+                    fontSize: 12,
+                    textAlign: "center",
+                    lineHeight: 17,
+                  }}
+                >
+                  {language === "en"
+                    ? "Browsers only open the camera on https:// or localhost. Type the barcode below instead."
+                    : "ব্রাউজার কেবল https:// বা localhost-এ ক্যামেরা খোলে। নিচে বারকোড লিখুন।"}
+                </AppText>
+              ) : permission?.granted !== true ? (
                 <PrimaryButton
                   title={
                     language === "en" ? "Allow camera" : "ক্যামেরার অনুমতি দিন"
                   }
                   icon="camera-outline"
                   onPress={async () => {
-                    const result = await requestPermission();
-                    if (!result.granted)
+                    setPermissionMessage("");
+                    try {
+                      const result = await requestPermission();
+                      if (!result.granted)
+                        setPermissionMessage(
+                          language === "en"
+                            ? "Camera access was not granted. Allow it in the browser's site settings, or type the barcode below."
+                            : "ক্যামেরার অনুমতি মেলেনি। ব্রাউজারের সাইট সেটিংসে অনুমতি দিন, অথবা নিচে বারকোড লিখুন।",
+                        );
+                    } catch {
                       setPermissionMessage(
                         language === "en"
-                          ? "Camera access was not granted. Manual lookup is still available."
-                          : "ক্যামেরার অনুমতি মেলেনি। বারকোড লিখে খুঁজতে পারেন।",
+                          ? "This browser could not open a camera. Type the barcode below."
+                          : "এই ব্রাউজার ক্যামেরা খুলতে পারেনি। নিচে বারকোড লিখুন।",
                       );
+                    }
                   }}
                   style={{ alignSelf: "stretch" }}
                 />

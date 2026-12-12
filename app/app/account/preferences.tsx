@@ -90,8 +90,8 @@ export default function PreferencesScreen() {
           title={t(language, "childSafeMode")}
           subtitle={
             language === "en"
-              ? "Hide products scoring below 60/100"
-              : "৬০/১০০-এর নিচে স্কোর করা পণ্য লুকান"
+              ? "Hide products marked not suitable for children"
+              : "শিশুদের জন্য অনুপযুক্ত পণ্য লুকান"
           }
           value={childSafeMode}
           onValueChange={setChildSafeMode}
@@ -102,8 +102,8 @@ export default function PreferencesScreen() {
             <MaterialCommunityIcons name="information-outline" size={18} color={palette.amberInk} />
             <AppText style={{ flex: 1, color: palette.amberInk, fontSize: 12, lineHeight: 17 }}>
               {language === "en"
-                ? "Products with an NQSS below 60 will be hidden in Discover, search results, and recommendations."
-                : "৬০-এর নিচে NQSS স্কোর থাকা পণ্যগুলো Discover, সার্চ ফলাফল এবং সুপারিশে লুকানো থাকবে।"}
+                ? "Products marked not suitable for children will be hidden in Discover, search results, and recommendations."
+                : "শিশুদের জন্য অনুপযুক্ত হিসেবে চিহ্নিত পণ্যগুলো Discover, সার্চ ফলাফল এবং সুপারিশে লুকানো থাকবে।"}
             </AppText>
           </Card>
         ) : null}
