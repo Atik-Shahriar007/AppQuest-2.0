@@ -73,8 +73,10 @@ services:
         source: /*
         destination: /index.html
     envVars:
+      # The API service name is unique on Render, so this URL must match the actual one
+      # printed in the deploy log, not a name we hoped for.
       - key: EXPO_PUBLIC_API_URL
-        value: https://nutriscan-api.onrender.com
+        value: https://nutriscan-api-ei2v.onrender.com
       - key: EXPO_PUBLIC_SUPABASE_URL
         sync: false
       - key: EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY

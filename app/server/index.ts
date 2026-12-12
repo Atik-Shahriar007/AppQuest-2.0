@@ -7,6 +7,7 @@ import {
   processPendingEvents,
 } from "./applink/callbacks";
 import { capabilities } from "./applink/config";
+import { isProxied } from "./applink/client";
 import { catalogVersion } from "./catalog";
 import { db } from "./db/client";
 import { env } from "./env";
@@ -54,7 +55,9 @@ app.get("/api/health", async (_req, res) => {
       ok: database,
       database,
       catalog: catalogVersion,
-      applink: capabilities(),
+      // proxied: whether outbound AppLink calls go through the static-address proxy. A hosted
+      // platform changes its own outgoing address, and AppLink rejects unregistered ones.
+      applink: { ...capabilities(), proxied: isProxied() },
     });
 });
 
