@@ -7,22 +7,29 @@ import Animated, {
   Easing,
   FadeInDown,
   useAnimatedStyle,
+  useReducedMotion,
   useSharedValue,
   withDelay,
   withRepeat,
   withSequence,
   withTiming,
 } from "react-native-reanimated";
-import Svg, { Circle, Defs, LinearGradient, RadialGradient, Rect, Stop } from "react-native-svg";
+
 import {
   AppText,
+  Card,
+  Glow,
+  GradientPanel,
   PageHeader,
   Screen,
+  ScoreChip,
   SectionHeading,
-  SecondaryButton,
+  scoreFamily,
+  useElevation,
+  useGradients,
   usePalette,
-  type Palette,
 } from "@/components/nutriscan-ui";
+import { RADIUS } from "@/lib/design/tokens";
 import {
   filterProductsByChildSafe,
   filterProductsByHalal,
@@ -46,13 +53,7 @@ const CATEGORY_ICON: Record<Category, IconName> = {
   household: "spray-bottle",
 };
 
-const scoreColor = (palette: Palette, score: number) =>
-  score >= 60 ? palette.green : score >= 40 ? palette.amberInk : palette.clay;
-const scoreSoft = (palette: Palette, score: number) =>
-  score >= 60 ? palette.greenSoft : score >= 40 ? palette.amberSoft : palette.claySoft;
-
-/** Staggered entrance for each block on the page. */
-const enter = (i: number) => FadeInDown.delay(60 + i * 70).duration(420);
+const enter = (i: number) => FadeInDown.delay(50 + i * 60).duration(420);
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -91,7 +92,6 @@ export default function HomeScreen() {
     return [...best.values()].sort((x, y) => (y.score ?? 0) - (x.score ?? 0));
   }, [visibleProducts]);
 
-  // Three real pack photos for the hero, best first.
   const heroPacks = useMemo(
     () => bestPerAisle.filter((p) => p.image !== placeholderImage).slice(0, 3),
     [bestPerAisle],
@@ -101,15 +101,21 @@ export default function HomeScreen() {
   const categories: Category[] = ["food", "personalCare", "household"];
   const openProduct = (id: string) => router.push({ pathname: "/product/[id]", params: { id } });
   const count = visibleProducts.length;
+  const scored = visibleProducts.filter((p) => p.score !== undefined).length;
+  const averageScore = useMemo(() => {
+    const list = visibleProducts.filter((p) => p.category === "food" && p.score !== undefined);
+    if (!list.length) return 0;
+    return Math.round(list.reduce((sum, p) => sum + (p.score ?? 0), 0) / list.length);
+  }, [visibleProducts]);
 
   return (
-    <Screen contentStyle={{ gap: 28 }}>
+    <Screen contentStyle={{ gap: 22 }}>
       <PageHeader title="" />
 
       <Animated.View entering={enter(0)}>
         <Hero
           en={en}
-          count={visibleProducts.filter((p) => p.score !== undefined).length}
+          count={scored}
           packs={heroPacks}
           onScan={() => router.push("/scan")}
           onOpen={openProduct}
@@ -122,28 +128,54 @@ export default function HomeScreen() {
           accessibilityLabel={en ? "Search products" : "পণ্য খুঁজুন"}
           onPress={() => router.push("/(tabs)/discover")}
           style={({ pressed }) => ({
-            minHeight: 52,
-            marginTop: -8,
-            borderRadius: 12,
+            minHeight: 56,
+            borderRadius: RADIUS.lg,
             backgroundColor: palette.card,
             borderWidth: 1,
             borderColor: palette.line,
-            paddingHorizontal: 16,
+            paddingHorizontal: 14,
             flexDirection: "row",
             alignItems: "center",
             gap: 10,
-            opacity: pressed ? 0.85 : 1,
+            opacity: pressed ? 0.88 : 1,
+            transform: [{ scale: pressed ? 0.99 : 1 }],
           })}
         >
-          <MaterialCommunityIcons name="magnify" size={20} color={palette.muted} />
-          <AppText style={{ flex: 1, color: palette.muted, fontSize: 15 }}>
+          <View
+            style={{
+              width: 34,
+              height: 34,
+              borderRadius: 12,
+              backgroundColor: palette.greenSoft,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <MaterialCommunityIcons name="magnify" size={19} color={palette.green} />
+          </View>
+          <AppText style={{ flex: 1, color: palette.muted, fontSize: 14.5 }}>
             {en ? `Search ${count} products` : `${count}টি পণ্য খুঁজুন`}
           </AppText>
-          <MaterialCommunityIcons name="tune-variant" size={18} color={palette.muted} />
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 5,
+              paddingHorizontal: 10,
+              paddingVertical: 6,
+              borderRadius: RADIUS.pill,
+              backgroundColor: palette.surfaceAlt,
+            }}
+          >
+            <MaterialCommunityIcons name="tune-variant" size={14} color={palette.ink} />
+            <AppText weight="semibold" style={{ color: palette.ink, fontSize: 11.5 }}>
+              {en ? "Filters" : "ফিল্টার"}
+            </AppText>
+          </View>
         </Pressable>
       </Animated.View>
 
-      <Animated.View entering={enter(2)} style={{ flexDirection: "row", gap: 12 }}>
+      <Animated.View entering={enter(2)} style={{ flexDirection: "row", gap: 10 }}>
         {categories.map((category) => {
           const n = visibleProducts.filter((p) => p.category === category).length;
           const label =
@@ -152,6 +184,18 @@ export default function HomeScreen() {
               : category === "personalCare"
                 ? t(language, "personalCare")
                 : t(language, "household");
+          const tone =
+            category === "food"
+              ? palette.greenSoft
+              : category === "personalCare"
+                ? palette.accentSoft
+                : palette.amberSoft;
+          const ink =
+            category === "food"
+              ? palette.green
+              : category === "personalCare"
+                ? palette.accentInk
+                : palette.amberInk;
           return (
             <Pressable
               key={category}
@@ -160,8 +204,8 @@ export default function HomeScreen() {
               onPress={() => router.push({ pathname: "/(tabs)/discover", params: { category } })}
               style={({ pressed }) => ({
                 flex: 1,
-                minHeight: 96,
-                borderRadius: 14,
+                minHeight: 108,
+                borderRadius: RADIUS.xl,
                 padding: 12,
                 backgroundColor: palette.card,
                 borderWidth: 1,
@@ -174,19 +218,22 @@ export default function HomeScreen() {
                 style={{
                   width: 36,
                   height: 36,
-                  borderRadius: 10,
-                  backgroundColor: palette.greenSoft,
+                  borderRadius: 13,
+                  backgroundColor: tone,
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <MaterialCommunityIcons name={CATEGORY_ICON[category]} size={20} color={palette.green} />
+                <MaterialCommunityIcons name={CATEGORY_ICON[category]} size={19} color={ink} />
               </View>
               <View style={{ gap: 2 }}>
-                <AppText weight="semibold" numberOfLines={1} style={{ fontSize: 13 }}>
+                <AppText weight="semibold" numberOfLines={1} style={{ fontSize: 12.5 }}>
                   {label}
                 </AppText>
-                <AppText style={{ fontSize: 12, color: palette.muted, fontVariant: ["tabular-nums"] }}>
+                <AppText
+                  style={{ fontSize: 11.5, color: palette.muted, fontVariant: ["tabular-nums"] }}
+                  numberOfLines={1}
+                >
                   {en ? `${n} products` : `${n}টি পণ্য`}
                 </AppText>
               </View>
@@ -205,18 +252,24 @@ export default function HomeScreen() {
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ gap: 12, paddingRight: 4 }}
-            style={{ marginHorizontal: -4 }}
+            contentContainerStyle={{ gap: 12, paddingRight: 6, paddingVertical: 2 }}
+            style={{ marginHorizontal: -2 }}
           >
             {bestPerAisle.slice(0, 10).map((p) => (
               <AisleCard key={p.id} product={p} en={en} onPress={() => openProduct(p.id)} />
             ))}
           </ScrollView>
         ) : (
-          <View style={{ paddingVertical: 12, gap: 8 }}>
-            <AppText style={{ fontSize: 14 }}>{t(language, "halalEmptyBody")}</AppText>
-            <SecondaryButton title={t(language, "turnOffHalalMode")} onPress={() => router.push("/(tabs)/profile")} />
-          </View>
+          <Card style={{ gap: 10, alignItems: "center", paddingVertical: 24 }}>
+            <MaterialCommunityIcons name="shield-off-outline" size={26} color={palette.muted} />
+            <AppText style={{ fontSize: 13.5, textAlign: "center" }}>
+              {t(language, "halalEmptyBody")}
+            </AppText>
+            <SecondaryLink
+              label={t(language, "turnOffHalalMode")}
+              onPress={() => router.push("/(tabs)/profile")}
+            />
+          </Card>
         )}
       </Animated.View>
 
@@ -227,7 +280,7 @@ export default function HomeScreen() {
             action={t(language, "seeAll")}
             onAction={() => router.push("/(tabs)/history")}
           />
-          <View style={{ borderRadius: 14, backgroundColor: palette.card, borderWidth: 1, borderColor: palette.line }}>
+          <Card style={{ paddingVertical: 2, paddingHorizontal: 14, gap: 0 }}>
             {recentProducts.slice(0, 4).map((p, i) => (
               <Pressable
                 key={p.id}
@@ -238,15 +291,24 @@ export default function HomeScreen() {
                   flexDirection: "row",
                   alignItems: "center",
                   gap: 12,
-                  paddingHorizontal: 12,
-                  paddingVertical: 10,
+                  paddingVertical: 11,
                   borderTopWidth: i ? 1 : 0,
                   borderTopColor: palette.line,
                   opacity: pressed ? 0.8 : 1,
                 })}
               >
-                <View style={{ width: 44, height: 44, borderRadius: 8, backgroundColor: palette.photo, alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
-                  <Image source={p.image} resizeMode="contain" style={{ width: 40, height: 40 }} />
+                <View
+                  style={{
+                    width: 46,
+                    height: 46,
+                    borderRadius: 14,
+                    backgroundColor: palette.photo,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    overflow: "hidden",
+                  }}
+                >
+                  <Image source={p.image} resizeMode="contain" style={{ width: 38, height: 38 }} />
                 </View>
                 <View style={{ flex: 1, gap: 2 }}>
                   <AppText weight="semibold" numberOfLines={1} style={{ fontSize: 14 }}>
@@ -257,13 +319,13 @@ export default function HomeScreen() {
                   </AppText>
                 </View>
                 {p.category === "food" && p.score !== undefined ? (
-                  <ScoreChip score={p.score} />
+                  <ScoreChip score={p.score} size="sm" />
                 ) : (
                   <MaterialCommunityIcons name="chevron-right" size={18} color={palette.muted} />
                 )}
               </Pressable>
             ))}
-          </View>
+          </Card>
         </Animated.View>
       ) : null}
 
@@ -273,36 +335,57 @@ export default function HomeScreen() {
           accessibilityLabel={en ? "Ask Nouri" : "নৌরিকে জিজ্ঞেস করুন"}
           onPress={() => router.push("/(tabs)/nouri")}
           style={({ pressed }) => ({
-            borderRadius: 16,
+            borderRadius: RADIUS.xl,
             padding: 16,
-            gap: 12,
+            gap: 13,
             backgroundColor: palette.card,
             borderWidth: 1,
             borderColor: palette.line,
-            opacity: pressed ? 0.9 : 1,
+            opacity: pressed ? 0.92 : 1,
+            transform: [{ scale: pressed ? 0.99 : 1 }],
           })}
         >
           <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-            <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: palette.green, alignItems: "center", justifyContent: "center" }}>
-              <MaterialCommunityIcons name="chat-processing-outline" size={20} color={palette.card} />
+            <View
+              style={{
+                width: 42,
+                height: 42,
+                borderRadius: 15,
+                backgroundColor: palette.green,
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <MaterialCommunityIcons name="chat-processing-outline" size={21} color={palette.onGreen} />
             </View>
             <View style={{ flex: 1, gap: 2 }}>
-              <AppText display weight="semibold" style={{ fontSize: 17 }}>
+              <AppText display weight="semibold" style={{ fontSize: 17, lineHeight: 23 }}>
                 {en ? "Ask Nouri" : "নৌরিকে জিজ্ঞেস করুন"}
               </AppText>
-              <AppText style={{ fontSize: 13, color: palette.muted }}>
+              <AppText style={{ fontSize: 12.5, color: palette.muted, lineHeight: 17 }}>
                 {en ? "Answers straight from the labels" : "সরাসরি লেবেল থেকে উত্তর"}
               </AppText>
             </View>
             <MaterialCommunityIcons name="arrow-right" size={20} color={palette.green} />
           </View>
-          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-            {(en
-              ? ["Which juice has the least sugar?", "Best chanachur for kids"]
-              : ["কোন জুসে চিনি সবচেয়ে কম?", "শিশুদের জন্য সেরা চানাচুর"]
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 7 }}>
+            {(
+              en
+                ? ["Which juice has the least sugar?", "Best chanachur for kids"]
+                : ["কোন জুসে চিনি সবচেয়ে কম?", "শিশুদের জন্য সেরা চানাচুর"]
             ).map((q) => (
-              <View key={q} style={{ borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6, backgroundColor: palette.photo }}>
-                <AppText style={{ fontSize: 12, color: palette.ink }}>{q}</AppText>
+              <View
+                key={q}
+                style={{
+                  borderRadius: RADIUS.pill,
+                  paddingHorizontal: 11,
+                  paddingVertical: 7,
+                  backgroundColor: palette.surfaceAlt,
+                  borderWidth: 1,
+                  borderColor: palette.line,
+                }}
+              >
+                <AppText style={{ fontSize: 11.5, color: palette.ink }}>{q}</AppText>
               </View>
             ))}
           </View>
@@ -311,15 +394,26 @@ export default function HomeScreen() {
 
       <Animated.View
         entering={enter(6)}
-        style={{ borderRadius: 16, padding: 16, gap: 8, backgroundColor: palette.amberSoft }}
+        style={{
+          borderRadius: RADIUS.xl,
+          padding: 15,
+          gap: 8,
+          backgroundColor: palette.amberSoft,
+          borderWidth: 1,
+          borderColor: palette.line,
+        }}
       >
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <MaterialCommunityIcons name="lightbulb-on-outline" size={18} color={palette.amberInk} />
-          <AppText weight="semibold" style={{ flex: 1, fontSize: 12, color: palette.amberInk }}>
-            {en ? "Tip of the day" : "আজকের টিপ"}
+          <MaterialCommunityIcons name="lightbulb-on-outline" size={17} color={palette.amberInk} />
+          <AppText weight="semibold" style={{ flex: 1, fontSize: 11.5, color: palette.amberInk }}>
+            {en ? "TIP OF THE DAY" : "আজকের টিপ"}
           </AppText>
-          <Pressable accessibilityRole="link" hitSlop={8} onPress={() => router.push("/account/tips" as never)}>
-            <AppText weight="medium" style={{ fontSize: 12, color: palette.amberInk }}>
+          <Pressable
+            accessibilityRole="link"
+            hitSlop={8}
+            onPress={() => router.push("/account/tips" as never)}
+          >
+            <AppText weight="semibold" style={{ fontSize: 11.5, color: palette.amberInk }}>
               {t(language, "seeAll")}
             </AppText>
           </Pressable>
@@ -327,23 +421,39 @@ export default function HomeScreen() {
         <AppText display weight="semibold" style={{ fontSize: 17, lineHeight: 23 }}>
           {tip.title[language]}
         </AppText>
-        <AppText style={{ fontSize: 14, lineHeight: 21 }}>{tip.body[language]}</AppText>
+        <AppText style={{ fontSize: 13.5, lineHeight: 20 }}>{tip.body[language]}</AppText>
         <Pressable
           accessibilityRole="link"
           onPress={() => void Linking.openURL(tip.sourceUrl)}
-          style={({ pressed }) => ({ minHeight: 32, flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", opacity: pressed ? 0.72 : 1 })}
+          style={({ pressed }) => ({
+            minHeight: 32,
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 6,
+            alignSelf: "flex-start",
+            opacity: pressed ? 0.7 : 1,
+          })}
         >
-          <MaterialCommunityIcons name="open-in-new" size={14} color={palette.amberInk} />
-          <AppText weight="medium" style={{ color: palette.amberInk, fontSize: 12 }}>
+          <MaterialCommunityIcons name="open-in-new" size={13} color={palette.amberInk} />
+          <AppText weight="medium" style={{ color: palette.amberInk, fontSize: 11.5 }}>
             {tip.sourceTitle}
           </AppText>
         </Pressable>
       </Animated.View>
+
+      <AppText style={{ color: palette.muted, fontSize: 11.5, lineHeight: 17, textAlign: "center" }}>
+        {en
+          ? `${scored} packs scored · average ${averageScore}/100 · estimates from printed panels`
+          : `${scored}টি প্যাকের স্কোর · গড় ${averageScore}/১০০ · লেবেল থেকে আনুমানিক`}
+      </AppText>
     </Screen>
   );
 }
 
-/** Deep green panel with the headline, the scan action and three real packs under a moving scan line. */
+/* ------------------------------------------------------------------ */
+/* Hero                                                                */
+/* ------------------------------------------------------------------ */
+
 function Hero({
   en,
   count,
@@ -358,39 +468,48 @@ function Hero({
   onOpen: (id: string) => void;
 }) {
   const palette = usePalette();
-  return (
-    <View style={{ borderRadius: 20, overflow: "hidden", minHeight: 248 }}>
-      <Svg style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }} width="100%" height="100%" preserveAspectRatio="none">
-        <Defs>
-          <LinearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
-            <Stop offset="0" stopColor="#1E7A55" />
-            <Stop offset="1" stopColor="#0E3F2C" />
-          </LinearGradient>
-          <RadialGradient id="heroGlow" cx="85%" cy="40%" r="60%">
-            <Stop offset="0" stopColor="#E5AA45" stopOpacity="0.28" />
-            <Stop offset="1" stopColor="#E5AA45" stopOpacity="0" />
-          </RadialGradient>
-        </Defs>
-        <Rect width="100%" height="100%" fill="url(#heroBg)" />
-        <Rect width="100%" height="100%" fill="url(#heroGlow)" />
-        <Circle cx="92%" cy="105%" r="90" fill="#FFFFFF" fillOpacity="0.05" />
-        <Circle cx="70%" cy="-10%" r="60" fill="#FFFFFF" fillOpacity="0.04" />
-      </Svg>
+  const gradients = useGradients();
+  const shadow = useElevation();
 
-      <View style={{ flexDirection: "row", padding: 20, gap: 12 }}>
-        <View style={{ flex: 1, gap: 12, justifyContent: "space-between" }}>
-          <View style={{ gap: 8 }}>
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+  return (
+    <GradientPanel
+      colors={gradients.hero}
+      radius={RADIUS.xxl}
+      style={{ ...shadow.raised, minHeight: 260 }}
+    >
+      <Glow color={gradients.heroGlow} size={300} style={{ top: -120, right: -110 }} />
+      <Glow color={palette.heroBorder} size={220} style={{ bottom: -110, left: -70 }} />
+      <View style={{ flexDirection: "row", padding: 18, gap: 10 }}>
+        <View style={{ flex: 1, minWidth: 0, gap: 12, justifyContent: "space-between" }}>
+          <View style={{ gap: 9 }}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
               <PulseDot />
-              <AppText weight="medium" style={{ fontSize: 12, color: "#CFE9DA" }}>
+              <AppText weight="semibold" style={{ fontSize: 11.5, color: palette.heroMuted }}>
                 {en ? `${count} packs scored` : `${count}টি প্যাকের স্কোর`}
               </AppText>
             </View>
-            <AppText display weight="semibold" style={{ fontSize: 25, lineHeight: 30, color: "#FFFFFF" }}>
-              {en ? "Check the pack before you buy" : "কেনার আগে প্যাকেট যাচাই করুন"}
+            <AppText
+              display
+              weight="bold"
+              style={{
+                fontSize: en ? 27 : 23,
+                lineHeight: en ? 31 : 36,
+                letterSpacing: en ? -0.7 : 0,
+                color: palette.heroInk,
+              }}
+            >
+              {en ? "Know what you eat, before you buy" : "কেনার আগে জেনে নিন কী খাচ্ছেন"}
             </AppText>
-            <AppText style={{ fontSize: 13, lineHeight: 19, color: "#CFE9DA" }}>
-              {en ? "A 0 to 100 score, the additives and a better pick" : "০ থেকে ১০০ স্কোর, অ্যাডিটিভ আর ভালো বিকল্প"}
+            <AppText
+              style={{
+                fontSize: 13,
+                lineHeight: 19,
+                color: palette.heroMuted,
+              }}
+            >
+              {en
+                ? "A 0–100 score, the additives behind it, and a better pick on the same shelf."
+                : "০–১০০ স্কোর, পেছনের উপাদান আর একই তাকের ভালো বিকল্প।"}
             </AppText>
           </View>
           <Pressable
@@ -402,64 +521,83 @@ function Hero({
               flexDirection: "row",
               alignItems: "center",
               gap: 8,
-              minHeight: 44,
+              minHeight: 46,
               paddingHorizontal: 16,
-              borderRadius: 12,
-              backgroundColor: "#FFFFFF",
+              borderRadius: RADIUS.lg,
+              backgroundColor: palette.heroSurface,
+              opacity: pressed ? 0.92 : 1,
               transform: [{ scale: pressed ? 0.97 : 1 }],
+              ...shadow.card,
             })}
           >
-            <MaterialCommunityIcons name="barcode-scan" size={18} color="#176A4B" />
-            <AppText weight="semibold" style={{ fontSize: 14, color: "#176A4B" }}>
+            <MaterialCommunityIcons name="barcode-scan" size={18} color={palette.green} />
+            <AppText weight="semibold" style={{ fontSize: 14, color: palette.green }}>
               {en ? "Scan a barcode" : "বারকোড স্ক্যান"}
             </AppText>
+            <MaterialCommunityIcons name="arrow-right" size={16} color={palette.green} />
           </Pressable>
         </View>
 
         <PackStack packs={packs} onOpen={onOpen} photo={palette.photo} />
       </View>
-    </View>
+    </GradientPanel>
   );
 }
 
 /** Three packs fanned out, the front one under a sweeping scan line. */
-function PackStack({ packs, onOpen, photo }: { packs: Product[]; onOpen: (id: string) => void; photo: string }) {
+function PackStack({
+  packs,
+  onOpen,
+  photo,
+}: {
+  packs: Product[];
+  onOpen: (id: string) => void;
+  photo: string;
+}) {
+  const palette = usePalette();
   const beam = useSharedValue(0);
+  const reduced = useReducedMotion();
+
   useEffect(() => {
+    if (reduced) return;
     beam.value = withRepeat(
       withSequence(
-        withTiming(1, { duration: 1400, easing: Easing.inOut(Easing.quad) }),
-        withDelay(300, withTiming(0, { duration: 1400, easing: Easing.inOut(Easing.quad) })),
+        withTiming(1, { duration: 1500, easing: Easing.inOut(Easing.quad) }),
+        withDelay(280, withTiming(0, { duration: 1500, easing: Easing.inOut(Easing.quad) })),
       ),
       -1,
     );
-  }, [beam]);
-  const beamStyle = useAnimatedStyle(() => ({ transform: [{ translateY: 8 + beam.value * 104 }] }));
+  }, [beam, reduced]);
+
+  const beamStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: 8 + beam.value * 100 }],
+  }));
 
   if (!packs.length) return null;
   const [front, ...back] = packs;
-  const W = 92;
-  const H = 128;
+  const W = 86;
+  const H = 118;
+
   return (
-    <View style={{ width: 124, height: 200, alignSelf: "center" }} accessibilityElementsHidden>
+    <View style={{ width: 116, height: 190, alignSelf: "center" }} accessibilityElementsHidden>
       {back.map((p, i) => (
         <View
           key={p.id}
           style={{
             position: "absolute",
-            top: i ? 4 : 44,
-            left: i ? 44 : -14,
-            width: W - 20,
-            height: H - 28,
-            borderRadius: 12,
-            backgroundColor: photo,
+            top: i ? 8 : 46,
+            left: i ? 40 : -12,
+            width: W - 18,
+            height: H - 26,
+            borderRadius: 14,
+            backgroundColor: palette.heroSurface,
             alignItems: "center",
             justifyContent: "center",
-            opacity: 0.92,
-            transform: [{ rotate: i ? "12deg" : "-14deg" }],
+            opacity: 0.9,
+            transform: [{ rotate: i ? "10deg" : "-13deg" }],
           }}
         >
-          <Image source={p.image} resizeMode="contain" style={{ width: W - 32, height: H - 44 }} />
+          <Image source={p.image} resizeMode="contain" style={{ width: W - 30, height: H - 42 }} />
         </View>
       ))}
       <Pressable
@@ -468,27 +606,36 @@ function PackStack({ packs, onOpen, photo }: { packs: Product[]; onOpen: (id: st
         onPress={() => onOpen(front.id)}
         style={{
           position: "absolute",
-          top: 28,
-          left: 16,
+          top: 26,
+          left: 14,
           width: W,
           height: H,
-          borderRadius: 16,
-          backgroundColor: "#FFFFFF",
+          borderRadius: 18,
+          backgroundColor: palette.heroSurface,
           alignItems: "center",
           justifyContent: "center",
           overflow: "hidden",
           shadowColor: "#000",
-          shadowOpacity: 0.25,
-          shadowRadius: 16,
-          shadowOffset: { width: 0, height: 8 },
-          elevation: 8,
+          shadowOpacity: 0.28,
+          shadowRadius: 18,
+          shadowOffset: { width: 0, height: 10 },
+          elevation: 9,
         }}
       >
-        <Image source={front.image} resizeMode="contain" style={{ width: W - 16, height: H - 16 }} />
+        <Image source={front.image} resizeMode="contain" style={{ width: W - 14, height: H - 14 }} />
         <Animated.View
           pointerEvents="none"
           style={[
-            { position: "absolute", top: 0, left: 6, right: 6, height: 2, borderRadius: 1, backgroundColor: "#3DDC97", opacity: 0.9 },
+            {
+              position: "absolute",
+              top: 0,
+              left: 6,
+              right: 6,
+              height: 2,
+              borderRadius: 1,
+              backgroundColor: palette.heroAccent,
+              opacity: 0.9,
+            },
             beamStyle,
           ]}
         />
@@ -497,25 +644,34 @@ function PackStack({ packs, onOpen, photo }: { packs: Product[]; onOpen: (id: st
         <View
           style={{
             position: "absolute",
-            top: 140,
-            left: 66,
-            minWidth: 56,
-            paddingHorizontal: 10,
-            paddingVertical: 6,
-            borderRadius: 12,
-            backgroundColor: "#FFFFFF",
+            top: 132,
+            left: 62,
+            minWidth: 54,
+            paddingHorizontal: 9,
+            paddingVertical: 5,
+            borderRadius: 13,
+            backgroundColor: palette.heroSurface,
             alignItems: "center",
             shadowColor: "#000",
-            shadowOpacity: 0.2,
-            shadowRadius: 10,
-            shadowOffset: { width: 0, height: 4 },
-            elevation: 6,
+            shadowOpacity: 0.22,
+            shadowRadius: 12,
+            shadowOffset: { width: 0, height: 5 },
+            elevation: 7,
           }}
         >
-          <AppText display weight="bold" style={{ fontSize: 20, lineHeight: 24, color: "#176A4B", fontVariant: ["tabular-nums"] }}>
+          <AppText
+            style={{
+              fontSize: 20,
+              lineHeight: 23,
+              color: palette.green,
+              fontFamily: scoreFamily("heavy"),
+              letterSpacing: -0.6,
+              fontVariant: ["tabular-nums"],
+            }}
+          >
             {Math.round(front.score)}
           </AppText>
-          <AppText style={{ fontSize: 10, color: "#718078" }}>/100</AppText>
+          <AppText style={{ fontSize: 9.5, color: palette.muted }}>/100</AppText>
         </View>
       ) : null}
     </View>
@@ -523,61 +679,116 @@ function PackStack({ packs, onOpen, photo }: { packs: Product[]; onOpen: (id: st
 }
 
 function PulseDot() {
+  const palette = usePalette();
   const v = useSharedValue(0);
+  const reduced = useReducedMotion();
   useEffect(() => {
-    v.value = withRepeat(withTiming(1, { duration: 1600, easing: Easing.out(Easing.quad) }), -1);
-  }, [v]);
-  const ring = useAnimatedStyle(() => ({ opacity: 0.6 * (1 - v.value), transform: [{ scale: 1 + v.value * 1.6 }] }));
+    if (reduced) return;
+    v.value = withRepeat(withTiming(1, { duration: 1700, easing: Easing.out(Easing.quad) }), -1);
+  }, [v, reduced]);
+  const ring = useAnimatedStyle(() => ({
+    opacity: 0.55 * (1 - v.value),
+    transform: [{ scale: 1 + v.value * 1.7 }],
+  }));
   return (
-    <View style={{ width: 8, height: 8, alignItems: "center", justifyContent: "center" }}>
-      <Animated.View style={[{ position: "absolute", width: 8, height: 8, borderRadius: 4, backgroundColor: "#3DDC97" }, ring]} />
-      <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: "#3DDC97" }} />
+    <View style={{ width: 9, height: 9, alignItems: "center", justifyContent: "center" }}>
+      <Animated.View
+        style={[
+          { position: "absolute", width: 9, height: 9, borderRadius: 5, backgroundColor: palette.heroAccent },
+          ring,
+        ]}
+      />
+      <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: palette.heroAccent }} />
     </View>
   );
 }
 
-function ScoreChip({ score }: { score: number }) {
+/* ------------------------------------------------------------------ */
+/* Pieces                                                              */
+/* ------------------------------------------------------------------ */
+
+function SecondaryLink({ label, onPress }: { label: string; onPress: () => void }) {
   const palette = usePalette();
   return (
-    <View style={{ minWidth: 40, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8, backgroundColor: scoreSoft(palette, score), alignItems: "center" }}>
-      <AppText weight="semibold" style={{ fontSize: 14, color: scoreColor(palette, score), fontVariant: ["tabular-nums"] }}>
-        {Math.round(score)}
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      style={({ pressed }) => ({
+        minHeight: 40,
+        paddingHorizontal: 14,
+        borderRadius: RADIUS.pill,
+        borderWidth: 1,
+        borderColor: palette.line,
+        backgroundColor: palette.card,
+        alignItems: "center",
+        justifyContent: "center",
+        opacity: pressed ? 0.8 : 1,
+      })}
+    >
+      <AppText weight="semibold" style={{ color: palette.green, fontSize: 13 }}>
+        {label}
       </AppText>
-    </View>
+    </Pressable>
   );
 }
 
-function AisleCard({ product, en, onPress }: { product: Product; en: boolean; onPress: () => void }) {
+function AisleCard({
+  product,
+  en,
+  onPress,
+}: {
+  product: Product;
+  en: boolean;
+  onPress: () => void;
+}) {
   const palette = usePalette();
+  const gradients = useGradients();
+  const shadow = useElevation();
   const language = en ? "en" : "bn";
   const group = product.catalog?.group ?? "";
+
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={`${productName(product, language)}, ${product.score}`}
       onPress={onPress}
       style={({ pressed }) => ({
-        width: 148,
-        marginLeft: 4,
-        borderRadius: 16,
+        width: 158,
+        borderRadius: RADIUS.xl,
         backgroundColor: palette.card,
         borderWidth: 1,
         borderColor: palette.line,
         overflow: "hidden",
-        transform: [{ scale: pressed ? 0.97 : 1 }],
+        transform: [{ scale: pressed ? 0.975 : 1 }],
+        ...shadow.card,
       })}
     >
-      <View style={{ height: 120, backgroundColor: palette.photo, alignItems: "center", justifyContent: "center" }}>
-        <Image source={product.image} resizeMode="contain" style={{ width: 96, height: 96 }} />
-        <View style={{ position: "absolute", top: 8, right: 8 }}>
-          <ScoreChip score={product.score ?? 0} />
+      <View style={{ height: 124, backgroundColor: palette.photo, overflow: "hidden" }}>
+        <GradientPanel
+          colors={gradients.cardSheen}
+          radius={0}
+          style={{ position: "absolute", left: 0, right: 0, top: 0, height: 60 }}
+        />
+        <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
+          <Image source={product.image} resizeMode="contain" style={{ width: 86, height: 86 }} />
+        </View>
+        <View style={{ position: "absolute", top: 10, right: 10 }}>
+          <ScoreChip score={product.score ?? 0} size="sm" />
         </View>
       </View>
       <View style={{ padding: 12, gap: 4 }}>
-        <AppText numberOfLines={1} style={{ fontSize: 11, color: palette.muted }}>
-          {AISLE_LABEL[group]?.[language] ?? group}
+        <AppText
+          weight="semibold"
+          numberOfLines={1}
+          style={{ fontSize: 10, lineHeight: 13, letterSpacing: 0.6, color: palette.muted }}
+        >
+          {(AISLE_LABEL[group]?.[language] ?? group).toUpperCase()}
         </AppText>
-        <AppText weight="semibold" numberOfLines={2} style={{ fontSize: 13, lineHeight: 18, minHeight: 36 }}>
+        <AppText
+          weight="semibold"
+          numberOfLines={2}
+          style={{ fontSize: 13, lineHeight: 18, minHeight: 36 }}
+        >
           {productName(product, language)}
         </AppText>
       </View>
