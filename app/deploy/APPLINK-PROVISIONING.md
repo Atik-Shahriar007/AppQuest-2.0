@@ -30,7 +30,39 @@ Only these three are on the application:
 USSD is not enabled on this application, so `APPLINK_USSD_SEND_URL` and `APPLINK_USSD_CODE`
 stay empty. OTP endpoints work through the subscription and CaaS services.
 
-## Callback URLs set on the portal
+## Hosted: Render (free)
+
+The API and the web app run on Render from `render.yaml`.
+
+| | URL |
+| --- | --- |
+| API | `https://nutriscan-api-ei2v.onrender.com` |
+| Health | `https://nutriscan-api-ei2v.onrender.com/api/health` |
+
+Render appended `-ei2v` to the service name because `nutriscan-api` was taken, so the value in
+`render.yaml` for `EXPO_PUBLIC_API_URL` must match what the deploy log prints. Renaming the
+service changes the URL and breaks the web build.
+
+`DATABASE_URL` must be the **Session pooler** string (port 5432, host `...pooler.supabase.com`).
+The Direct connection string resolves to IPv6 only, and Render has no IPv6, so migrations fail
+with `ENETUNREACH`. That mistake cost one deploy.
+
+`/api/health` reports `applink.proxied`. If that is `false` in production, `APPLINK_PROXY_URL`
+was not set and every AppLink call will fail with E1303.
+
+## Callback URLs the portal must hold
+
+AppLink has to change these itself: the application is read only after approval, so the portal
+cannot be edited by us.
+
+| Callback | Value |
+| --- | --- |
+| SMS receive | `https://nutriscan-api-ei2v.onrender.com/applink/sms/receive` |
+| SMS delivery report | `https://nutriscan-api-ei2v.onrender.com/applink/sms/report` |
+| Subscription notify | `https://nutriscan-api-ei2v.onrender.com/applink/subscription/notify` |
+| CaaS notify | `https://nutriscan-api-ei2v.onrender.com/applink/caas/notify` |
+
+### Historic: tunnel values, now dead
 
 | Callback | Value |
 | --- | --- |

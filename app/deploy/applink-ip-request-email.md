@@ -1,4 +1,4 @@
-Subject: APP_019294 - please allow our two static proxy addresses
+Subject: APP_019294 - two static addresses and updated callback URLs
 
 Dear AppLink Support,
 
@@ -24,9 +24,19 @@ Request
 2. You can keep 103.82.173.153 if removing it needs extra work; it is simply no longer used.
 3. Please reply with one line confirming both were added, so we know when to re-run the test.
 
-One question: since the application is already approved, does changing the allowed host
-addresses need approval again? The field is read only in the portal, and I need to know whether
-to expect a delay before we demo.
+Please also update the four callback URLs. The application now runs on a permanent host, so the
+temporary tunnel addresses registered earlier are dead. The correct values are:
+
+- SMS receive:          https://nutriscan-api-ei2v.onrender.com/applink/sms/receive
+- SMS delivery report:  https://nutriscan-api-ei2v.onrender.com/applink/sms/report
+- Subscription notify:  https://nutriscan-api-ei2v.onrender.com/applink/subscription/notify
+- CaaS notify:          https://nutriscan-api-ei2v.onrender.com/applink/caas/notify
+
+All four answer now, so please verify them against the application record after updating.
+
+One question: since the application is already approved, do changes to the allowed host
+addresses or the callback URLs need approval again? Both fields are read only in the portal, and
+I need to know whether to expect a delay before we demo.
 
 Still open from my earlier email
 - Please confirm that shortcode 21213 is assigned to APP_019294, and that the default sender
