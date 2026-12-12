@@ -6,24 +6,38 @@ Serverless platforms with rotating IPs will not work for AppLink.
 
 ## Free hosting on Render (current)
 
-`render.yaml` at the repo root sets up both parts on Render's free plan:
-`nutriscan-api` (the API) and `nutriscan-web` (the web app as static files).
+`render.yaml` at the repo root sets up both parts on Render's free plan, and both are deployed:
+
+| Part | Live URL |
+| --- | --- |
+| API | `https://nutriscan-api-ei2v.onrender.com` |
+| Web app | `https://nutriscan-web-kglw.onrender.com` |
+
+Render appends a suffix when a service name is already taken, and both names were. The URL is
+therefore not predictable from `render.yaml`: read it from the deploy log every time.
+`nutriscan-web.onrender.com` is a **different** deployment that this repo does not control, so
+never test against it.
+
+A static site's runtime installs pnpm itself and mounts `/usr/bin` read-only, so its build
+command must not start with `corepack enable` (that fails with `EROFS`).
 
 1. **Database.** In Supabase: **Connect → Session pooler → URI**. Use the pooler, not the
    direct connection (Render has no IPv6). Migrations run on every start.
 2. **Blueprint.** render.com → sign in with GitHub → **New → Blueprint** → this repo.
    Render asks for every secret marked `sync: false`. Copy them from `app/.env`, except
    `DATABASE_URL` (step 1). Never set `DEV_JWT_SECRET` here.
-3. **Check.** `https://nutriscan-api.onrender.com/api/health` shows `"ok":true`.
-   If Render gave the service another name, update `EXPO_PUBLIC_API_URL` on `nutriscan-web`.
-4. **Keep it awake.** Free services sleep after 15 idle minutes. In GitHub: **Settings →
-   Secrets and variables → Actions → Variables → New**, `API_URL` =
-   `https://nutriscan-api.onrender.com`. The `Keep API awake` workflow then pings it every
-   10 minutes.
-5. **AppLink IPs.** On the API service: **Connect → Outbound** lists Render's outgoing IPs for
-   the region. Register those with AppLink. They are shared with other Render users, so if
-   AppLink accepts only one IP, sending SMS fails with `E1303`, and the VPS route below is
-   the fix. Receiving callbacks works either way.
+3. **Check.** `https://nutriscan-api-ei2v.onrender.com/api/health` shows `"ok":true`,
+   `"database":true` and `"proxied":true`. If Render gave the service another name, put that
+   name in `EXPO_PUBLIC_API_URL` on the web service. That value is baked into the bundle at
+   build time, so it needs a rebuild to take effect.
+4. **Keep it awake.** Free services sleep after 15 idle minutes. Repository variable `API_URL`
+   is already set to `https://nutriscan-api-ei2v.onrender.com`, so the `Keep API awake`
+   workflow pings it every 10 minutes. A run that reports `skipped` means the variable is
+   empty.
+5. **AppLink IPs.** Render's own outgoing IPs are shared and not stable, so they are not
+   registered. Outbound calls leave through the Fixie proxy (`APPLINK_PROXY_URL`) instead, and
+   AppLink registers those two static addresses. Without the proxy every call fails with
+   `E1303`. See `APPLINK-PROVISIONING.md`.
 
 ### AppLink dashboard values
 

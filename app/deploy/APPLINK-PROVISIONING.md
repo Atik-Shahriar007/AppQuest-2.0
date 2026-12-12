@@ -38,6 +38,10 @@ The API and the web app run on Render from `render.yaml`.
 | --- | --- |
 | API | `https://nutriscan-api-ei2v.onrender.com` |
 | Health | `https://nutriscan-api-ei2v.onrender.com/api/health` |
+| Web app | `https://nutriscan-web-kglw.onrender.com` |
+
+`nutriscan-web.onrender.com` is a different deployment that this repo does not control. An
+earlier check of the wrong host spent a whole deploy cycle chasing a bundle that was never ours.
 
 Render appended `-ei2v` to the service name because `nutriscan-api` was taken, so the value in
 `render.yaml` for `EXPO_PUBLIC_API_URL` must match what the deploy log prints. Renaming the
@@ -84,7 +88,9 @@ all four fields on the portal again. Before a real demo, deploy the API and repl
 the deployed host, which also matches what `deploy/README.md` describes.
 
 The `nutriscan-api.onrender.com` addresses in the earlier draft of this file were never valid:
-that service does not answer.
+Render appended `-ei2v` to the service name, so that host never existed. The tunnel above is
+also dead, which is why the four values in the table at the top of this section have to be
+registered by AppLink.
 
 ## Submission
 

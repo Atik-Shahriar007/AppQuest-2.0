@@ -79,6 +79,8 @@ services:
       # printed in the deploy log, not a name we hoped for.
       - key: EXPO_PUBLIC_API_URL
         value: https://nutriscan-api-ei2v.onrender.com
+      - key: NODE_VERSION
+        value: "22"
       - key: EXPO_PUBLIC_SUPABASE_URL
         sync: false
       - key: EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY
