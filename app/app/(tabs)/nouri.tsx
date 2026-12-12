@@ -13,7 +13,18 @@ import {
 import { useRouter } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { AppText, Screen, fontFamily, usePalette } from "@/components/nutriscan-ui";
+import {
+  AppText,
+  Card,
+  Glow,
+  GradientPanel,
+  Screen,
+  fontFamily,
+  useElevation,
+  useGradients,
+  usePalette,
+} from "@/components/nutriscan-ui";
+import { RADIUS } from "@/lib/design/tokens";
 import { MarkdownView } from "@/components/nouri/markdown-view";
 import { hideTrailingMarker } from "@/shared/nouri-text";
 import { NouriProductCard } from "@/components/nouri/product-card";
@@ -74,17 +85,204 @@ function WorkingLine({ label }: { label: string }) {
   );
 }
 
-function NouriLabel() {
+/* ------------------------------------------------------------------ */
+/* Nouri identity                                                      */
+/* ------------------------------------------------------------------ */
+
+/** The assistant avatar: the brand mark on a soft plate. */
+function NouriAvatar({ size = 30 }: { size?: number }) {
   const palette = usePalette();
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-      <Image source={nouriMark} style={{ width: 18, height: 18, borderRadius: 4 }} />
-      <AppText weight="semibold" style={{ fontSize: 12, color: palette.muted }}>
-        Nouri
-      </AppText>
+    <View
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+        backgroundColor: palette.greenSoft,
+        borderWidth: 1,
+        borderColor: palette.line,
+        alignItems: "center",
+        justifyContent: "center",
+        overflow: "hidden",
+      }}
+    >
+      <Image source={nouriMark} resizeMode="cover" style={{ width: size, height: size }} />
     </View>
   );
 }
+
+function NouriHero({
+  language,
+  compact,
+  onNewChat,
+}: {
+  language: Language;
+  compact: boolean;
+  onNewChat?: () => void;
+}) {
+  const palette = usePalette();
+  const gradients = useGradients();
+  const shadow = useElevation();
+  const en = language === "en";
+
+  return (
+    <GradientPanel
+      colors={gradients.heroSoft}
+      radius={RADIUS.xxl}
+      style={{
+        paddingTop: compact ? 12 : 18,
+        paddingHorizontal: 18,
+        paddingBottom: compact ? 12 : 18,
+        overflow: "hidden",
+        borderWidth: 1,
+        borderColor: palette.line,
+        ...shadow.subtle,
+      }}
+    >
+      <Glow
+        color={palette.glow}
+        size={compact ? 170 : 250}
+        style={{ top: compact ? -70 : -90, right: -70 }}
+      />
+      <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
+        <View style={{ flex: 1, gap: compact ? 2 : 5, minWidth: 0 }}>
+          <AppText
+            display
+            weight="bold"
+            style={{
+              fontSize: compact ? 22 : 31,
+              lineHeight: compact ? 28 : 37,
+              letterSpacing: -0.6,
+            }}
+          >
+            Nouri
+          </AppText>
+          <AppText
+            weight="semibold"
+            style={{ fontSize: compact ? 12 : 13.5, lineHeight: compact ? 16 : 19 }}
+          >
+            {en ? "Your AI Health Assistant" : "আপনার এআই স্বাস্থ্য সহায়ক"}
+          </AppText>
+          {!compact ? (
+            <AppText
+              style={{
+                fontSize: 13.5,
+                lineHeight: 20,
+                color: palette.muted,
+                marginTop: 3,
+                maxWidth: 240,
+              }}
+            >
+              {en
+                ? "Ask anything about nutrition, ingredients, or make healthier choices!"
+                : "পুষ্টি, উপাদান বা স্বাস্থ্যকর সিদ্ধান্ত নিয়ে যা খুশি জিজ্ঞাসা করুন!"}
+            </AppText>
+          ) : null}
+        </View>
+        <View
+          style={{
+            width: compact ? 46 : 88,
+            height: compact ? 46 : 88,
+            borderRadius: compact ? 16 : 44,
+            backgroundColor: palette.card,
+            borderWidth: 1,
+            borderColor: palette.line,
+            alignItems: "center",
+            justifyContent: "center",
+            overflow: "hidden",
+            ...shadow.subtle,
+          }}
+        >
+          <Image source={nouriMark} resizeMode="cover" style={{ width: "100%", height: "100%" }} />
+        </View>
+      </View>
+      {compact && onNewChat ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={en ? "New chat" : "নতুন চ্যাট"}
+          onPress={onNewChat}
+          hitSlop={6}
+          style={({ pressed }) => ({
+            alignSelf: "flex-start",
+            marginTop: 10,
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 6,
+            minHeight: 34,
+            paddingHorizontal: 11,
+            borderRadius: RADIUS.pill,
+            backgroundColor: palette.card,
+            borderWidth: 1,
+            borderColor: palette.line,
+            opacity: pressed ? 0.8 : 1,
+          })}
+        >
+          <MaterialCommunityIcons name="square-edit-outline" size={14} color={palette.green} />
+          <AppText weight="semibold" style={{ color: palette.green, fontSize: 11.5 }}>
+            {en ? "New chat" : "নতুন চ্যাট"}
+          </AppText>
+        </Pressable>
+      ) : null}
+    </GradientPanel>
+  );
+}
+
+const QUESTION_ICONS = ["food-apple-outline", "flask-outline", "cup-outline", "cookie-outline"] as const;
+
+function QuickQuestion({ text, index, onPress }: { text: string; index: number; onPress: () => void }) {
+  const palette = usePalette();
+  const shadow = useElevation();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={text}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        width: "48.4%",
+        minHeight: 86,
+        borderRadius: RADIUS.lg,
+        backgroundColor: palette.card,
+        borderWidth: 1,
+        borderColor: palette.line,
+        padding: 10,
+        gap: 8,
+        justifyContent: "space-between",
+        ...shadow.subtle,
+        opacity: pressed ? 0.85 : 1,
+        transform: [{ scale: pressed ? 0.98 : 1 }],
+      })}
+    >
+      <View style={{ flexDirection: "row", alignItems: "center" }}>
+        <View
+          style={{
+            width: 30,
+            height: 30,
+            borderRadius: 11,
+            backgroundColor: palette.iconPlate,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <MaterialCommunityIcons
+            name={QUESTION_ICONS[index % QUESTION_ICONS.length]}
+            size={16}
+            color={palette.green}
+          />
+        </View>
+        <MaterialCommunityIcons
+          name="chevron-right"
+          size={16}
+          color={palette.muted}
+          style={{ marginLeft: "auto" }}
+        />
+      </View>
+      <AppText weight="medium" numberOfLines={3} style={{ fontSize: 12, lineHeight: 17 }}>
+        {text}
+      </AppText>
+    </Pressable>
+  );
+}
+
 
 const ERRORS: Record<string, { en: string; bn: string }> = {
   daily_limit: {
@@ -105,7 +303,9 @@ const PRODUCT_LINKS = new Map(products.map((p) => [p.name.en.toLowerCase(), p.id
 export default function NouriTab() {
   const router = useRouter();
   const palette = usePalette();
+  const shadow = useElevation();
   const { language, healthProfile, history, nouriHistory, addNouriMessage, clearNouriHistory } = useNutriScan();
+  const en = language === "en";
 
   const [inputText, setInputText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -142,7 +342,11 @@ export default function NouriTab() {
   const scrollToEnd = useCallback(() => {
     requestAnimationFrame(() => scrollRef.current?.scrollToEnd({ animated: true }));
   }, []);
-  useEffect(scrollToEnd, [nouriHistory.length, status, scrollToEnd]);
+  useEffect(() => {
+    // Never scroll the welcome hero away on first mount.
+    if (nouriHistory.length === 0) return;
+    scrollToEnd();
+  }, [nouriHistory.length, status, scrollToEnd]);
   // While text streams in, follow it without animating every frame.
   useEffect(() => {
     if (draft) scrollRef.current?.scrollToEnd({ animated: false });
@@ -229,6 +433,8 @@ export default function NouriTab() {
     return -1;
   })();
 
+  const empty = nouriHistory.length === 0;
+
   const renderMessage = (msg: NouriMessage, index: number) => {
     if (msg.role === "user") {
       return (
@@ -238,10 +444,11 @@ export default function NouriTab() {
               alignSelf: "flex-end",
               maxWidth: "84%",
               backgroundColor: palette.green,
-              borderRadius: 14,
-              borderBottomRightRadius: 4,
+              borderRadius: 18,
+              borderBottomRightRadius: 6,
               paddingHorizontal: 14,
               paddingVertical: 10,
+              ...shadow.subtle,
             }}
           >
             <AppText style={{ fontSize: 15, lineHeight: 22, color: palette.onGreen }}>{msg.text}</AppText>
@@ -253,57 +460,79 @@ export default function NouriTab() {
     const isLast = index === lastNouriIndex && !busy;
     return (
       <Appear key={msg.id}>
-        <View style={{ gap: 10 }}>
-          <NouriLabel />
-          {msg.notice ? (
-            <View style={{ gap: 8 }}>
-              <AppText style={{ fontSize: 14, lineHeight: 21, color: palette.clayInk }}>{msg.text}</AppText>
-              {isLast && lastFailed ? (
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() => send(lastFailed)}
-                  style={({ pressed }) => ({ alignSelf: "flex-start", opacity: pressed ? 0.7 : 1, minHeight: 32, justifyContent: "center" })}
-                >
-                  <AppText weight="semibold" style={{ fontSize: 13, color: palette.green }}>
-                    {language === "en" ? "Try again" : "আবার চেষ্টা করুন"}
-                  </AppText>
-                </Pressable>
-              ) : null}
-            </View>
-          ) : (
-            <MarkdownView text={msg.text} productLinks={PRODUCT_LINKS} onProductPress={openProduct} />
-          )}
-          {cards.length ? (
-            <View style={{ gap: 8, marginTop: 2 }}>
-              {cards.map((p) => (
-                <NouriProductCard key={p.id} product={p} language={language} onPress={() => openProduct(p.id)} />
-              ))}
-            </View>
-          ) : null}
-          {isLast && msg.followups?.length ? (
-            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 4 }}>
-              {msg.followups.map((q) => (
-                <Pressable
-                  key={q}
-                  accessibilityRole="button"
-                  onPress={() => send(q)}
-                  style={({ pressed }) => ({
-                    minHeight: 36,
-                    maxWidth: "100%",
-                    justifyContent: "center",
-                    paddingHorizontal: 12,
-                    paddingVertical: 6,
-                    borderRadius: 8,
-                    borderWidth: 1,
-                    borderColor: palette.line,
-                    backgroundColor: pressed ? palette.neutralSoft : "transparent",
-                  })}
-                >
-                  <AppText style={{ fontSize: 13, color: palette.ink }}>{q}</AppText>
-                </Pressable>
-              ))}
-            </View>
-          ) : null}
+        <View style={{ flexDirection: "row", gap: 9, alignItems: "flex-start" }}>
+          <View style={{ marginTop: 1 }}>
+            <NouriAvatar size={30} />
+          </View>
+          <View style={{ flex: 1, gap: 9, minWidth: 0 }}>
+            {msg.notice ? (
+              <View style={{ gap: 8 }}>
+                <AppText style={{ fontSize: 13.5, lineHeight: 20, color: palette.clayInk }}>{msg.text}</AppText>
+                {isLast && lastFailed ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={() => send(lastFailed)}
+                    style={({ pressed }) => ({
+                      alignSelf: "flex-start",
+                      opacity: pressed ? 0.7 : 1,
+                      minHeight: 32,
+                      justifyContent: "center",
+                    })}
+                  >
+                    <AppText weight="semibold" style={{ fontSize: 13, color: palette.green }}>
+                      {language === "en" ? "Try again" : "আবার চেষ্টা করুন"}
+                    </AppText>
+                  </Pressable>
+                ) : null}
+              </View>
+            ) : (
+              <View
+                style={{
+                  backgroundColor: palette.bubble,
+                  borderRadius: 18,
+                  borderTopLeftRadius: 6,
+                  borderWidth: 1,
+                  borderColor: palette.line,
+                  paddingHorizontal: 14,
+                  paddingVertical: 12,
+                }}
+              >
+                <MarkdownView text={msg.text} productLinks={PRODUCT_LINKS} onProductPress={openProduct} />
+              </View>
+            )}
+            {cards.length ? (
+              <View style={{ gap: 8 }}>
+                {cards.map((p) => (
+                  <NouriProductCard key={p.id} product={p} language={language} onPress={() => openProduct(p.id)} />
+                ))}
+              </View>
+            ) : null}
+            {isLast && msg.followups?.length ? (
+              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+                {msg.followups.map((q) => (
+                  <Pressable
+                    key={q}
+                    accessibilityRole="button"
+                    onPress={() => send(q)}
+                    style={({ pressed }) => ({
+                      minHeight: 36,
+                      maxWidth: "100%",
+                      justifyContent: "center",
+                      paddingHorizontal: 12,
+                      paddingVertical: 7,
+                      borderRadius: RADIUS.pill,
+                      borderWidth: 1,
+                      borderColor: palette.line,
+                      backgroundColor: palette.card,
+                      opacity: pressed ? 0.8 : 1,
+                    })}
+                  >
+                    <AppText style={{ fontSize: 12.5, color: palette.ink }}>{q}</AppText>
+                  </Pressable>
+                ))}
+              </View>
+            ) : null}
+          </View>
         </View>
       </Appear>
     );
@@ -316,44 +545,6 @@ export default function NouriTab() {
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         keyboardVerticalOffset={Platform.OS === "ios" ? 12 : 0}
       >
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            gap: 8,
-            paddingHorizontal: 20,
-            paddingVertical: 8,
-            borderBottomWidth: 1,
-            borderBottomColor: palette.line,
-          }}
-        >
-          <AppText display weight="semibold" style={{ fontSize: 20, flex: 1 }}>
-            Nouri
-          </AppText>
-          {nouriHistory.length ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={language === "en" ? "New chat" : "নতুন চ্যাট"}
-              onPress={newChat}
-              hitSlop={6}
-              style={({ pressed }) => ({
-                flexDirection: "row",
-                alignItems: "center",
-                gap: 6,
-                minHeight: 36,
-                paddingHorizontal: 8,
-                borderRadius: 8,
-                opacity: pressed ? 0.7 : 1,
-              })}
-            >
-              <MaterialCommunityIcons name="square-edit-outline" size={18} color={palette.ink} />
-              <AppText weight="medium" style={{ fontSize: 13 }}>
-                {language === "en" ? "New chat" : "নতুন চ্যাট"}
-              </AppText>
-            </Pressable>
-          ) : null}
-        </View>
-
         <ScrollView
           ref={scrollRef}
           style={{ flex: 1 }}
@@ -361,17 +552,83 @@ export default function NouriTab() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          {nouriHistory.length === 0 ? (
-            <View style={{ gap: 20, paddingTop: 12 }}>
-              <View style={{ gap: 8 }}>
-                <AppText display weight="semibold" style={{ fontSize: 24, lineHeight: 30 }}>
-                  {language === "en" ? "Ask about any pack in the catalog" : "ক্যাটালগের যেকোনো প্যাকেট নিয়ে জিজ্ঞাসা করুন"}
+          <NouriHero
+            language={language}
+            compact={!empty}
+            onNewChat={empty ? undefined : newChat}
+          />
+
+          {empty ? (
+            <>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={en ? "Edit health profile" : "স্বাস্থ্য প্রোফাইল সম্পাদনা"}
+                onPress={() => router.push("/account/health-profile" as any)}
+                style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}
+              >
+                <Card
+                  variant="flat"
+                  style={{
+                    flexDirection: "row",
+                    alignItems: "center",
+                    gap: 11,
+                    paddingVertical: 11,
+                    paddingHorizontal: 12,
+                  }}
+                >
+                  <View
+                    style={{
+                      width: 34,
+                      height: 34,
+                      borderRadius: 12,
+                      backgroundColor: palette.iconPlate,
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <MaterialCommunityIcons name="leaf" size={17} color={palette.green} />
+                  </View>
+                  <View style={{ flex: 1, gap: 1, minWidth: 0 }}>
+                    <AppText weight="semibold" style={{ fontSize: 12, lineHeight: 16 }}>
+                      {en
+                        ? `Based on ${products.length}+ product data and your health profile`
+                        : `${products.length}+ পণ্যের তথ্য ও আপনার স্বাস্থ্য প্রোফাইলের ভিত্তিতে`}
+                    </AppText>
+                    <AppText style={{ fontSize: 11, lineHeight: 15, color: palette.muted }}>
+                      {profileCount > 0
+                        ? en
+                          ? `Personalized and reliable advice · ${profileCount} profile items`
+                          : `ব্যক্তিগত ও নির্ভরযোগ্য পরামর্শ · ${profileCount}টি তথ্য`
+                        : en
+                          ? "Get personalized and reliable advice"
+                          : "ব্যক্তিগত ও নির্ভরযোগ্য পরামর্শ পান"}
+                    </AppText>
+                  </View>
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 1 }}>
+                    <AppText weight="semibold" style={{ fontSize: 11.5, color: palette.green }}>
+                      {en ? "Edit" : "সম্পাদনা"}
+                    </AppText>
+                    <MaterialCommunityIcons name="chevron-right" size={14} color={palette.green} />
+                  </View>
+                </Card>
+              </Pressable>
+
+              <View style={{ gap: 10 }}>
+                <AppText display weight="semibold" style={{ fontSize: 16, lineHeight: 22 }}>
+                  {en ? "Quick Questions" : "দ্রুত প্রশ্ন"}
                 </AppText>
-                <AppText style={{ fontSize: 15, lineHeight: 22, color: palette.ink }}>
-                  {language === "en"
-                    ? `Nouri reads the label data of ${products.length} products and your health profile. It can be wrong, so check the pack for allergens.`
-                    : `নৌরি ${products.length}টি পণ্যের লেবেল তথ্য ও আপনার স্বাস্থ্য প্রোফাইল দেখে উত্তর দেয়। ভুল হতে পারে, তাই অ্যালার্জেনের জন্য প্যাকেট দেখুন।`}
-                </AppText>
+                <View
+                  style={{
+                    flexDirection: "row",
+                    flexWrap: "wrap",
+                    justifyContent: "space-between",
+                    rowGap: 10,
+                  }}
+                >
+                  {suggestions.slice(0, 4).map((q, i) => (
+                    <QuickQuestion key={q} text={q} index={i} onPress={() => send(q)} />
+                  ))}
+                </View>
               </View>
 
               {lastProduct ? (
@@ -379,7 +636,7 @@ export default function NouriTab() {
                   accessibilityRole="button"
                   onPress={() =>
                     send(
-                      language === "en"
+                      en
                         ? `Tell me about ${productName(lastProduct, "en")}`
                         : `${productName(lastProduct, "bn")} সম্পর্কে বলো`,
                     )
@@ -390,80 +647,92 @@ export default function NouriTab() {
                     gap: 12,
                     padding: 8,
                     paddingRight: 12,
-                    borderRadius: 10,
+                    borderRadius: RADIUS.lg,
                     backgroundColor: palette.card,
                     borderWidth: 1,
                     borderColor: palette.line,
                     opacity: pressed ? 0.86 : 1,
                   })}
                 >
-                  <View style={{ width: 44, height: 44, borderRadius: 6, backgroundColor: palette.photo, alignItems: "center", justifyContent: "center" }}>
+                  <View
+                    style={{
+                      width: 44,
+                      height: 44,
+                      borderRadius: 14,
+                      backgroundColor: palette.photo,
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
                     <Image source={lastProduct.image} resizeMode="contain" style={{ width: 38, height: 38 }} />
                   </View>
-                  <View style={{ flex: 1 }}>
-                    <AppText style={{ fontSize: 12, color: palette.muted }}>
-                      {language === "en" ? "Last viewed" : "সর্বশেষ দেখা"}
+                  <View style={{ flex: 1, minWidth: 0 }}>
+                    <AppText style={{ fontSize: 11, color: palette.muted }}>
+                      {en ? "LAST VIEWED" : "সর্বশেষ দেখা"}
                     </AppText>
-                    <AppText weight="semibold" numberOfLines={1} style={{ fontSize: 14 }}>
+                    <AppText weight="semibold" numberOfLines={1} style={{ fontSize: 13.5 }}>
                       {productName(lastProduct, language)}
                     </AppText>
                   </View>
-                  <AppText weight="semibold" style={{ fontSize: 13, color: palette.green }}>
-                    {language === "en" ? "Ask" : "জিজ্ঞাসা"}
+                  <AppText weight="semibold" style={{ fontSize: 12.5, color: palette.green }}>
+                    {en ? "Ask" : "জিজ্ঞাসা"}
                   </AppText>
                 </Pressable>
               ) : null}
 
-              <View>
-                {suggestions.map((q, i) => (
-                  <Pressable
-                    key={q}
-                    accessibilityRole="button"
-                    onPress={() => send(q)}
-                    style={({ pressed }) => ({
-                      flexDirection: "row",
-                      alignItems: "center",
-                      gap: 10,
-                      minHeight: 48,
-                      borderTopWidth: i === 0 ? 3 : 1,
-                      borderTopColor: i === 0 ? palette.ink : palette.line,
-                      opacity: pressed ? 0.7 : 1,
-                    })}
-                  >
-                    <AppText style={{ flex: 1, fontSize: 15, lineHeight: 21 }}>{q}</AppText>
-                    <MaterialCommunityIcons name="arrow-top-right" size={18} color={palette.muted} />
-                  </Pressable>
-                ))}
-              </View>
-
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => router.push("/account/health-profile" as any)}
-                style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1, minHeight: 32, justifyContent: "center" })}
-              >
-                <AppText style={{ fontSize: 13, color: palette.muted }}>
-                  {language === "en"
-                    ? profileCount > 0
-                      ? `Answers use ${profileCount} items from your health profile. `
-                      : "Add conditions or allergies to your health profile for personal answers. "
-                    : profileCount > 0
-                      ? `উত্তরে আপনার স্বাস্থ্য প্রোফাইলের ${profileCount}টি তথ্য ব্যবহার হয়। `
-                      : "ব্যক্তিগত উত্তরের জন্য স্বাস্থ্য প্রোফাইল পূরণ করুন। "}
-                  <AppText weight="semibold" style={{ fontSize: 13, color: palette.green }}>
-                    {language === "en" ? "Edit profile" : "প্রোফাইল সম্পাদনা"}
+              <View style={{ gap: 9 }}>
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 9 }}>
+                  <NouriAvatar size={32} />
+                  <AppText weight="semibold" style={{ fontSize: 15 }}>
+                    {en ? "I'm Nouri!" : "আমি নৌরি!"}
                   </AppText>
-                </AppText>
-              </Pressable>
-            </View>
+                </View>
+                <View
+                  style={{
+                    backgroundColor: palette.bubble,
+                    borderRadius: 18,
+                    borderTopLeftRadius: 6,
+                    borderWidth: 1,
+                    borderColor: palette.line,
+                    paddingHorizontal: 14,
+                    paddingVertical: 12,
+                  }}
+                >
+                  <AppText style={{ fontSize: 13.5, lineHeight: 20 }}>
+                    {en
+                      ? "Feel free to ask me anything about nutrition, ingredients, or healthier choices."
+                      : "পুষ্টি, উপাদান বা স্বাস্থ্যকর সিদ্ধান্ত নিয়ে আমাকে নির্দ্বিধায় জিজ্ঞাসা করুন।"}
+                  </AppText>
+                </View>
+              </View>
+            </>
           ) : (
             nouriHistory.map(renderMessage)
           )}
 
           {busy ? (
-            <View style={{ gap: 10 }}>
-              <NouriLabel />
-              {draft && hideTrailingMarker(draft) ? <MarkdownView text={hideTrailingMarker(draft)} /> : null}
+            <View style={{ flexDirection: "row", gap: 9, alignItems: "flex-start" }}>
+              <View style={{ marginTop: 1 }}>
+                <NouriAvatar size={30} />
+              </View>
+              <View style={{ flex: 1, gap: 8, minWidth: 0 }}>
+              {draft && hideTrailingMarker(draft) ? (
+                <View
+                  style={{
+                    backgroundColor: palette.bubble,
+                    borderRadius: 18,
+                    borderTopLeftRadius: 6,
+                    borderWidth: 1,
+                    borderColor: palette.line,
+                    paddingHorizontal: 14,
+                    paddingVertical: 12,
+                  }}
+                >
+                  <MarkdownView text={hideTrailingMarker(draft)} />
+                </View>
+              ) : null}
               {status ? <WorkingLine label={status} /> : !draft ? <WorkingLine label={language === "en" ? "Writing" : "লিখছি"} /> : null}
+              </View>
             </View>
           ) : null}
         </ScrollView>
@@ -490,25 +759,27 @@ export default function NouriTab() {
           </View>
         ) : null}
 
-        <View style={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 12, width: "100%", maxWidth: 712, alignSelf: "center" }}>
+        <View style={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 10, width: "100%", maxWidth: 712, alignSelf: "center" }}>
           <View
             style={{
               flexDirection: "row",
               alignItems: "flex-end",
               gap: 8,
-              paddingLeft: 14,
+              paddingLeft: 16,
               paddingRight: 6,
               paddingVertical: 6,
-              borderRadius: 12,
-              borderWidth: 1,
-              borderColor: inputText ? palette.muted : palette.line,
+              minHeight: 56,
+              borderRadius: 28,
+              borderWidth: 1.5,
+              borderColor: inputText ? palette.green : palette.line,
               backgroundColor: palette.card,
+              ...shadow.card,
             }}
           >
             <TextInput
               value={inputText}
               onChangeText={setInputText}
-              placeholder={language === "en" ? "Ask about a product or ingredient" : "পণ্য বা উপাদান নিয়ে জিজ্ঞাসা করুন"}
+              placeholder={language === "en" ? "Ask a question..." : "একটি প্রশ্ন করুন..."}
               placeholderTextColor={palette.muted}
               multiline
               maxLength={1500}
@@ -540,9 +811,9 @@ export default function NouriTab() {
                 accessibilityLabel={language === "en" ? "Stop" : "থামান"}
                 onPress={() => abortRef.current?.abort()}
                 style={({ pressed }) => ({
-                  width: 36,
-                  height: 36,
-                  borderRadius: 8,
+                  width: 46,
+                  height: 46,
+                  borderRadius: 23,
                   backgroundColor: palette.ink,
                   alignItems: "center",
                   justifyContent: "center",
@@ -559,19 +830,45 @@ export default function NouriTab() {
                 disabled={!canSend}
                 onPress={() => send()}
                 style={({ pressed }) => ({
-                  width: 36,
-                  height: 36,
-                  borderRadius: 8,
+                  width: 46,
+                  height: 46,
+                  borderRadius: 23,
                   backgroundColor: canSend ? palette.green : palette.neutralSoft,
                   alignItems: "center",
                   justifyContent: "center",
+                  ...(canSend ? shadow.green : shadow.subtle),
                   opacity: pressed ? 0.85 : 1,
+                  transform: [{ scale: pressed ? 0.95 : 1 }],
                 })}
               >
-                <MaterialCommunityIcons name="arrow-up" size={20} color={canSend ? palette.onGreen : palette.muted} />
+                <MaterialCommunityIcons name="arrow-up" size={22} color={canSend ? palette.onGreen : palette.muted} />
               </Pressable>
             )}
           </View>
+        </View>
+
+        <View
+          style={{
+            width: "100%",
+            backgroundColor: palette.surfaceAlt,
+            borderTopWidth: 1,
+            borderTopColor: palette.line,
+            paddingHorizontal: 24,
+            paddingVertical: 9,
+          }}
+        >
+          <AppText
+            style={{
+              fontSize: 10.5,
+              lineHeight: 14.5,
+              color: palette.muted,
+              textAlign: "center",
+            }}
+          >
+            {en
+              ? "AI responses are for guidance only. Always check product labels and consult a healthcare professional if needed."
+              : "এআই উত্তর কেবল নির্দেশনার জন্য। সবসময় পণ্যের লেবেল দেখুন এবং প্রয়োজনে চিকিৎসকের পরামর্শ নিন।"}
+          </AppText>
         </View>
       </KeyboardAvoidingView>
     </Screen>
