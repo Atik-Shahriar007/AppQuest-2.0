@@ -18,6 +18,7 @@ import {
   ChipSelect,
   PrimaryButton,
   fontFamily,
+  scoreFamily,
   usePalette,
 } from "@/components/nutriscan-ui";
 import { products, type Language } from "@/lib/nutriscan-data";
@@ -394,8 +395,10 @@ export default function OnboardingScreen() {
           <Animated.View
             entering={FadeInDown.duration(420)}
             style={{
-              borderRadius: 14,
+              borderRadius: 26,
               backgroundColor: palette.card,
+              borderWidth: 1,
+              borderColor: palette.line,
               overflow: "hidden",
             }}
           >
@@ -409,9 +412,9 @@ export default function OnboardingScreen() {
             >
               <View
                 style={{
-                  width: 76,
-                  height: 96,
-                  borderRadius: 8,
+                  width: 78,
+                  height: 98,
+                  borderRadius: 20,
                   backgroundColor: palette.photo,
                   alignItems: "center",
                   justifyContent: "center",
@@ -443,11 +446,12 @@ export default function OnboardingScreen() {
                   }}
                 >
                   <AppText display
-                    weight="semibold"
                     style={{
-                      fontSize: 30,
-                      lineHeight: 34,
+                      fontFamily: scoreFamily("heavy"),
+                      fontSize: 36,
+                      lineHeight: 40,
                       color: palette.amberInk,
+                      letterSpacing: -1.6,
                       fontVariant: ["tabular-nums"],
                     }}
                   >
@@ -507,10 +511,11 @@ export default function OnboardingScreen() {
                     {hero.better.name[language]}
                   </AppText>
                   <AppText
-                    weight="semibold"
                     style={{
-                      fontSize: 14,
+                      fontFamily: scoreFamily("bold"),
+                      fontSize: 15,
                       color: palette.green,
+                      letterSpacing: -0.4,
                       fontVariant: ["tabular-nums"],
                     }}
                   >
