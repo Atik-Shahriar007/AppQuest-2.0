@@ -1,33 +1,45 @@
-Subject: APP_019294 - please enable CaaS Debit Requests and send callback IPs
+Subject: APP_019294 - every subscriber call returns E1951, needs your side
 
 Dear AppLink Support,
 
-Thank you for adding the two host addresses and the four callback URLs. Outbound calls now
-succeed: `subscription/query-base` returns `S1000` with `baseSize` 0, and the delivery report
-URL you confirmed reaches our server.
+Outbound calls now authenticate correctly: `subscription/query-base` returns `S1000` with
+`baseSize` 0, from the two static addresses you added. Every call that names a subscriber is
+refused, and it is the same error for every address format we tried:
 
-Three items remain on our side before we can demo, all of them portal settings we cannot change.
+    {"statusCode":"E1951","statusDetail":"Format of the address is invalid Or User Already UnRegistered","version":"1.0"}
 
-1. **Enable Debit Requests on the CaaS service.** The CaaS configuration for APP_019294 currently
-   has "Enable Debit Requests: NO" and "Enable In-App Purchasing: NO", with Mobile Account
-   (banglalink) enabled. Our app charges for a pass through `/caas/direct/debit` followed by
-   `/caas/otp/verify`, so with debit requests off the paid flow cannot run at all. Please enable
-   Debit Requests, and confirm whether In-App Purchasing also needs to be on for that flow.
+Affected endpoints, all with the same body:
 
-2. **Callback source IP addresses.** Please send the IP addresses AppLink posts callbacks from.
-   `APPLINK_CALLBACK_ALLOWED_IPS` is currently empty, which means our server accepts a callback
-   from any address on the internet. That is fine for testing and not acceptable for a
-   production deployment, since a forged charging notification could start a charge.
+- `POST /subscription/send` with `action: "1"` (opt in)
+- `POST /sms/send` to the same number
+- `POST /subscription/getSubscriberChargingInfo`
 
-3. **Shortcode confirmation.** Please confirm that shortcode 21213 is assigned to APP_019294 and
-   that the default sender address should be set to it. This has been asked twice and is still
-   unanswered. It matters because a wrong sender alias fails with E1331.
+Address formats tried, all returning E1951 unchanged: `8801969263237`, `tel:8801969263237`,
+`+8801969263237`, `01969263237`, `tel:01969263237`. Since every format gives the identical
+message, the address parsing is not the problem and neither is a subscription state.
 
-One question: our application is read only in the portal since approval. Are these settings
-something you change, or is there an action on our side we are missing?
+The number 01969263237 is the one entered in the application's Whitelisted Numbers field. It is
+also the number we used for the opt-in attempt by SMS: we texted `NUTRI` to 21213 from it, got no
+reply, and `baseSize` stayed 0, so the shortcode route did not create a subscription either.
 
-For context on timing: our evaluation is this week, so a same-day reply on item 1 would decide
-whether the paid flow is included in the demo at all.
+Please check on your side
+
+1. Does APP_019294 actually have 01969263237 registered as a whitelisted MSISDN, and in what
+   format is it stored on your side? If the whitelist expects a different notation than ours, that
+   would explain all five formats failing identically.
+2. Is shortcode 21213 assigned to APP_019294? A message sent to it produced no response and no
+   subscription, which suggests it is routed to another application. This has now been asked
+   three times without an answer.
+3. Does Limited Production require the operator (Banglalink) to add our test number to a
+   separate list before MT SMS and subscription calls are accepted? If so, please request it.
+4. Separately: please enable **Debit Requests** on the CaaS service. It currently reads NO, and our
+   paid pass calls `/caas/direct/debit`, so it cannot run at all.
+
+Timing
+
+Our evaluation is this week. If someone can look at items 1 and 2 today, we can still demonstrate
+a working subscription and a real SMS. Otherwise please tell us plainly that it moves to next
+week, so we plan the demo around what works.
 
 Thank you,
 Atik Shahriar
