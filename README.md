@@ -103,44 +103,9 @@ Personal-care and home-care products are deliberately excluded from NQSS. Their 
 
 ## Application architecture
 
-```mermaid
-flowchart LR
-    Shopper[Shopper]
+![NutriScan application architecture, showing the client, API, and connected services](docs/nutriscan-architecture.png)
 
-    subgraph Client[Expo application: iOS, Android, and web]
-        UI[Expo Router screens]
-        Camera[Expo Camera or manual barcode entry]
-        Snapshot[Bundled product catalog snapshot]
-        Shared[Shared catalog and NQSS TypeScript]
-        UI --> Camera
-        UI --> Snapshot
-        Snapshot --> Shared
-    end
-
-    subgraph Services[Configured services]
-        API[Node.js API: Express and tRPC]
-        Auth[Supabase Auth]
-        DB[(Supabase PostgreSQL via Drizzle)]
-        AI[OpenRouter chat and vision models]
-        AppLink[Banglalink AppLink endpoints]
-    end
-
-    subgraph Hosting[Repository deployment configuration]
-        Web[Render static web service]
-        Server[Render Node API service]
-    end
-
-    Shopper --> UI
-    UI -->|tRPC requests| API
-    UI -->|Sign-in and session| Auth
-    API -->|Verify access tokens| Auth
-    API --> DB
-    API -->|Nouri and label-processing requests| AI
-    API -.->|When provisioned| AppLink
-    AppLink -.->|Configured callbacks| API
-    Web -.->|Serves web build| UI
-    Server -.->|Runs API| API
-```
+[View the editable architecture diagram source](docs/nutriscan-architecture.dot).
 
 The product catalog is built from the repository’s product database into a versioned JSON snapshot bundled with the app. The API can add approved community products. Supabase Auth handles account sessions; the API verifies user tokens and uses PostgreSQL for account-linked records such as profiles, history, favorites, Nouri conversations, contributions, and entitlements. AI and AppLink calls are server-side integrations configured through environment variables.
 

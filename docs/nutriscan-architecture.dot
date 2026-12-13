@@ -1,0 +1,66 @@
+digraph NutriScan {
+  graph [
+    rankdir=TB,
+    bgcolor="#FFFFFF",
+    pad="0.28",
+    nodesep="0.30",
+    ranksep="0.36",
+    splines=ortho,
+    fontname="Arial",
+    fontsize=22,
+    labelloc="t",
+    label="NUTRISCAN · APPLICATION ARCHITECTURE"
+  ];
+  node [shape=plain, fontname="Arial"];
+  edge [
+    color="#477765",
+    fontname="Arial",
+    fontsize=14,
+    fontcolor="#355E4E",
+    penwidth=1.8,
+    arrowsize=0.85
+  ];
+
+  shopper [
+    shape=oval,
+    style="filled",
+    fillcolor="#173E32",
+    color="#173E32",
+    fontcolor="#FFFFFF",
+    fontsize=18,
+    margin="0.22,0.12",
+    label="SHOPPER"
+  ];
+
+  client [label=<
+    <TABLE BORDER="1" COLOR="#2A8A64" CELLBORDER="0" CELLSPACING="0" CELLPADDING="12" BGCOLOR="#F7FBF8">
+      <TR><TD BGCOLOR="#173E32"><FONT COLOR="#FFFFFF" POINT-SIZE="19"><B>CLIENT · NUTRISCAN APP</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="16">Expo Router · React Native · Web</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="16">Barcode scan · camera or manual entry</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="16">Bundled catalog · deterministic food NQSS</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#527263" POINT-SIZE="14">Browser build served by Render static hosting</FONT></TD></TR>
+    </TABLE>
+  >];
+
+  api [label=<
+    <TABLE BORDER="1" COLOR="#5579AB" CELLBORDER="0" CELLSPACING="0" CELLPADDING="12" BGCOLOR="#F7F9FD">
+      <TR><TD BGCOLOR="#254A76"><FONT COLOR="#FFFFFF" POINT-SIZE="19"><B>NUTRISCAN API</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="16">Node.js · Express · tRPC</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="16">Verifies signed-in user access tokens</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#526A88" POINT-SIZE="14">Runs as a Render Node.js service</FONT></TD></TR>
+    </TABLE>
+  >];
+
+  services [label=<
+    <TABLE BORDER="1" COLOR="#C99B38" CELLBORDER="0" CELLSPACING="0" CELLPADDING="12" BGCOLOR="#FFFCF4">
+      <TR><TD BGCOLOR="#72551A"><FONT COLOR="#FFFFFF" POINT-SIZE="19"><B>CONNECTED SERVICES</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#193A63" POINT-SIZE="17"><B>Supabase Auth + PostgreSQL</B></FONT><BR/><FONT POINT-SIZE="15">JWT sessions · Drizzle-backed account data</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#193A63" POINT-SIZE="17"><B>OpenRouter</B></FONT><BR/><FONT POINT-SIZE="15">Nouri assistant and label/OCR requests</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#193A63" POINT-SIZE="17"><B>Banglalink AppLink</B></FONT><BR/><FONT POINT-SIZE="15">Configurable SMS, OTP, subscription, and CaaS calls</FONT><BR/><FONT COLOR="#72551A" POINT-SIZE="14">Callbacks return to the API · requires provisioning</FONT></TD></TR>
+    </TABLE>
+  >];
+
+  shopper -> client [label="opens"];
+  client -> api [label="tRPC over HTTPS"];
+  api -> services [label="server-side requests"];
+}
