@@ -18,6 +18,16 @@ Address formats tried, all returning E1951 unchanged: `8801969263237`, `tel:8801
 `+8801969263237`, `01969263237`, `tel:01969263237`. Since every format gives the identical
 message, the address parsing is not the problem and neither is a subscription state.
 
+To rule out our credentials, address registration or request shape, we ran the same endpoint with
+`destinationAddresses: ["tel:all"]` and it succeeded:
+
+    {"statusCode":"S1000","statusDetail":"Request was successfully processed.",
+     "requestId":"1121320200462767","version":"1.0"}
+
+So `sms/send` accepts our request and returns a real requestId. The refusal is specific to a named
+subscriber address, which points at the whitelist entry or the operator's test list rather than at
+our integration.
+
 The number 01969263237 is the one entered in the application's Whitelisted Numbers field. It is
 also the number we used for the opt-in attempt by SMS: we texted `NUTRI` to 21213 from it, got no
 reply, and `baseSize` stayed 0, so the shortcode route did not create a subscription either.
