@@ -31,11 +31,11 @@ The public web demo can be browsed as a guest. Creating an account is optional f
 
 ## Screenshots
 
-These are genuine screenshots captured from the live application on 13 December 2026. They show the public web experience, not mockups.
+These are genuine screenshots of the public application, not mockups.
 
 | Welcome and product example | Home and food discovery |
 | --- | --- |
-| ![NutriScan live onboarding screen with a product score example](docs/screenshots/onboarding-live-demo.webp) | ![NutriScan live home screen with search, product categories, and food picks](docs/screenshots/home-live-demo.webp) |
+| ![NutriScan live onboarding screen with a product score example](docs/screenshots/onboarding-live-demo.webp) | ![NutriScan home screen with search, product categories, and food picks](docs/screenshots/home-live-demo.png) |
 | Personal-care catalog | Food product score and nutrition breakdown |
 | ![NutriScan live personal-care catalog with no overall grades](docs/screenshots/personal-care-catalog-live-demo.webp) | ![NutriScan live food product detail showing NQSS and its component breakdown](docs/screenshots/product-score-live-demo.webp) |
 
