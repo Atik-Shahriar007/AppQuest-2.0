@@ -59,8 +59,8 @@ export default function ScanScreen() {
   /**
    * Web camera quality: expo-camera asks for `video: { facingMode }` with no
    * resolution, so browsers hand back 640x480 and the preview looks soft on a
-   * high-DPI screen. Raise the same track the barcode detector reads and ask for
-   * continuous autofocus when the device exposes it.
+   * high-DPI screen. Raise the same track the barcode detector reads. Focus is
+   * handled by the CameraView `autofocus` prop, so it is not touched here.
    */
   useEffect(() => {
     if (Platform.OS !== "web" || !permission?.granted) return;
@@ -76,16 +76,10 @@ export default function ScanScreen() {
       clearInterval(timer);
       void (async () => {
         try {
-          // focusMode is an image-capture extension missing from lib.dom.
-          const caps = (track.getCapabilities?.() ?? {}) as MediaTrackCapabilities & {
-            focusMode?: string[];
-          };
+          const caps = (track.getCapabilities?.() ?? {}) as MediaTrackCapabilities;
           const constraints: Record<string, unknown> = {};
           if (caps.width?.max) constraints.width = { ideal: Math.min(1920, caps.width.max) };
           if (caps.height?.max) constraints.height = { ideal: Math.min(1080, caps.height.max) };
-          if (Array.isArray(caps.focusMode) && caps.focusMode.includes("continuous")) {
-            constraints.focusMode = "continuous";
-          }
           if (Object.keys(constraints).length) {
             await track.applyConstraints(constraints as MediaTrackConstraints);
           }
@@ -183,6 +177,13 @@ export default function ScanScreen() {
               <CameraView
                 style={{ flex: 1 }}
                 facing={facing}
+                /**
+                 * expo-camera defaults `autoFocus` to "off", which its web layer maps
+                 * to focusMode "manual" — the lens locks a frame after mount, so the
+                 * preview goes sharp then blurry. Web needs "on" (= continuous);
+                 * iOS documents "off" as focus-when-needed, and Android ignores it.
+                 */
+                autofocus={Platform.OS === "web" ? "on" : "off"}
                 barcodeScannerSettings={{
                   // EAN-13, EAN-8, UPC-A, UPC-E (+ Code 128 for shipping labels).
                   barcodeTypes: ["ean13", "ean8", "upc_a", "upc_e", "code128"],
