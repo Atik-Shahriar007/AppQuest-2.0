@@ -31,17 +31,25 @@ The public web demo can be browsed as a guest. Creating an account is optional f
 
 ## Screenshots
 
-These are genuine screenshots of the public application, not mockups.
+The nine mobile screenshots are arranged in the numbered order supplied.
 
-| Welcome and product example | Home and food discovery |
-| --- | --- |
-| ![NutriScan live onboarding screen with a product score example](docs/screenshots/onboarding-live-demo.webp) | ![NutriScan home screen with search, product categories, and food picks](docs/screenshots/home-live-demo.png) |
-| Personal-care catalog | Food product score and nutrition breakdown |
-| ![NutriScan live personal-care catalog with no overall grades](docs/screenshots/personal-care-catalog-live-demo.webp) | ![NutriScan live food product detail showing NQSS and its component breakdown](docs/screenshots/product-score-live-demo.webp) |
-
-| Personal-care product details |
-| --- |
-| ![NutriScan live personal-care detail showing ingredient information without an NQSS grade](docs/screenshots/personal-care-product-live-demo.webp) |
+<table width="100%">
+  <tr>
+    <td align="center" valign="top"><strong>1. Home and food discovery</strong><br><a href="docs/screenshots/01-home-food-discovery.png"><img src="docs/screenshots/01-home-food-discovery.png" width="190" alt="Home and food discovery screen"></a></td>
+    <td align="center" valign="top"><strong>2. Food products catalog</strong><br><a href="docs/screenshots/02-food-products-catalog.png"><img src="docs/screenshots/02-food-products-catalog.png" width="190" alt="Food products catalog screen"></a></td>
+    <td align="center" valign="top"><strong>3. Food product score and nutrition breakdown</strong><br><a href="docs/screenshots/03-food-product-score-nutrition-breakdown.png"><img src="docs/screenshots/03-food-product-score-nutrition-breakdown.png" width="190" alt="Food product score and nutrition breakdown screen"></a></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><strong>4. Personal-care catalog</strong><br><a href="docs/screenshots/04-personal-care-catalog.png"><img src="docs/screenshots/04-personal-care-catalog.png" width="190" alt="Personal-care catalog screen"></a></td>
+    <td align="center" valign="top"><strong>5. Personalized AI health assistance</strong><br><a href="docs/screenshots/05-personalized-ai-health-assistance.png"><img src="docs/screenshots/05-personalized-ai-health-assistance.png" width="190" alt="Personalized AI health assistance screen"></a></td>
+    <td align="center" valign="top"><strong>6. Profile</strong><br><a href="docs/screenshots/06-profile.png"><img src="docs/screenshots/06-profile.png" width="190" alt="Profile screen"></a></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><strong>7. Advanced food comparison</strong><br><a href="docs/screenshots/07-advanced-food-comparison.png"><img src="docs/screenshots/07-advanced-food-comparison.png" width="190" alt="Advanced food comparison screen"></a></td>
+    <td align="center" valign="top"><strong>8. Barcode scanner</strong><br><a href="docs/screenshots/08-barcode-scanner.png"><img src="docs/screenshots/08-barcode-scanner.png" width="190" alt="Barcode scanner screen"></a></td>
+    <td align="center" valign="top"><strong>9. Daily nutrition facts</strong><br><a href="docs/screenshots/09-daily-nutrition-facts.png"><img src="docs/screenshots/09-daily-nutrition-facts.png" width="190" alt="Daily nutrition facts screen"></a></td>
+  </tr>
+</table>
 
 ## The problem NutriScan addresses
 
