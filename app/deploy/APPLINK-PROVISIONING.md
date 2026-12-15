@@ -23,8 +23,8 @@ Only these three are on the application:
 
 | Service | Settings |
 | --- | --- |
-| SMS | MO on, MT on, shortcode `21213`, keyword `NUTRI`, default sender address `21213`, delivery reports on to `/applink/sms/report`, MT charging 2.00 BDT to subscriber |
-| CaaS | Charging notification URL set, Mobile Account (Banglalink) on, 20% service charge, Debit Requests off, In-App Purchasing off |
+| SMS | MO on, MT on, shortcode `21213`, keyword `nutriscan`, default sender `NutriScan`, delivery reports enabled. The portal shows MO and MT traffic charging off. |
+| CaaS | Charging notification URL set, Mobile Account (Banglalink) on, 20% service charge, Debit Requests and In-App Purchasing on, OTP required, subscription not required, displayed range BDT 1–50 |
 | Subscription | Response messages set, notification URL set, OTP API based subscription **on**, charging monthly 30.00 BDT |
 
 USSD is not enabled on this application, so `APPLINK_USSD_SEND_URL` and `APPLINK_USSD_CODE`
@@ -54,7 +54,7 @@ with `ENETUNREACH`. That mistake cost one deploy.
 `/api/health` reports `applink.proxied`. If that is `false` in production, `APPLINK_PROXY_URL`
 was not set and every AppLink call will fail with E1303.
 
-## Callback URLs the portal must hold
+## Callback URLs verified in the portal on 15 December 2026
 
 AppLink has to change these itself: the application is read only after approval, so the portal
 cannot be edited by us.
@@ -65,6 +65,66 @@ cannot be edited by us.
 | SMS delivery report | `https://nutriscan-api-ei2v.onrender.com/applink/sms/report` |
 | Subscription notify | `https://nutriscan-api-ei2v.onrender.com/applink/subscription/notify` |
 | CaaS notify | `https://nutriscan-api-ei2v.onrender.com/applink/caas/notify` |
+
+## Local phone-flow rehearsal
+
+Use the development database only. The simulator and real AppLink must not share a database.
+Run from `app/` after installing dependencies and applying the local migrations. The catalog is bundled.
+Keep the Supabase public settings for ordinary app sign-in. Never put a carrier password, proxy or database URL into an `EXPO_PUBLIC_` variable.
+
+Set these development-only values in the ignored `.env` alongside your local database and Supabase configuration.
+
+```dotenv
+APPLINK_APP_ID=APP_019294
+APPLINK_PASSWORD=mock-password
+APPLINK_SMS_SHORTCODE=21213
+APPLINK_CALLBACK_ALLOWED_IPS=127.0.0.1,::1
+APPLINK_SMS_SEND_URL=http://127.0.0.1:8089/sms/send
+APPLINK_OTP_REQUEST_URL=http://127.0.0.1:8089/otp/request
+APPLINK_OTP_VERIFY_URL=http://127.0.0.1:8089/otp/verify
+APPLINK_SUBSCRIPTION_SEND_URL=http://127.0.0.1:8089/subscription/send
+APPLINK_SUBSCRIPTION_QUERY_BASE_URL=http://127.0.0.1:8089/subscription/query-base
+APPLINK_SUBSCRIPTION_CHARGING_INFO_URL=http://127.0.0.1:8089/subscription/getSubscriberChargingInfo
+APPLINK_CAAS_DEBIT_URL=http://127.0.0.1:8089/caas/direct/debit
+APPLINK_CAAS_OTP_VERIFY_URL=http://127.0.0.1:8089/caas/otp/verify
+```
+
+1. With local PostgreSQL running, use `npm run demo:local`. Open http://localhost:8119 in Firefox. The API runs on port 3000 and the carrier simulator on 8089.
+2. Sign in, then open **Profile → Premium**. Verify **Local simulation** before proceeding. Use a dummy 019 or 014 number such as `01912345678`. Skip the free trial. The same number can only be linked to one account.
+3. Select **Subscribe**, read the recurring price and tick consent. Send the code and confirm with `123456`. Check that the subscription reads REGISTERED. A wrong code should allow a retry on the same request.
+4. Open **SMS alerts and test message**. Select **Send one test SMS**, then **Check delivery**. Expect DELIVERED. A test does not enable recurring alerts. Optionally turn recall alerts on and off.
+5. Return to Premium. Choose **Cancel subscription**, then **Confirm cancellation**. Check UNREGISTERED. The SMS toggle alone cannot cancel recurring billing.
+6. With no active Premium entitlement, choose **Buy 24-hour pass**. Use the same dummy number, confirm the one-time BDT 10 disclosure and enter `654321`. Check the expiry, advanced comparisons and Nouri's 20 messages per day limit. The charge callback grants the pass. No new subscription should appear.
+
+Simulated OTPs do not send SMS or move money. Supabase sign-in and any actual Nouri conversations still use their configured services. Stop the demo with Ctrl+C. A restart clears the simulated carrier's in-memory state, while the local database retains its saved records.
+
+## Live checklist for the whitelisted phone
+
+1. Deploy the matching web and server changes together after review. Keep the live password, static proxy and production database on Render. Never upload the local `.env`. The eight endpoints above must instead use `https://api.applink.com.bd` with the same paths. Leave USSD and the development JWT secret unset.
+2. Ask AppLink Support for the exact inbound source IP addresses for CaaS notifications and SMS callbacks. Set the comma-separated list on **nutriscan-api → Environment → APPLINK_CALLBACK_ALLOWED_IPS**. These are distinct from the two outbound proxy IPs. Confirm which sender addresses reach the API through the trusted proxy. The current implementation expects individual addresses, not CIDR ranges. Without the list, the updated production server disables new CaaS payments and ignores unsigned delivery reports and inbound SMS. Subscription notifications must include the matching application ID and password.
+3. Confirm the BDT 10 denomination with Support before a real debit. The portal displays a range and also mentions restricted denominations. The recurring BDT 30 rate is confirmed by the team. The OTP request does not set the recurring rate. Check the actual operator disclosure before confirming any payment.
+4. Open [API health](https://nutriscan-api-ei2v.onrender.com/api/health) to wake the free instance. Expect `ok`, `database`, `applink.proxied`, `phoneLink`, `subscription`, `sms`, `callbackIpsConfigured` and `payments` to be true, with `simulated` false. These are configuration checks. They cannot prove carrier delivery.
+5. Open [NutriScan](https://nutriscan-web-kglw.onrender.com/). Follow the same steps above with the whitelisted Banglalink number and real codes. Only confirm if willing to incur charges. Subscription and pass together can cost BDT 40 plus any applicable charges. Cancellation stops future renewal and does not guarantee a refund. Never share OTPs. Check the SIM inbox and balance and record the time of each test.
+6. If Premium is already active from a trial or pass, the server prevents a redundant pass purchase. If testing only the day pass, skip subscription entirely. For the full walkthrough, test subscription, SMS and cancellation first, then buy a pass only after all other Premium access has ended.
+
+### How to interpret results
+
+- **Subscription** uses `/otp/request` and `/otp/verify`. The code is valid for five minutes. REGISTERED or TRIAL unlocks access. INITIAL and REG_PENDING are not active. **Check with Banglalink** requests the status of the linked number. Cancellation uses `/subscription/send` with action `"0"`.
+- **SMS** uses a separate `/sms/send` to the verified active subscriber. SUBMITTED or ACCEPTED does not establish delivery. Check the inbox and the receipt. The test is limited to once per minute. Never use `tel:all` to test one phone.
+- **CaaS** uses `/caas/direct/debit` followed by `/caas/otp/verify`. P1003 means waiting for a code. The server uses the original requestCorrelator and grants access only after matching full settlement. If uncertain, check the previous payment and contact support instead of paying again.
+- **Optional shortcode route**. Support confirmed that texting exactly `nutriscan` to `21213` from the whitelisted SIM can initiate a subscription. It is unnecessary for in-app purchases. It may trigger billing and cannot by itself identify a signed-in NutriScan user. Do not combine both routes in the same test.
+- **E1951** can mean invalid address or unregistered subscriber. A whitelisted number is permitted to test but is not automatically subscribed. A successful base query or broadcast cannot prove delivery to a named SIM. If OTP fails, save endpoint, code, time in Bangladesh and request ID if available. Do not include passwords, proxy URLs or codes in logs or support tickets.
+
+### Suggested support request
+
+> For APP_019294, please confirm the current callback source IPs for CaaS charging, SMS delivery reports, incoming SMS and subscription notifications, and confirm whether BDT 10.00 is an allowed Mobile Account debit denomination with OTP. Please also confirm the final subscriber cost including tax.
+
+## Archive
+
+The notes below are historical. Use the current Render and simulator settings above.
+
+<details>
+<summary>Earlier provisioning, tunnels and host troubleshooting</summary>
 
 ### Historic: tunnel values, now dead
 
@@ -92,7 +152,7 @@ Render appended `-ei2v` to the service name, so that host never existed. The tun
 also dead, which is why the four values in the table at the top of this section have to be
 registered by AppLink.
 
-## Submission
+## Historical submission notes
 
 `Send for approval` is the last button in the wizard, on the Settings step. It submits each
 service separately, and a failure part way through leaves the application unusable: the wizard
@@ -110,12 +170,12 @@ PUT /prov-api/v2/life-cycle/request/APP_019294
 Read the current state at any time with `GET /prov-api/v2/app/APP_019294`; both need the
 `X-PROVISIONING-JWT` value from `localStorage`.
 
-## Access control
+## Original access control (superseded)
 
 | Field | Value |
 | --- | --- |
 | Allowed Host Address(es) | `103.82.173.153` |
-| Whitelisted Numbers | `8801969263237` (national form `01969263237`) |
+| Whitelisted Numbers | `test SIM on file with AppLink` |
 | Default Sender Address | `21213` |
 
 The default sender address is what subscribers see on an MT message, and it must be an alias
@@ -130,7 +190,7 @@ request unanswered.
 `103.82.173.153` is IUT's shared campus address. It has already moved once (see below). Add a
 second address on a new line if a teammate calls from somewhere else.
 
-## Credentials
+## Original local configuration (superseded)
 
 The API key arrived by email on 6 Dec 2026 and lives in `app/.env` as `APPLINK_PASSWORD`.
 It is not in this file and not in the repository: `.env` is gitignored.
@@ -138,7 +198,7 @@ It is not in this file and not in the repository: `.env` is gitignored.
 `.env` now points at `https://api.applink.com.bd`. To go back to the local mock, set the
 endpoints to `http://127.0.0.1:8089` and `APPLINK_PASSWORD=mock-password`.
 
-## Blocked: the host address moves
+## Historical campus IP issue
 
 `query-base` fails with **E1303** because requests leave from `103.82.173.158` while only
 `103.82.173.153` is registered. The campus pool hands out different addresses over time.
@@ -200,25 +260,4 @@ agree, and outside our control.
 Registering only `.158` is the worst option: it works until the campus reassigns the address,
 and then the whole cycle repeats.
 
-## Still missing
-
-1. **Callback source IPs** from AppLink, so `APPLINK_CALLBACK_ALLOWED_IPS` can stop allowing
-   every source. Right now the API accepts callbacks from anywhere.
-2. **Active Production.** After testing on whitelisted numbers, request it from
-   `devsupport@applink.com`.
-3. **A stable host.** The callback URLs point at a laptop tunnel that dies on sleep.
-
-## Local development
-
-`app/.env` points at the live platform since the key arrived. To work offline, set the endpoints
-to `http://127.0.0.1:8089` and `APPLINK_PASSWORD=mock-password`, then run:
-
-```bash
-node ~/.claude/plugins/cache/applink/applink/1.0.0/scripts/mock-applink.mjs --port 8089
-```
-
-The mock validates every request body against AppLink's own catalog and reports `OK` or the
-`E13xx` code the platform would return. `GET /__report` lists what was sent.
-
-The mock ignores source addresses, so the E1303 block does not stop local work: everything
-except real delivery can be built and tested today.
+</details>

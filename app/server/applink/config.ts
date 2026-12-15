@@ -55,11 +55,17 @@ export function credentials(): { applicationId: string; password: string } {
 }
 
 /** What the app may show: which AppLink features are live. No secrets. */
+export const callbackIps = new Set(env.APPLINK_CALLBACK_ALLOWED_IPS.split(",").map(ip => ip.trim()).filter(Boolean));
+export const trustedCallbacks = env.NODE_ENV !== "production" || callbackIps.size > 0;
+
 export function capabilities() {
   return {
     phoneLink: isEnabled("otpRequest") && isEnabled("otpVerify"),
-    subscription: isEnabled("subscriptionSend"),
-    payments: isEnabled("caasOtpGeneration") && isEnabled("caasOtpVerify"),
+    subscription: isEnabled("otpRequest") && isEnabled("otpVerify") && isEnabled("subscriptionSend"),
+    cancellation: isEnabled("subscriptionSend"),
+    simulated: Object.values(endpoints).some((url) => url?.startsWith("http://127.0.0.1:") || url?.startsWith("http://localhost:")),
+    payments: trustedCallbacks && isEnabled("caasOtpGeneration") && isEnabled("caasOtpVerify"),
+    callbackIpsConfigured: callbackIps.size > 0,
     sms: isEnabled("smsSend"),
     ussd: isEnabled("ussdSend"),
     smsShortcode: env.APPLINK_SMS_SHORTCODE || null,

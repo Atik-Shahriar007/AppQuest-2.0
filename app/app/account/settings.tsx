@@ -32,6 +32,9 @@ export default function SettingsScreen() {
   const disableSms = trpc.premium.smsAlerts.disable.useMutation({
     onSuccess: () => sms.refetch(),
   });
+  const testSms = trpc.premium.smsAlerts.test.useMutation({
+    onSuccess: () => sms.refetch(),
+  });
   const [smsConsent, setSmsConsent] = useState(false);
   const palette = usePalette();
   const {
@@ -143,8 +146,8 @@ export default function SettingsScreen() {
                 style={{ fontSize: 12, color: palette.green }}
               >
                 {language === "en"
-                  ? "SMS alerts are on (BDT 2 per SMS)."
-                  : "এসএমএস সতর্কতা চালু (প্রতি এসএমএস ৳২)।"}
+                  ? "SMS alerts are on. No separate NutriScan SMS charge."
+                  : "এসএমএস সতর্কতা চালু। আলাদা এসএমএস চার্জ নেই।"}
               </AppText>
               <SecondaryButton
                 title={
@@ -156,11 +159,11 @@ export default function SettingsScreen() {
                 onPress={() => disableSms.mutate()}
               />
             </>
-          ) : sms.data && !sms.data.hasLinkedNumber ? (
+          ) : sms.data && !sms.data.available ? (
             <AppText style={{ fontSize: 12, color: palette.muted }}>
               {language === "en"
-                ? "SMS alerts need a linked Banglalink number. Your number is linked when you subscribe to Premium or buy a pass."
-                : "এসএমএস সতর্কতার জন্য বাংলালিংক নম্বর যুক্ত থাকতে হবে। প্রিমিয়াম নিলে বা পাস কিনলে নম্বর যুক্ত হয়।"}
+                ? "SMS alerts require an active AppLink subscription. Open Profile → Premium to subscribe with a Banglalink OTP. A day pass is separate."
+                : "এসএমএস পেতে প্রোফাইল → প্রিমিয়াম থেকে বাংলালিংক কোড দিয়ে মাসিক সাবস্ক্রিপশন চালু করুন। একদিনের পাস আলাদা।"}
             </AppText>
           ) : sms.data ? (
             <>
@@ -182,8 +185,8 @@ export default function SettingsScreen() {
                 />
                 <AppText style={{ fontSize: 12, flex: 1 }}>
                   {language === "en"
-                    ? "I agree to pay BDT 2 for each alert SMS."
-                    : "প্রতিটি সতর্কতা এসএমএসের জন্য ৳২ দিতে আমি সম্মত।"}
+                    ? "I agree to receive recall alerts by SMS."
+                    : "আমি এসএমএসে পণ্য প্রত্যাহারের সতর্কতা পেতে সম্মত।"}
                 </AppText>
               </Pressable>
               <SecondaryButton
@@ -193,12 +196,76 @@ export default function SettingsScreen() {
                     : "এসএমএস সতর্কতা চালু করুন"
                 }
                 icon="message-alert-outline"
+                disabled={!smsConsent || enableSms.isPending}
                 onPress={() => {
                   if (smsConsent)
                     enableSms.mutate({ acceptedDisclosure: true });
                 }}
               />
             </>
+          ) : null}
+          {signedIn && sms.data?.available ? (
+            <>
+              <AppText style={{ fontSize: 12, color: palette.muted }}>
+                {sms.data.simulated
+                  ? language === "en"
+                    ? "Local simulation. No real SMS."
+                    : "স্থানীয় পরীক্ষা। আসল এসএমএস যাবে না।"
+                  : sms.data.testDisclosure}
+              </AppText>
+              <SecondaryButton
+                title={
+                  language === "en"
+                    ? "Send one test SMS"
+                    : "একটি পরীক্ষামূলক এসএমএস পাঠান"
+                }
+                icon="message-text-outline"
+                disabled={testSms.isPending}
+                onPress={() => testSms.mutate({ acceptedDisclosure: true })}
+              />
+              {!sms.data.reportsEnabled ? (
+                <AppText style={{ fontSize: 12 }}>
+                  {language === "en"
+                    ? "Check your phone for delivery. Receipt callbacks are not configured."
+                    : "ফোনে এসএমএস এসেছে কি না দেখুন। ডেলিভারি রিপোর্ট চালু নেই।"}
+                </AppText>
+              ) : null}
+              {sms.data.testStatus ? (
+                <>
+                  <AppText style={{ fontSize: 12 }}>
+                    {language === "en" ? "Last test" : "সর্বশেষ পরীক্ষা"} ·{" "}
+                    {sms.data.testStatus}
+                    {["SUBMITTED", "ACCEPTED"].includes(sms.data.testStatus)
+                      ? language === "en"
+                        ? " · Delivery not yet confirmed"
+                        : " · ডেলিভারি এখনও নিশ্চিত হয়নি"
+                      : ""}
+                  </AppText>
+                  <SecondaryButton
+                    title={
+                      language === "en" ? "Check delivery" : "ডেলিভারি দেখুন"
+                    }
+                    onPress={() => void sms.refetch()}
+                  />
+                </>
+              ) : null}
+            </>
+          ) : null}
+          {signedIn &&
+          (testSms.error ||
+            enableSms.error ||
+            disableSms.error ||
+            sms.error) ? (
+            <AppText style={{ fontSize: 12, color: palette.clay }}>
+              {
+                (
+                  testSms.error ??
+                  enableSms.error ??
+                  disableSms.error ??
+                  sms.error
+                )?.message
+              }
+            </AppText>
           ) : null}
         </Card>
       </View>
@@ -359,7 +426,14 @@ function SettingSwitch({
   const active = value;
 
   return (
-    <Card style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 11 }}>
+    <Card
+      style={{
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 12,
+        paddingVertical: 11,
+      }}
+    >
       <IconTile icon={icon} tone="neutral" size={38} />
       <AppText weight="semibold" style={{ flex: 1, fontSize: 14.5 }}>
         {label}
@@ -401,7 +475,10 @@ function SettingSwitch({
             >
               <AppText
                 weight={on ? "semibold" : "medium"}
-                style={{ fontSize: 12.5, color: on ? palette.ink : palette.muted }}
+                style={{
+                  fontSize: 12.5,
+                  color: on ? palette.ink : palette.muted,
+                }}
               >
                 {o.label}
               </AppText>

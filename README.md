@@ -254,7 +254,7 @@ For the full deployment guide, see [`app/deploy/README.md`](app/deploy/README.md
 
 ## Business model and AppLink
 
-The backend contains a free tier, a trial, a monthly premium subscription, and time- or use-limited passes for selected features such as comparisons and Nouri messages. Premium entitlements are granted only after verified AppLink charging or subscription notifications. SMS recall alerts are separately opt-in and use a disclosed per-message charge in the implemented flow.
+The backend contains a free tier, a trial, a BDT 30 monthly subscription and a BDT 10 one-time 24-hour Premium pass for advanced comparisons and Nouri chat. Subscription access uses OTP verification and confirmed subscriber status. The pass needs a full AppLink charging notification. SMS recall alerts require separate consent and an active subscription. See the [setup and SIM test guide](app/deploy/APPLINK-PROVISIONING.md).
 
 AppLink settings are environment-driven. Production use depends on the team’s provisioned APIs, credentials, registered callback URLs, and network configuration. The repository’s deployment notes describe the required setup; this README does not claim that every AppLink or paid flow is active in the public demo.
 

@@ -9,9 +9,9 @@ import { createHash } from "node:crypto";
 import { and, eq, gte, sql } from "drizzle-orm";
 import type { Db } from "../db/client";
 import { consents, otpRequests, phoneLinks, subscriptions } from "../db/schema";
-import { ApplinkError, requestOtp, unregister, verifyOtp } from "../applink/client";
-import { ApplinkNotConfiguredError } from "../applink/config";
-import { SUBSCRIPTION_DISCLOSURE } from "./catalog";
+import { ApplinkError, carrierMessage, getSubscriberChargingInfo, requestOtp, unregister, verifyOtp } from "../applink/client";
+import { ApplinkNotConfiguredError, capabilities } from "../applink/config";
+import { PREMIUM_MONTHLY_BDT, SUBSCRIPTION_DISCLOSURE } from "./catalog";
 import { normaliseBanglalinkNumber, PurchaseError } from "./charges";
 
 const OTP_TTL_MS = 5 * 60_000; // AppLink OTPs are valid for five minutes
@@ -32,7 +32,15 @@ async function countSince(db: Db, column: "msisdn" | "ip" | "user", value: strin
 }
 
 export async function requestSubscription(db: Db, userId: string, msisdn: string, ip: string | null) {
+  if (!capabilities().subscription) throw new PurchaseError("not_configured", "AppLink subscription is unavailable.");
   const addr = normaliseBanglalinkNumber(msisdn);
+  const [linked] = await db.select().from(phoneLinks).where(eq(phoneLinks.userId, userId));
+  if (linked && linked.subscriberId !== addr) throw new PurchaseError("wrong_state", "Use the Banglalink number already linked to this account.");
+  if (linked) {
+    const [sub] = await db.select().from(subscriptions).where(eq(subscriptions.subscriberId, addr));
+    if (sub && ["REGISTERED", "TRIAL", "REG_PENDING"].includes(sub.status))
+      throw new PurchaseError("wrong_state", "This subscription is active or pending. Check its status before subscribing again.");
+  }
   const msisdnHash = hashMsisdn(addr);
   const now = Date.now();
 
@@ -59,22 +67,23 @@ export async function requestSubscription(db: Db, userId: string, msisdn: string
     userId,
     kind: "subscription",
     textShown: SUBSCRIPTION_DISCLOSURE,
-    amountBdt: "29.00",
+    amountBdt: PREMIUM_MONTHLY_BDT,
     channel: "app",
     ref: row.id,
   });
 
   try {
-    const res = await requestOtp({
-      subscriberId: addr,
-      metaData: { client: "MOBILEAPP", device: "unknown", os: "unknown", appCode: "nutriscan" },
-    });
+    const res = await requestOtp({ subscriberId: addr });
+    if (typeof res.referenceNo !== "string" || !res.referenceNo.trim()) {
+      throw new PurchaseError("applink_error", "AppLink did not return a usable OTP reference. Please contact support.");
+    }
     await db.update(otpRequests).set({ referenceNo: res.referenceNo }).where(eq(otpRequests.id, row.id));
   } catch (err) {
     await db.update(otpRequests).set({ status: "failed" }).where(eq(otpRequests.id, row.id));
+    if (err instanceof PurchaseError) throw err;
     if (err instanceof ApplinkNotConfiguredError) throw new PurchaseError("not_configured", "Premium sign-up is not available yet.");
     if (err instanceof ApplinkError) {
-      throw new PurchaseError("applink_error", "We could not send the code. Please try again later.", err.statusCode);
+      throw new PurchaseError("applink_error", carrierMessage(err.statusCode, "We could not send the code."), err.statusCode);
     }
     throw new PurchaseError("applink_error", "We could not reach Banglalink. Please try again.");
   }
@@ -89,7 +98,7 @@ export type VerifyResult =
 export async function verifySubscription(db: Db, userId: string, requestId: string, otp: string): Promise<VerifyResult> {
   const [req] = await db
     .update(otpRequests)
-    .set({ attempts: sql`${otpRequests.attempts} + 1` })
+    .set({ status: "verifying", attempts: sql`${otpRequests.attempts} + 1` })
     .where(
       and(
         eq(otpRequests.id, requestId),
@@ -108,8 +117,10 @@ export async function verifySubscription(db: Db, userId: string, requestId: stri
 
   try {
     const res = await verifyOtp({ referenceNo: req.referenceNo, otp: otp.trim() });
-    const subscriberId = res.subscriberId;
-    if (!subscriberId) return { ok: false, reason: "failed", attemptsLeft };
+    if (!res.subscriberId) throw new Error("No subscriber returned");
+    // Number masking is off for NutriScan. Bind only the number that received this OTP.
+    const subscriberId = normaliseBanglalinkNumber(res.subscriberId);
+    if (hashMsisdn(subscriberId) !== req.msisdnHash) throw new Error("Subscriber mismatch");
     await db.transaction(async (tx) => {
       await tx.update(otpRequests).set({ status: "verified" }).where(eq(otpRequests.id, req.id));
       await tx.insert(phoneLinks).values({ userId, subscriberId }).onConflictDoUpdate({
@@ -122,14 +133,18 @@ export async function verifySubscription(db: Db, userId: string, requestId: stri
         .values({ subscriberId, userId, status, confirmedBy: "api_response" })
         .onConflictDoUpdate({
           target: subscriptions.subscriberId,
-          set: { userId, status, lastConfirmedAt: new Date(), confirmedBy: "api_response" },
+          // A callback can reach us before the verify response. Preserve the newer carrier state.
+          set: { userId, status: sql`case when ${subscriptions.confirmedBy} = 'notification'
+            and ${subscriptions.lastConfirmedAt} >= ${req.createdAt.toISOString()}::timestamptz
+            then ${subscriptions.status} else ${status} end`,
+            lastConfirmedAt: new Date(), confirmedBy: "api_response" },
         });
     });
     return { ok: true, status: res.subscriptionStatus ?? "REG_PENDING" };
   } catch (err) {
     if (err instanceof ApplinkError) {
       if (err.statusCode === "E1850") {
-        if (attemptsLeft <= 0) await db.update(otpRequests).set({ status: "failed" }).where(eq(otpRequests.id, req.id));
+        await db.update(otpRequests).set({ status: attemptsLeft > 0 ? "pending" : "failed" }).where(eq(otpRequests.id, req.id));
         return { ok: false, reason: attemptsLeft > 0 ? "wrong_code" : "too_many_attempts", attemptsLeft };
       }
       if (err.statusCode === "E1851") {
@@ -142,13 +157,35 @@ export async function verifySubscription(db: Db, userId: string, requestId: stri
   }
 }
 
-/** Cancel: same function for the app button, USSD option and the STOP SMS keyword. */
+/** User-initiated reconciliation, scoped to the number already verified for this account. */
+export async function refreshSubscription(db: Db, userId: string) {
+  const [link] = await db.select().from(phoneLinks).where(eq(phoneLinks.userId, userId));
+  if (!link) throw new PurchaseError("not_found", "No verified number on this account.");
+  const {subscriberId} = link;
+  const result = await getSubscriberChargingInfo([subscriberId]).catch(err => {
+    const message = "Unable to check the subscription. Last confirmed status retained.";
+    throw new PurchaseError("applink_error", err instanceof ApplinkError ? carrierMessage(err.statusCode, message) : message);
+  });
+  const row = result.destinationResponses?.find(d => d.subscriberId?.replace(/^tel:\+/, "tel:") === subscriberId);
+  if (row?.statusCode !== "S1000" || !row.subscriptionStatus)
+    throw new PurchaseError("applink_error", carrierMessage(row?.statusCode ?? "", "No confirmed status for this number."));
+  const status = row.subscriptionStatus.trim().replace(/\.$/, "").toUpperCase();
+  await db.update(subscriptions).set({status, lastConfirmedAt:new Date(), confirmedBy:"charging_info"})
+    .where(eq(subscriptions.subscriberId,subscriberId));
+  return {status};
+}
+
+/** Only an explicit cancellation requests action 0. SMS alert opt-out is separate. */
 export async function cancelSubscription(db: Db, subscriberId: string, channel: "app" | "ussd" | "sms") {
-  const res = await unregister(subscriberId);
-  const status = (res.subscriptionStatus ?? "UNREGISTERED").replace(/\.$/, "").toUpperCase();
+  const res = await unregister(subscriberId).catch((err) => {
+    const msg = "Cancellation has not been confirmed. Check your status before retrying.";
+    throw new PurchaseError("applink_error", err instanceof ApplinkError ? carrierMessage(err.statusCode, msg) : msg);
+  });
+  const status = res.subscriptionStatus?.trim().replace(/\.$/, "").toUpperCase();
+  if (status !== "UNREGISTERED") throw new PurchaseError("wrong_state", "Banglalink has not confirmed cancellation. Check your subscription status.");
   await db
     .update(subscriptions)
-    .set({ status: status.startsWith("UNREGISTERED") ? "UNREGISTERED" : status, lastConfirmedAt: new Date(), confirmedBy: "api_response" })
+    .set({ status, lastConfirmedAt: new Date(), confirmedBy: "api_response" })
     .where(eq(subscriptions.subscriberId, subscriberId));
   const [link] = await db.select().from(phoneLinks).where(eq(phoneLinks.subscriberId, subscriberId));
   if (link) {
@@ -163,12 +200,13 @@ export async function applySubscriptionNotification(
   n: { subscriberId?: string; status?: string; frequency?: string },
 ) {
   if (!n.subscriberId || !n.status) return "ignored";
-  const status = n.status.replace(/\.$/, "").toUpperCase();
-  const [link] = await db.select().from(phoneLinks).where(eq(phoneLinks.subscriberId, n.subscriberId));
+  const status = n.status.trim().replace(/\.$/, "").toUpperCase();
+  const subscriberId = normaliseBanglalinkNumber(n.subscriberId);
+  const [link] = await db.select().from(phoneLinks).where(eq(phoneLinks.subscriberId, subscriberId));
   await db
     .insert(subscriptions)
     .values({
-      subscriberId: n.subscriberId,
+      subscriberId,
       userId: link?.userId ?? null,
       status,
       frequency: n.frequency ?? null,

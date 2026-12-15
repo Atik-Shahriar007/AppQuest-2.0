@@ -16,16 +16,12 @@ import { env } from "../env";
 import { applyDeliveryReport, applyIncomingSms } from "../alerts";
 import { applyChargingNotification } from "../premium/charges";
 import { applySubscriptionNotification } from "../premium/subscription";
+import { callbackIps as allowedIps, trustedCallbacks } from "./config";
 import { handleUssd } from "./ussd";
 
 export type EventKind = "caas_notify" | "subscription_notify" | "sms_report" | "sms_receive" | "ussd_receive";
 
 const ACK = { statusCode: "S1000", statusDetail: "Success" };
-const allowedIps = new Set(
-  env.APPLINK_CALLBACK_ALLOWED_IPS.split(",")
-    .map((s) => s.trim())
-    .filter(Boolean),
-);
 
 export function redact(body: Record<string, unknown>): Record<string, unknown> {
   const copy = { ...body };
@@ -90,24 +86,38 @@ function handler(kind: EventKind) {
   return async (req: Request, res: Response) => {
     const ip = req.ip ?? "";
     // Always answer S1000: an error status makes AppLink retry, and a rejection needs no retry.
-    if (allowedIps.size > 0 && !allowedIps.has(ip.replace(/^::ffff:/, ""))) {
+    if ((!trustedCallbacks && kind !== "subscription_notify") ||
+        (allowedIps.size > 0 && !allowedIps.has(ip.replace(/^::ffff:/, "")))) {
       console.warn(`[applink] ${kind} from non-allow-listed address rejected`);
       res.json(ACK);
       return;
     }
     const raw = (req.body && typeof req.body === "object" ? req.body : {}) as Record<string, unknown>;
     const appId = typeof raw.applicationId === "string" ? raw.applicationId : null;
-    if (appId !== null && env.APPLINK_APP_ID && !safeEqual(appId, env.APPLINK_APP_ID)) {
+    const requiresId = ["subscription_notify", "sms_receive", "ussd_receive"].includes(kind);
+    if ((requiresId && (!appId || !env.APPLINK_APP_ID)) || (appId && env.APPLINK_APP_ID && !safeEqual(appId, env.APPLINK_APP_ID))) {
       console.warn(`[applink] ${kind} with a foreign applicationId rejected`);
       res.json(ACK);
       return;
     }
-    if (kind === "subscription_notify" && typeof raw.password === "string" && env.APPLINK_PASSWORD) {
-      if (!safeEqual(raw.password, env.APPLINK_PASSWORD)) {
+    if (kind === "subscription_notify") {
+      if (!env.APPLINK_APP_ID || !env.APPLINK_PASSWORD || !appId ||
+          typeof raw.password !== "string" || !safeEqual(raw.password, env.APPLINK_PASSWORD)) {
         console.warn("[applink] subscription notification with a wrong password rejected");
         res.json(ACK);
         return;
       }
+    }
+    if (kind === "caas_notify" && (
+      !str(raw.statusCode) ||
+      (raw.statusCode === "S1000" && (raw.paidAmount == null || raw.balanceDue == null || raw.currency !== "BDT"))
+    )) {
+      res.json(ACK);
+      return;
+    }
+    if (kind === "subscription_notify" && (!str(raw.timeStamp) || !str(raw.status) || !str(raw.subscriberId))) {
+      res.json(ACK);
+      return;
     }
     const body = redact(raw);
     const key = dedupeKey(kind, body);

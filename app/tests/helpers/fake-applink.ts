@@ -46,9 +46,11 @@ export const defaults: Record<string, Responder> = {
 };
 
 export async function startFakeApplink() {
-  const skillCatalog = join(homedir(), ".claude/plugins/cache/applink/applink/1.0.0/tools/catalog.mjs");
+  const skillCatalog = [".codex", ".claude"]
+    .map((root) => join(homedir(), root, "plugins/cache/applink/applink/1.0.0/tools/catalog.mjs"))
+    .find((path) => existsSync(path));
   type Skill = { findEntry: (id: string) => unknown; validatePayload: (entry: unknown, body: unknown) => { errors: string[] } };
-  const skill = existsSync(skillCatalog) ? ((await import(skillCatalog)) as Skill) : null;
+  const skill = skillCatalog ? ((await import(skillCatalog)) as Skill) : null;
   const validator = skill ? (id: string, body: unknown) => skill.validatePayload(skill.findEntry(id), body).errors : null;
 
   const recorded: Recorded[] = [];

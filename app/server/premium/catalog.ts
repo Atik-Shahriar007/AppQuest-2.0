@@ -4,7 +4,7 @@
  * Amounts are decimal strings, never floats.
  */
 
-export const PREMIUM_MONTHLY_BDT = "29.00";
+export const PREMIUM_MONTHLY_BDT = "30.00";
 export const TRIAL_DAYS = 30;
 
 export const NOURI_DAILY_LIMIT = { free: 5, premium: 20 } as const;
@@ -42,20 +42,20 @@ export const SKUS: Record<Sku, SkuDef> = {
   },
   day_pass: {
     sku: "day_pass",
-    amountBdt: "9.00",
+    amountBdt: "10.00",
     name: "24-hour Premium Pass",
     disclosure:
-      "24-hour Premium Pass: BDT 9.00, charged once to your Banglalink balance. Unlocks every Premium feature for 24 hours.",
+      "BDT 10.00 once from your Banglalink balance for 24 hours of Premium, including advanced food comparisons and Nouri (20 messages per day). No renewal.",
     uses: null,
     durationHours: 24,
   },
 };
 
 export const SUBSCRIPTION_DISCLOSURE =
-  "NutriScan Premium: BDT 29.00 per month, charged to your Banglalink balance and renewed monthly until you cancel. Cancel anytime in Settings, by USSD, or by SMS. Taxes may apply.";
+  `NutriScan Premium: BDT ${PREMIUM_MONTHLY_BDT} per month from your Banglalink balance. Confirming the code starts recurring billing. Cancel anytime in Profile → Premium. Taxes may apply.`;
 
 export const SMS_ALERTS_DISCLOSURE =
-  "Food safety SMS alerts: each alert SMS costs BDT 2.00, charged to your Banglalink balance. Alerts are sent only for verified recalls of products you scanned or saved. Turn off anytime in Settings or reply STOP.";
+  "Send me SMS alerts for verified recalls of products I scanned or saved. No separate NutriScan SMS charge. Turn off in Settings. This does not cancel Premium.";
 
 /** "5.00" -> 500. Throws on anything that is not a plain decimal with at most 2 places. */
 export function toPoisha(amount: string): number {

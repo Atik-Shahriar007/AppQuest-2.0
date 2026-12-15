@@ -92,6 +92,21 @@ const CONFIGURATION = new Set([
  */
 const PENDING = new Set(["P1003"]);
 
+/** Never display raw carrier responses, which may contain account data. */
+export function carrierMessage(code: string, fallback: string) {
+  const hints: Record<string, string> = {
+    E1951: "AppLink did not recognise this subscriber. Check the whitelisted number and subscription status.",
+    E1343: "Use the Banglalink test number whitelisted for NutriScan.",
+    E1303: "AppLink rejected the server IP. Check the static proxy.",
+    E1309: "This service is not enabled for the AppLink application.",
+    E1313: "AppLink could not authenticate the server.",
+    E1326: "Insufficient Banglalink balance.",
+    E1850: "Incorrect code. Retry with the same code request.",
+    E1851: "This code has expired.",
+  };
+  return /^[EP]\d{4}$/.test(code) ? `${hints[code] ?? fallback} (AppLink ${code})` : fallback;
+}
+
 export class ApplinkError extends Error {
   // Plain fields rather than constructor parameter properties, so the file runs
   // under Node's built-in type stripping as well as under tsc.
@@ -126,7 +141,7 @@ export function toTelAddress(msisdn: string): string {
   const trimmed = (msisdn ?? "").trim();
   if (!trimmed) throw new Error("[applink] Empty subscriber address");
   if (trimmed.toLowerCase().startsWith("tel:")) {
-    return `tel:${trimmed.slice(4).replace(/[\s+]/g, "")}`;
+    return /^tel:\+?8801\d{9}$/i.test(trimmed) ? trimmed.replace(/^tel:\+?/i, "tel:") : trimmed;
   }
 
   let digits = trimmed.replace(/[\s()-]/g, "").replace(/^\+/, "");
@@ -226,10 +241,15 @@ function request<T>(url: string, body: string): Promise<T> {
         res.on("data", (chunk) => (text += chunk));
         res.on("end", () => {
           try {
-            resolve(JSON.parse(text) as T);
+            const parsedBody = JSON.parse(text);
+            if (!/^[SEP]\d{4}$/.test(parsedBody?.statusCode ?? "")) {
+              reject(new Error("Missing AppLink status code"));
+              return;
+            }
+            resolve(parsedBody as T);
           } catch {
             reject(
-              new Error(`Non-JSON response (HTTP ${res.statusCode}): ${text.slice(0, 200)}`)
+              new Error(`Non-JSON response (HTTP ${res.statusCode})`)
             );
           }
         });
@@ -260,7 +280,7 @@ export interface SendSmsOptions {
 }
 
 /** Send an MT SMS to one or more subscribers. */
-export function sendSms(
+export async function sendSms(
   to: string | string[],
   message: string,
   options: SendSmsOptions = {}
@@ -269,12 +289,15 @@ export function sendSms(
   if (recipients.includes("tel:all")) {
     throw new Error("[applink] Use broadcastSms() for tel:all — broadcasts must be deliberate.");
   }
-  return post<SmsSendResponse>("sms-send", requireEndpoint("smsSend"), {
+  const response = await post<SmsSendResponse>("sms-send", requireEndpoint("smsSend"), {
     version: API_VERSION,
     message,
     destinationAddresses: recipients,
     ...options,
   });
+  const failure = response.destinationResponses?.find((d) => d.statusCode && d.statusCode !== "S1000");
+  if (failure) throw new ApplinkError(failure.statusCode!, "Recipient rejected", "sms-send");
+  return response;
 }
 
 /**
@@ -325,21 +348,6 @@ export function sendUssd(input: {
 }
 
 /* ── Subscription ────────────────────────────────────────────────────────── */
-
-/**
- * Opt a subscriber in. Only call this with recorded, explicit consent.
- *
- * Applink publishes no "already registered" code: check the returned
- * subscriptionStatus with hasSubscriptionStatus(res, "REGISTERED") rather than
- * treating a repeat call as an error.
- */
-export function register(subscriberId: string): Promise<SubscriptionSendResponse> {
-  return post<SubscriptionSendResponse>(
-    "subscription-register",
-    requireEndpoint("subscriptionSend"),
-    { subscriberId: toTelAddress(subscriberId), action: "1" }
-  );
-}
 
 /**
  * Opt a subscriber out.

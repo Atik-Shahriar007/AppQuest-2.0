@@ -1,6 +1,6 @@
 /**
- * NutriScan Premium: backend-managed 30-day trial, BDT 29/month through AppLink Subscription,
- * and three CaaS passes. Access is only ever granted by the server after AppLink confirms
+ * NutriScan Premium: backend-managed 30-day trial, BDT 30/month through AppLink Subscription,
+ * and a single CaaS day pass. Access is only ever granted by the server after AppLink confirms
  * payment; this screen just starts flows and shows the server's state.
  */
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -26,7 +26,7 @@ import { useAuth } from "@/lib/auth";
 import { useNutriScan } from "@/lib/nutriscan-state";
 import { trpc } from "@/lib/trpc";
 
-type Sku = "compare_pass" | "nouri_pass" | "day_pass";
+type Sku = "day_pass";
 type Flow =
   | { kind: "idle" }
   | { kind: "number"; target: "subscription" | Sku }
@@ -47,9 +47,23 @@ export default function PremiumScreen() {
   const signedIn = Boolean(auth.session);
 
   const offers = trpc.premium.offers.useQuery();
-  const access = trpc.premium.access.useQuery(undefined, { enabled: signedIn });
+  const access = trpc.premium.access.useQuery(undefined, {
+    enabled: signedIn,
+    refetchInterval: (q) =>
+      ["INITIAL", "REG_PENDING"].includes(
+        q.state.data?.subscriptionStatus ?? "",
+      )
+        ? 10_000
+        : false,
+  });
   const utils = trpc.useUtils();
-  const refresh = () => utils.premium.access.invalidate();
+  const refresh = async () => {
+    await Promise.all([
+      utils.premium.access.invalidate(),
+      utils.premium.smsAlerts.status.invalidate(),
+      utils.premium.purchase.list.invalidate(),
+    ]);
+  };
 
   const startTrial = trpc.premium.startTrial.useMutation({
     onSuccess: refresh,
@@ -58,12 +72,16 @@ export default function PremiumScreen() {
   const subVerify = trpc.premium.subscription.verify.useMutation({
     onSuccess: refresh,
   });
+  const subRefresh = trpc.premium.subscription.refresh.useMutation({
+    onSuccess: refresh,
+  });
   const subCancel = trpc.premium.subscription.cancel.useMutation({
     onSuccess: refresh,
   });
   const payStart = trpc.premium.purchase.start.useMutation();
   const payConfirm = trpc.premium.purchase.confirm.useMutation();
 
+  const [confirmCancel, setConfirmCancel] = useState(false);
   const [flow, setFlow] = useState<Flow>({ kind: "idle" });
   const [msisdn, setMsisdn] = useState("");
   const [code, setCode] = useState("");
@@ -99,6 +117,27 @@ export default function PremiumScreen() {
 
   const caps = offers.data?.capabilities;
   const a = access.data;
+  const idle = flow.kind === "idle";
+  const subPending = ["INITIAL", "REG_PENDING"].includes(
+    a?.subscriptionStatus ?? "",
+  );
+  const recent = trpc.premium.purchase.list.useQuery(undefined, {
+    enabled: signedIn && idle,
+    refetchInterval: (q) => {
+      const row = q.state.data?.[0];
+      if (row?.status !== "OTP_SENT") return false;
+      const remaining =
+        Date.parse(row.createdAt) + 300_000 - q.state.dataUpdatedAt;
+      return remaining > 0 ? remaining + 100 : false;
+    },
+  });
+  const latest = signedIn ? recent.data?.[0] : undefined;
+  const unresolved =
+    latest &&
+    ["PENDING", "UNKNOWN", "PARTIAL", "VERIFYING"].includes(latest.status);
+  const resumeOtp =
+    latest?.status === "OTP_SENT" &&
+    recent.dataUpdatedAt - Date.parse(latest.createdAt) < 300_000;
   const reset = () => {
     setFlow({ kind: "idle" });
     setCode("");
@@ -116,7 +155,13 @@ export default function PremiumScreen() {
       : offers.data?.passes.find((p) => p.sku === target)?.disclosure;
 
   const submitNumber = async () => {
-    if (flow.kind !== "number" || !agreed) return;
+    if (
+      flow.kind !== "number" ||
+      !agreed ||
+      busy ||
+      !disclosureFor(flow.target)
+    )
+      return;
     setMessage(null);
     try {
       if (flow.target === "subscription") {
@@ -133,6 +178,8 @@ export default function PremiumScreen() {
         });
         if (r.status === "OTP_SENT")
           setFlow({ kind: "pay_code", purchaseId: r.id });
+        else if (!FINAL.has(r.status))
+          setFlow({ kind: "pay_wait", purchaseId: r.id });
         else {
           setMessage({ tone: "bad", text: r.message });
           reset();
@@ -145,6 +192,7 @@ export default function PremiumScreen() {
   };
 
   const submitCode = async () => {
+    if (busy || !/^\d{4,8}$/.test(code.trim())) return;
     setMessage(null);
     try {
       if (flow.kind === "sub_code") {
@@ -221,7 +269,7 @@ export default function PremiumScreen() {
     if (!a?.premium)
       return en ? "You are on the free plan." : "আপনি ফ্রি প্ল্যানে আছেন।";
     const until = a.premiumEndsAt
-      ? new Date(a.premiumEndsAt).toLocaleDateString(en ? "en-GB" : "bn-BD")
+      ? new Date(a.premiumEndsAt).toLocaleString(en ? "en-GB" : "bn-BD")
       : null;
     if (a.premiumSource === "subscription")
       return en
@@ -256,7 +304,9 @@ export default function PremiumScreen() {
     subRequest.isPending ||
     subVerify.isPending ||
     payStart.isPending ||
-    payConfirm.isPending;
+    payConfirm.isPending ||
+    subCancel.isPending ||
+    startTrial.isPending;
 
   return (
     <Screen contentStyle={{ gap: 16 }}>
@@ -332,51 +382,61 @@ export default function PremiumScreen() {
         </Card>
       ) : null}
 
-      <SectionHeading
-        title={en ? "What Premium includes" : "প্রিমিয়ামে যা আছে"}
-      />
-      <Card style={{ gap: 8 }}>
-        {features.map((f) => (
-          <View
-            key={f}
-            style={{ flexDirection: "row", gap: 8, alignItems: "center" }}
-          >
-            <MaterialCommunityIcons
-              name="check-circle"
-              size={16}
-              color={palette.green}
-            />
-            <AppText style={{ fontSize: 13, flex: 1 }}>{f}</AppText>
-          </View>
-        ))}
-      </Card>
-
-      {signedIn && a?.trialAvailable && !a.premium ? (
-        <Card style={{ gap: 10 }}>
-          <AppText weight="semibold" style={{ fontSize: 15 }}>
-            {en
-              ? `${offers.data?.trialDays ?? 30}-day free trial`
-              : `${offers.data?.trialDays ?? 30} দিনের ফ্রি ট্রায়াল`}
-          </AppText>
-          <AppText style={{ fontSize: 12, color: palette.muted }}>
-            {en
-              ? "Free. No phone number or payment needed. One trial per account."
-              : "বিনামূল্যে। ফোন নম্বর বা পেমেন্ট লাগবে না। প্রতি অ্যাকাউন্টে একবার।"}
-          </AppText>
-          <PrimaryButton
-            title={
-              startTrial.isPending
-                ? "..."
-                : en
-                  ? "Start free trial"
-                  : "ফ্রি ট্রায়াল শুরু করুন"
-            }
-            icon="gift-outline"
-            onPress={() => startTrial.mutate()}
+      {idle ? (
+        <>
+          <SectionHeading
+            title={en ? "What Premium includes" : "প্রিমিয়ামে যা আছে"}
           />
-        </Card>
-      ) : null}
+          <Card style={{ gap: 8 }}>
+            {features.map((f) => (
+              <View
+                key={f}
+                style={{ flexDirection: "row", gap: 8, alignItems: "center" }}
+              >
+                <MaterialCommunityIcons
+                  name="check-circle"
+                  size={16}
+                  color={palette.green}
+                />
+                <AppText style={{ fontSize: 13, flex: 1 }}>{f}</AppText>
+              </View>
+            ))}
+          </Card>
 
+          {signedIn &&
+          idle &&
+          a?.trialAvailable &&
+          !a.premium &&
+          !subPending &&
+          !unresolved &&
+          !resumeOtp ? (
+            <Card style={{ gap: 10 }}>
+              <AppText weight="semibold" style={{ fontSize: 15 }}>
+                {en
+                  ? `${offers.data?.trialDays ?? 30}-day free trial`
+                  : `${offers.data?.trialDays ?? 30} দিনের ফ্রি ট্রায়াল`}
+              </AppText>
+              <AppText style={{ fontSize: 12, color: palette.muted }}>
+                {en
+                  ? "Free. No phone number or payment needed. One trial per account."
+                  : "বিনামূল্যে। ফোন নম্বর বা পেমেন্ট লাগবে না। প্রতি অ্যাকাউন্টে একবার।"}
+              </AppText>
+              <PrimaryButton
+                title={
+                  startTrial.isPending
+                    ? "..."
+                    : en
+                      ? "Start free trial"
+                      : "ফ্রি ট্রায়াল শুরু করুন"
+                }
+                icon="gift-outline"
+                disabled={busy}
+                onPress={() => startTrial.mutate(undefined, { onError: fail })}
+              />
+            </Card>
+          ) : null}
+        </>
+      ) : null}
       {offers.isError ? (
         <DemoNotice>
           {en
@@ -385,82 +445,219 @@ export default function PremiumScreen() {
         </DemoNotice>
       ) : null}
 
-      {offers.data && (!caps?.payments || !caps?.phoneLink) ? (
+      {caps?.simulated ? (
         <DemoNotice>
           {en
-            ? "Paid plans open once Banglalink approves NutriScan on AppLink. Until then nothing can be charged."
-            : "বাংলালিংক অ্যাপলিংকে নিউট্রিস্ক্যান অনুমোদন দিলে পেইড প্ল্যান চালু হবে। তার আগে কোনো চার্জ হবে না।"}
+            ? "Local simulation • No real SMS or billing. Use 123456 for subscription and 654321 for payment."
+            : "স্থানীয় পরীক্ষা • এসএমএস বা চার্জ হবে না। সাবস্ক্রিপশন 123456, পেমেন্ট 654321।"}
+        </DemoNotice>
+      ) : caps ? (
+        <DemoNotice>
+          {en
+            ? "Limited Production • Use the approved Banglalink SIM. Codes arrive by SMS. No keyword is needed in this flow."
+            : "অনুমোদিত বাংলালিংক সিম ব্যবহার করুন। কোড এসএমএসে আসবে। কোনো কিওয়ার্ড পাঠাতে হবে না।"}
         </DemoNotice>
       ) : null}
-
-      <SectionHeading title={en ? "Monthly Premium" : "মাসিক প্রিমিয়াম"} />
-      <Card style={{ gap: 10 }}>
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
-        >
-          <AppText weight="semibold" style={{ fontSize: 15 }}>
-            {en ? "Premium" : "প্রিমিয়াম"}
-          </AppText>
-          <Pill tone="green">{en ? "৳29 / month" : "৳২৯ / মাস"}</Pill>
-        </View>
-        <AppText style={{ fontSize: 12, color: palette.muted }}>
-          {en
-            ? "Charged to your Banglalink balance. Cancel anytime."
-            : "বাংলালিংক ব্যালেন্স থেকে কাটা হবে। যেকোনো সময় বাতিল করা যায়।"}
-        </AppText>
-        {a?.premiumSource === "subscription" ? (
-          <SecondaryButton
-            title={en ? "Cancel subscription" : "সাবস্ক্রিপশন বাতিল করুন"}
-            icon="close-circle-outline"
-            onPress={() => subCancel.mutate(undefined, { onError: fail })}
-          />
-        ) : (
-          <PrimaryButton
-            title={en ? "Subscribe" : "সাবস্ক্রাইব করুন"}
-            icon="crown-outline"
-            onPress={() => {
-              if (!signedIn) return router.push("/onboarding");
-              setMessage(null);
-              setFlow({ kind: "number", target: "subscription" });
-            }}
-          />
-        )}
-      </Card>
-
-      <SectionHeading title={en ? "One-time passes" : "এককালীন পাস"} />
-      {(offers.data?.passes ?? []).map((p) => (
-        <Card key={p.sku} style={{ gap: 8 }}>
-          <View
-            style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
-              alignItems: "center",
-            }}
-          >
-            <AppText weight="semibold" style={{ fontSize: 14 }}>
-              {p.name}
-            </AppText>
-            <Pill tone="amber">{`৳${Number(p.amountBdt).toFixed(0)}`}</Pill>
-          </View>
-          <AppText style={{ fontSize: 12, color: palette.muted }}>
-            {p.disclosure}
+      {caps && (!caps.payments || !caps.subscription) ? (
+        <DemoNotice>
+          {!caps.subscription
+            ? en
+              ? "Subscription OTP or cancellation is not configured."
+              : "সাবস্ক্রিপশন সেবা প্রস্তুত নয়।"
+            : en
+              ? "One-time payments are unavailable until the server can verify AppLink charging notifications."
+              : "অ্যাপলিংকের পেমেন্ট যাচাই চালু না হওয়া পর্যন্ত এককালীন পাস বন্ধ।"}
+        </DemoNotice>
+      ) : null}
+      {signedIn && access.isError ? (
+        <DemoNotice>{access.error.message}</DemoNotice>
+      ) : null}
+      {signedIn && idle && a?.subscriptionStatus ? (
+        <Card style={{ gap: 8 }}>
+          <AppText>
+            {en ? "Subscription" : "সাবস্ক্রিপশন"} · {a.subscriptionStatus}
           </AppText>
           <SecondaryButton
-            title={en ? "Buy" : "কিনুন"}
-            icon="cart-outline"
+            title={en ? "Check with Banglalink" : "বাংলালিংকে অবস্থা দেখুন"}
+            disabled={subRefresh.isPending}
             onPress={() => {
-              if (!signedIn) return router.push("/onboarding");
               setMessage(null);
-              setFlow({ kind: "number", target: p.sku as Sku });
+              subRefresh.mutate(undefined, { onError: fail });
             }}
+          />
+          {a.premiumSource === "subscription" ? (
+            <SecondaryButton
+              title={
+                en ? "SMS alerts and test message" : "এসএমএস সতর্কতা ও পরীক্ষা"
+              }
+              onPress={() => router.push("/account/settings")}
+            />
+          ) : null}
+        </Card>
+      ) : null}
+      {idle && latest && (unresolved || resumeOtp) ? (
+        <Card style={{ gap: 8 }}>
+          <AppText>{latest.message}</AppText>
+          <SecondaryButton
+            title={
+              resumeOtp
+                ? en
+                  ? "Resume payment code"
+                  : "পেমেন্ট কোড দিন"
+                : en
+                  ? "Check previous payment"
+                  : "আগের পেমেন্ট দেখুন"
+            }
+            onPress={() =>
+              setFlow({
+                kind: resumeOtp ? "pay_code" : "pay_wait",
+                purchaseId: latest.id,
+              })
+            }
           />
         </Card>
-      ))}
+      ) : null}
 
+      {idle ? (
+        <>
+          <SectionHeading title={en ? "Monthly Premium" : "মাসিক প্রিমিয়াম"} />
+          <Card style={{ gap: 10 }}>
+            <View
+              style={{
+                flexDirection: "row",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <AppText weight="semibold" style={{ fontSize: 15 }}>
+                {en ? "Premium" : "প্রিমিয়াম"}
+              </AppText>
+              <Pill tone="green">
+                {offers.data
+                  ? "৳" +
+                    Number(offers.data.subscription.amountBdt).toLocaleString(
+                      en ? "en" : "bn-BD",
+                    ) +
+                    (en ? " / month" : " / মাস")
+                  : "…"}
+              </Pill>
+            </View>
+            <AppText style={{ fontSize: 12, color: palette.muted }}>
+              {en
+                ? "The subscription code starts monthly renewal. Cancel here anytime."
+                : "কোড নিশ্চিত করলে প্রতি মাসে চার্জ হবে। এখানেই বাতিল করতে পারবেন।"}
+            </AppText>
+            {a?.premiumSource === "subscription" || subPending ? (
+              <SecondaryButton
+                disabled={busy || !caps?.cancellation}
+                title={
+                  confirmCancel
+                    ? en
+                      ? "Confirm cancellation"
+                      : "বাতিল নিশ্চিত করুন"
+                    : en
+                      ? "Cancel subscription"
+                      : "সাবস্ক্রিপশন বাতিল করুন"
+                }
+                icon="close-circle-outline"
+                onPress={() => {
+                  if (!confirmCancel) return setConfirmCancel(true);
+                  setConfirmCancel(false);
+                  subCancel.mutate(undefined, {
+                    onError: fail,
+                    onSuccess: () =>
+                      setMessage({
+                        tone: "good",
+                        text: en
+                          ? "Banglalink confirmed cancellation."
+                          : "বাংলালিংক বাতিল নিশ্চিত করেছে।",
+                      }),
+                  });
+                }}
+              />
+            ) : (
+              <PrimaryButton
+                disabled={
+                  !caps?.subscription ||
+                  busy ||
+                  !idle ||
+                  subPending ||
+                  Boolean(unresolved || resumeOtp) ||
+                  (signedIn && !a)
+                }
+                title={
+                  subPending
+                    ? en
+                      ? "Waiting for Banglalink"
+                      : "বাংলালিংকের নিশ্চিতকরণের অপেক্ষায়"
+                    : en
+                      ? "Subscribe"
+                      : "সাবস্ক্রাইব করুন"
+                }
+                icon="crown-outline"
+                onPress={() => {
+                  if (!signedIn) return router.push("/onboarding");
+                  setMessage(null);
+                  setFlow({ kind: "number", target: "subscription" });
+                }}
+              />
+            )}
+            {confirmCancel ? (
+              <SecondaryButton
+                title={en ? "Keep subscription" : "সাবস্ক্রিপশন রাখুন"}
+                onPress={() => setConfirmCancel(false)}
+              />
+            ) : null}
+          </Card>
+
+          <SectionHeading title={en ? "One-time pass" : "এককালীন পাস"} />
+          {(offers.data?.passes ?? []).map((p) => (
+            <Card key={p.sku} style={{ gap: 8 }}>
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
+              >
+                <AppText weight="semibold" style={{ fontSize: 14 }}>
+                  {p.name}
+                </AppText>
+                <Pill tone="amber">{`৳${Number(p.amountBdt).toFixed(0)}`}</Pill>
+              </View>
+              <AppText style={{ fontSize: 12, color: palette.muted }}>
+                {p.disclosure}
+              </AppText>
+              <SecondaryButton
+                disabled={
+                  !caps?.payments ||
+                  busy ||
+                  !idle ||
+                  Boolean(
+                    a?.premium || subPending || unresolved || resumeOtp,
+                  ) ||
+                  (signedIn && !a)
+                }
+                title={
+                  a?.premium
+                    ? en
+                      ? "Already included in Premium"
+                      : "প্রিমিয়ামে অন্তর্ভুক্ত"
+                    : en
+                      ? "Buy 24-hour pass"
+                      : "২৪ ঘণ্টার পাস কিনুন"
+                }
+                icon="cart-outline"
+                onPress={() => {
+                  if (!signedIn) return router.push("/onboarding");
+                  setMessage(null);
+                  setFlow({ kind: "number", target: p.sku as Sku });
+                }}
+              />
+            </Card>
+          ))}
+        </>
+      ) : null}
       {flow.kind === "number" ? (
         <Card style={{ gap: 10, borderColor: palette.green, borderWidth: 2 }}>
           <AppText weight="semibold" style={{ fontSize: 14 }}>
@@ -468,7 +665,10 @@ export default function PremiumScreen() {
           </AppText>
           <TextInput
             value={msisdn}
-            onChangeText={setMsisdn}
+            onChangeText={(v) => {
+              setMsisdn(v);
+              setAgreed(false);
+            }}
             keyboardType="phone-pad"
             placeholder="019XXXXXXXX"
             placeholderTextColor={palette.muted}
@@ -493,11 +693,21 @@ export default function PremiumScreen() {
             </AppText>
           </Pressable>
           <PrimaryButton
+            disabled={
+              busy || !agreed || !msisdn.trim() || !disclosureFor(flow.target)
+            }
             title={busy ? "..." : en ? "Send code" : "কোড পাঠান"}
             icon="message-text-outline"
             onPress={() => void submitNumber()}
           />
-          <SecondaryButton title={en ? "Cancel" : "বাতিল"} onPress={reset} />
+          <SecondaryButton
+            disabled={busy}
+            title={en ? "Back" : "ফিরে যান"}
+            onPress={() => {
+              reset();
+              void refresh();
+            }}
+          />
         </Card>
       ) : null}
 
@@ -509,8 +719,8 @@ export default function PremiumScreen() {
                 ? "Enter the payment code from the SMS"
                 : "এসএমএসের পেমেন্ট কোড লিখুন"
               : en
-                ? "Enter the code from the SMS"
-                : "এসএমএসের কোড লিখুন"}
+                ? "Enter your subscription code within 5 minutes"
+                : "৫ মিনিটের মধ্যে সাবস্ক্রিপশন কোড লিখুন"}
           </AppText>
           <TextInput
             value={code}
@@ -522,11 +732,29 @@ export default function PremiumScreen() {
             style={input}
           />
           <PrimaryButton
-            title={busy ? "..." : en ? "Confirm" : "নিশ্চিত করুন"}
+            disabled={busy || !/^\d{4,8}$/.test(code.trim())}
+            title={
+              busy
+                ? "..."
+                : flow.kind === "pay_code"
+                  ? en
+                    ? "Confirm one-time payment"
+                    : "এককালীন পেমেন্ট নিশ্চিত করুন"
+                  : en
+                    ? "Confirm monthly subscription"
+                    : "মাসিক সাবস্ক্রিপশন নিশ্চিত করুন"
+            }
             icon="check"
             onPress={() => void submitCode()}
           />
-          <SecondaryButton title={en ? "Cancel" : "বাতিল"} onPress={reset} />
+          <SecondaryButton
+            disabled={busy}
+            title={en ? "Back" : "ফিরে যান"}
+            onPress={() => {
+              reset();
+              void refresh();
+            }}
+          />
         </Card>
       ) : null}
 
@@ -547,6 +775,17 @@ export default function PremiumScreen() {
                 ? "Confirming your payment..."
                 : "পেমেন্ট নিশ্চিত করা হচ্ছে...")}
           </AppText>
+          {purchase.data?.status === "OTP_SENT" ? (
+            <SecondaryButton
+              title={en ? "Enter payment code" : "পেমেন্ট কোড দিন"}
+              onPress={() =>
+                setFlow({ kind: "pay_code", purchaseId: flow.purchaseId })
+              }
+            />
+          ) : null}
+          {purchase.isError ? (
+            <AppText>{purchase.error.message}</AppText>
+          ) : null}
           {paymentDone ? (
             <PrimaryButton
               title={en ? "Done" : "ঠিক আছে"}
@@ -560,6 +799,15 @@ export default function PremiumScreen() {
                 : "আবার পেমেন্ট করবেন না। এটি নিজে থেকেই আপডেট হবে।"}
             </AppText>
           )}
+          {!paymentDone ? (
+            <SecondaryButton
+              title={en ? "Check later" : "পরে দেখুন"}
+              onPress={() => {
+                reset();
+                void refresh();
+              }}
+            />
+          ) : null}
         </Card>
       ) : null}
     </Screen>

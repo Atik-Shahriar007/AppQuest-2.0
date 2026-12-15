@@ -316,8 +316,8 @@ export default function ProfileHubScreen() {
             title={t(language, "premium")}
             subtitle={
               en
-                ? "BDT 29 a month. More Nouri messages and full comparisons"
-                : "মাসে ২৯ টাকা। আরও নৌরি বার্তা ও পূর্ণ তুলনা"
+                ? "BDT 30 monthly or BDT 10 for 24 hours"
+                : "মাসে ৩০ টাকা বা ২৪ ঘণ্টার জন্য ১০ টাকা"
             }
             onPress={() => router.push("/account/premium")}
           />

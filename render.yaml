@@ -2,7 +2,7 @@
 # Free plan. Secrets are marked sync: false, so Render asks for them during setup.
 # Guide: app/deploy/README.md ("Free hosting on Render").
 services:
-  # The API (tRPC, Nouri, AppLink callbacks). Public URL: https://nutriscan-api.onrender.com
+  # The API (tRPC, Nouri, AppLink callbacks). Public URL: https://nutriscan-api-ei2v.onrender.com
   - type: web
     name: nutriscan-api
     runtime: node
@@ -56,6 +56,8 @@ services:
       - key: APPLINK_CAAS_OTP_VERIFY_URL
         sync: false
       - key: APPLINK_PROXY_URL
+        sync: false
+      - key: APPLINK_CALLBACK_ALLOWED_IPS
         sync: false
       - key: APPLINK_SMS_SHORTCODE
         value: "21213"

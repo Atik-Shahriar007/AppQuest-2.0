@@ -40,6 +40,8 @@ suite("AppLink flows (integration)", () => {
       OPENROUTER_CHAT_MODELS: "test/free-model:free,test/paid-model",
       APPLINK_APP_ID: "APP_000001",
       APPLINK_PASSWORD: "test-password",
+      APPLINK_PROXY_URL: "",
+      APPLINK_CALLBACK_ALLOWED_IPS: "",
       APPLINK_CAAS_DEBIT_URL: fake.url("/caas/direct/debit"),
       APPLINK_CAAS_OTP_VERIFY_URL: fake.url("/caas/otp/verify"),
       APPLINK_OTP_REQUEST_URL: fake.url("/otp/request"),
@@ -150,8 +152,9 @@ suite("AppLink flows (integration)", () => {
   it("CaaS: an underpaid or failed notification grants nothing", async () => {
     const u = user();
     const p1 = await m.charges.startPurchase(m.db, u, "compare_pass", "01912345678");
+    await m.charges.confirmPurchase(m.db, u, p1.id, "123456");
     expect(await notify(p1.id, { paidAmount: "4.00", balanceDue: "1.00" })).toBe("partial");
-    const p2 = await m.charges.startPurchase(m.db, u, "compare_pass", "01912345678");
+    const p2 = await m.charges.startPurchase(m.db, user(), "compare_pass", "01922222222");
     expect(await notify(p2.id, { statusCode: "E1326", statusDetail: "Insufficient balance" })).toBe("failed");
     expect((await m.access.getAccess(m.db, u)).comparePassUses).toBe(0);
   });
@@ -184,7 +187,7 @@ suite("AppLink flows (integration)", () => {
   it("subscription: OTP verify links the number and the notification is the authority", async () => {
     const u = user();
     const { requestId } = await m.sub.requestSubscription(m.db, u, "01912345678", "10.0.0.1");
-    expect(JSON.stringify(await m.db.select().from(m.schema.consents))).toContain("BDT 29.00 per month");
+    expect(JSON.stringify(await m.db.select().from(m.schema.consents))).toContain("BDT 30.00 per month");
     const v = await m.sub.verifySubscription(m.db, u, requestId, "123456");
     expect(v.ok).toBe(true);
     let a = await m.access.getAccess(m.db, u);
@@ -194,6 +197,76 @@ suite("AppLink flows (integration)", () => {
     await m.sub.applySubscriptionNotification(m.db, { subscriberId: "tel:8801912345678", status: "UNREGISTERED", frequency: "monthly" });
     a = await m.access.getAccess(m.db, u);
     expect(a.premium).toBe(false);
+  });
+
+  it("Premium API: subscription OTP, a single test SMS, delivery status and action 0 cancellation", async () => {
+    const { premiumRouter } = await import("../server/routers/premium");
+    const id = user();
+    const api = premiumRouter.createCaller({db: m.db, user: {id, email:null, isAdmin:false}, ip:"127.0.0.1"});
+    const offers = await api.offers();
+    expect(offers.subscription.amountBdt).toBe("30.00");
+    expect(offers.passes.map(p => p.sku)).toEqual(["day_pass"]);
+    await expect(api.smsAlerts.test({acceptedDisclosure:true})).rejects.toThrow(/active/);
+    const r = await api.subscription.request({msisdn:"01912345678", acceptedDisclosure:true});
+    expect(await api.subscription.verify({requestId:r.requestId,otp:"123456"})).toMatchObject({ok:true,status:"REGISTERED"});
+    expect(fake.recorded.map(r => r.path)).toEqual(["/otp/request","/otp/verify"]);
+    expect(fake.recorded[1].body.referenceNo).toBe("213561321321613");
+    expect((await api.access()).premiumSource).toBe("subscription");
+    fake.next("/subscription/getSubscriberChargingInfo", () => ({statusCode:"S1000",destinationResponses:[{subscriberId:"tel:8801912345678",statusCode:"S1000",subscriptionStatus:"REGISTERED"}]}));
+    expect(await api.subscription.refresh()).toEqual({status:"REGISTERED"});
+    fake.next("/subscription/getSubscriberChargingInfo", () => ({statusCode:"E1951",statusDetail:"unavailable"}));
+    await expect(api.subscription.refresh()).rejects.toThrow(/E1951/);
+    expect((await api.access()).premium).toBe(true);
+    expect(await api.smsAlerts.test({acceptedDisclosure:true})).toEqual({submitted:true});
+    const sms = fake.recorded.at(-1)!;
+    expect(sms.path).toBe("/sms/send");
+    expect(sms.body).toMatchObject({destinationAddresses:["tel:8801912345678"],deliveryStatusRequest:"1"});
+    const [record] = await m.rawSql`select ref from consents where kind = 'sms_test'`;
+    expect(await api.smsAlerts.status()).toMatchObject({testStatus:"SUBMITTED", enabled:false});
+    await m.db.insert(m.schema.applinkEvents).values({kind:"sms_report",dedupeKey:record.ref+"|DELIVERED",body:{requestId:record.ref,deliveryStatus:"DELIVRD"}});
+    expect((await api.smsAlerts.status()).testStatus).toBe("DELIVERED");
+    await expect(api.smsAlerts.test({acceptedDisclosure:true})).rejects.toThrow(/minute/);
+    await api.smsAlerts.enable({acceptedDisclosure:true});
+    expect((await api.smsAlerts.status()).enabled).toBe(true);
+    await api.smsAlerts.disable();
+    expect((await api.access()).premium).toBe(true);
+    expect((await api.subscription.cancel()).status).toBe("UNREGISTERED");
+    expect(fake.recorded.at(-1)?.body.action).toBe("0");
+    expect((await api.access()).premium).toBe(false);
+    for (const r of fake.recorded) expect(r.problems,r.path).toEqual([]);
+  });
+
+  it("day pass resumes the same debit, verifies once and unlocks both features for 24 hours", async () => {
+    const u = user();
+    const start = () => m.charges.startPurchase(m.db,u,"day_pass","01912345678");
+    const [a,b] = await Promise.all([start(),start()]);
+    expect(a.id).toBe(b.id);
+    expect(fake.recorded).toHaveLength(1);
+    expect(fake.recorded[0].body).toMatchObject({amount:"10.00",Currency:"BDT"});
+    expect(await notify(a.id,{paidAmount:"10.00"})).toBe("ignored");
+    const confirm = () => m.charges.confirmPurchase(m.db,u,a.id,"654321");
+    await Promise.all([confirm(),confirm()]);
+    expect(fake.recorded).toHaveLength(2);
+    expect((await m.access.getAccess(m.db,u)).premium).toBe(false);
+    expect(await notify(a.id,{paidAmount:"10.00",TotalAmount:"10.00"})).toBe("granted");
+    expect(await notify(a.id,{paidAmount:"10.00"})).toBe("ignored");
+    expect((await m.access.getAccess(m.db,u))).toMatchObject({premiumSource:"day_pass",nouriDailyLimit:20});
+    expect(await m.access.gateAdvancedCompare(m.db,u)).toEqual({allowed:true,usedPass:false});
+    expect((await m.access.getAccess(m.db,u,new Date(Date.now()+86401000))).premium).toBe(false);
+    expect(fake.recorded.every(r => !r.problems.length)).toBe(true);
+  });
+
+  it("rejects missing OTP references, carrier errors, mismatched phones and unconfirmed cancellation", async () => {
+    const u = user();
+    fake.next("/otp/request", () => ({statusCode:"S1000"}));
+    await expect(m.sub.requestSubscription(m.db,u,"01912345678",null)).rejects.toThrow(/reference/);
+    fake.next("/otp/request", () => ({statusCode:"E1951",statusDetail:"private carrier response"}));
+    await expect(m.sub.requestSubscription(m.db,u,"01912345679",null)).rejects.toThrow(/E1951/);
+    const r = await m.sub.requestSubscription(m.db,u,"01912345670",null);
+    expect((await m.sub.verifySubscription(m.db,u,r.requestId,"111111")).ok).toBe(false);
+    expect((await m.access.getAccess(m.db,u)).premium).toBe(false);
+    fake.next("/subscription/send", () => ({statusCode:"S1000"}));
+    await expect(m.sub.cancelSubscription(m.db,"tel:8801912345678","app")).rejects.toThrow(/not confirmed/);
   });
 
   it("subscription: rate-limits codes to one per number per minute", async () => {
@@ -209,6 +282,12 @@ suite("AppLink flows (integration)", () => {
     expect(await m.sub.verifySubscription(m.db, u, requestId, "1")).toMatchObject({ ok: false, reason: "wrong_code", attemptsLeft: 2 });
     fake.next("/otp/verify", () => ({ statusCode: "E1851", statusDetail: "OTP expired" }));
     expect(await m.sub.verifySubscription(m.db, u, requestId, "2")).toMatchObject({ ok: false, reason: "expired" });
+  });
+
+  it("rejects a per-recipient SMS error even if the envelope says success", async () => {
+    const {sendSms} = await import("../server/applink/client");
+    fake.next("/sms/send", () => ({statusCode:"S1000", destinationResponses:[{statusCode:"E1951"}]}));
+    await expect(sendSms("01912345678", "test")).rejects.toMatchObject({statusCode:"E1951"});
   });
 
   it("callbacks: password is redacted and redelivery is ignored", () => {
@@ -227,6 +306,7 @@ suite("AppLink flows (integration)", () => {
     try {
       const u = user();
       const p = await m.charges.startPurchase(m.db, u, "compare_pass", "01912345678");
+      await m.charges.confirmPurchase(m.db, u, p.id, "123456");
       const send = () =>
         fetch(`http://127.0.0.1:${port}/applink/caas/notify`, {
           method: "POST",
@@ -278,6 +358,7 @@ suite("AppLink flows (integration)", () => {
     for (const u of [optedIn, notOpted]) await m.db.insert(m.schema.history).values({ userId: u, productId: pid, source: "scan" });
     await m.db.insert(m.schema.phoneLinks).values({ userId: optedIn, subscriberId: "tel:8801911111111" });
     await m.db.insert(m.schema.profiles).values({ userId: optedIn, smsAlertsOptIn: true });
+    await m.sub.applySubscriptionNotification(m.db, {subscriberId: "tel:8801911111111", status: "REGISTERED"});
 
     const r = await m.alerts.createRecall(m.db, creator, {
       title: "Recall of batch 42",

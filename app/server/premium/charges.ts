@@ -13,8 +13,8 @@
 import { and, eq, gte, inArray, sql } from "drizzle-orm";
 import type { Db } from "../db/client";
 import { charges, consents, phoneLinks } from "../db/schema";
-import { ApplinkError, confirmCharge, generateExternalTrxId, startCharge, toTelAddress } from "../applink/client";
-import { ApplinkNotConfiguredError } from "../applink/config";
+import { ApplinkError, carrierMessage, confirmCharge, generateExternalTrxId, startCharge, toTelAddress } from "../applink/client";
+import { ApplinkNotConfiguredError, capabilities } from "../applink/config";
 import { getAccess, grantForCharge } from "./access";
 import { SKUS, toPoisha, type Sku } from "./catalog";
 
@@ -69,7 +69,7 @@ function view(row: typeof charges.$inferSelect): PurchaseView {
     OTP_SENT: "Enter the payment code sent to your phone by SMS.",
     VERIFYING: "Confirming your payment with Banglalink...",
     CHARGED: "Payment confirmed. Your pass is active.",
-    FAILED: row.statusCode === "E1326" ? "Not enough balance. Please recharge and try again." : "The payment did not go through. You were not charged.",
+    FAILED: carrierMessage(row.statusCode ?? "", "Payment failed. Check your balance before trying again."),
     EXPIRED: "The payment code expired. You were not charged. Start again if you still want the pass.",
     UNKNOWN: "We are waiting for Banglalink to confirm this payment. Do not pay again. We will update this automatically.",
     PARTIAL: "Banglalink reported a partial payment. Our team will review it.",
@@ -87,6 +87,7 @@ function view(row: typeof charges.$inferSelect): PurchaseView {
 export async function startPurchase(db: Db, userId: string, sku: Sku, msisdn: string): Promise<PurchaseView> {
   const def = SKUS[sku];
   if (!def) throw new PurchaseError("not_found", "Unknown pass.");
+  if (!capabilities().payments) throw new PurchaseError("not_configured", "Payment callbacks are not configured. No charge started.");
   const subscriberId = normaliseBanglalinkNumber(msisdn);
 
   // A number already linked to another account cannot be charged for this one.
@@ -112,20 +113,36 @@ export async function startPurchase(db: Db, userId: string, sku: Sku, msisdn: st
 
   // 1. Persist the ledger row and the consent BEFORE calling AppLink.
   const externalTrxId = generateExternalTrxId();
-  await db.insert(charges).values({ externalTrxId, userId, subscriberId, sku, amountBdt: def.amountBdt, status: "PENDING" });
-  await db.insert(consents).values({
-    userId,
-    kind: "charge",
-    textShown: def.disclosure,
-    amountBdt: def.amountBdt,
-    channel: "app",
-    ref: externalTrxId,
+  const open = await db.transaction(async (tx) => {
+    // A second tap or a reopened screen must resume, never start a second debit.
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${userId}))`);
+    const [existing] = await tx.select().from(charges).where(and(
+      eq(charges.userId, userId),
+      inArray(charges.status, ["PENDING", "OTP_SENT", "VERIFYING", "UNKNOWN", "PARTIAL"]),
+    )).orderBy(sql`${charges.createdAt} desc`).limit(1).for("update");
+    if (existing) {
+      if (existing.status !== "OTP_SENT" || existing.createdAt.getTime() > Date.now() - 300_000) {
+        if (existing.subscriberId !== subscriberId || existing.sku !== sku || existing.amountBdt !== def.amountBdt)
+          throw new PurchaseError("wrong_state", "Resolve your previous payment before starting another.");
+        return existing;
+      }
+      await tx.update(charges).set({status: "EXPIRED"}).where(and(
+        eq(charges.externalTrxId, existing.externalTrxId), eq(charges.status, "OTP_SENT")
+      ));
+    }
+    await tx.insert(charges).values({ externalTrxId, userId, subscriberId, sku, amountBdt: def.amountBdt, status: "PENDING" });
+    await tx.insert(consents).values({
+      userId, kind: "charge", textShown: def.disclosure,
+      amountBdt: def.amountBdt, channel: "app", ref: externalTrxId,
+    });
+    return null;
   });
+  if (open) return view(open);
 
   // 2. Step one: AppLink sends the payment OTP. Nothing is charged yet.
   try {
     const res = await startCharge({ subscriberId, amount: def.amountBdt, externalTrxId });
-    if (res.statusCode !== "P1003" || res.externalTrxId !== externalTrxId || !res.requestCorrelator) {
+    if (res.statusCode !== "P1003" || res.externalTrxId !== externalTrxId || typeof res.requestCorrelator !== "string" || !res.requestCorrelator) {
       // Anything but a clean P1003 with our id echoed back is not a started charge we can complete.
       const [row] = await db
         .update(charges)
@@ -175,6 +192,7 @@ export async function startPurchase(db: Db, userId: string, sku: Sku, msisdn: st
 export async function confirmPurchase(db: Db, userId: string, id: string, otp: string): Promise<PurchaseView> {
   if (!/^\d{4,8}$/.test(otp.trim())) throw new PurchaseError("wrong_state", "Enter the code from the SMS.");
 
+  if (!capabilities().payments) throw new PurchaseError("not_configured", "Payment confirmation is not available.");
   // Claim the row: only one confirmation can run at a time.
   const [claimed] = await db
     .update(charges)
@@ -263,7 +281,8 @@ export async function applyChargingNotification(db: Db, n: ChargingNotification)
   return db.transaction(async (tx) => {
     const [row] = await tx.select().from(charges).where(eq(charges.externalTrxId, n.externalTrxId!)).for("update");
     if (!row) return "ignored";
-    if (row.status === "CHARGED") return "ignored";
+    if (row.status === "CHARGED" || !n.statusCode || n.statusCode === "P1003") return "ignored";
+    if (n.statusCode === "S1000" && (!row.otpAttempts || !["VERIFYING", "UNKNOWN", "PARTIAL"].includes(row.status))) return "ignored";
 
     if (n.statusCode !== "S1000") {
       await tx
@@ -277,17 +296,17 @@ export async function applyChargingNotification(db: Db, n: ChargingNotification)
     let due: number;
     try {
       paid = toPoisha(n.paidAmount ?? "0");
-      due = toPoisha(n.balanceDue ?? "0");
+      due = toPoisha(n.balanceDue ?? "");
     } catch {
       paid = -1;
       due = -1;
     }
-    const fullyPaid = paid === toPoisha(row.amountBdt) && due === 0 && (n.currency ?? "BDT") === "BDT";
+    const fullyPaid = paid === toPoisha(row.amountBdt) && due === 0 && n.currency === "BDT" && (n.TotalAmount == null || Number(n.TotalAmount) === Number(row.amountBdt));
     await tx
       .update(charges)
       .set({
         status: fullyPaid ? "CHARGED" : "PARTIAL",
-        paidAmountBdt: n.paidAmount ?? null,
+        paidAmountBdt: paid >= 0 ? n.paidAmount : null,
         statusCode: n.statusCode,
         statusDetail: n.statusDetail ?? null,
         internalTrxId: row.internalTrxId ?? n.internalTrxId ?? null,

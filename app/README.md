@@ -2,16 +2,18 @@
 
 Expo app + Node API (Express, tRPC) + Supabase Postgres. Implementation Plan v2.
 
+See the [AppLink setup and phone test guide](deploy/APPLINK-PROVISIONING.md) for the local simulator, callback settings and real SIM checklist.
+
 ## Run locally
 
 ```bash
 pnpm install
-cp .env.example .env            # then fill in what you have
+test -f .env || cp .env.example .env  # preserve any existing local configuration
 docker run -d --name nutriscan-pg -e POSTGRES_PASSWORD=nutriscan -e POSTGRES_DB=nutriscan \
   -p 127.0.0.1:54329:5432 postgres:16-alpine
 pnpm db:migrate                 # create tables (RLS on)
-pnpm ingest                     # rebuild the catalog from ../NutriScan-Product-Database
-pnpm dev                        # API on :3000 + Expo on :8081
+ # The committed catalog is sufficient. Run pnpm ingest only when rebuilding it.
+pnpm dev                        # API on :3000 + Expo on :8119
 ```
 
 ## Tests
@@ -36,7 +38,7 @@ TEST_DATABASE_URL=postgres://postgres:nutriscan@127.0.0.1:54329/nutriscan_test p
 
 ## Rules that must not be broken
 
-- Payments: access is granted only by AppLink's charging or subscription notification. `P1003` and a verified OTP grant nothing. Never start a second charge to retry one.
+- Subscription access requires a verified link and REGISTERED or TRIAL. For the one-time pass, wait for the full charging notification. Neither `P1003` nor payment OTP verification settles a purchase. Never start a second charge to retry one.
 - AppLink credentials live only in the server environment. The API must run from a fixed outgoing IP registered with AppLink.
 - The scoring engine owns every number. Nouri and OCR never compute or change a score.
 - Estimated values carry `provenance: "estimated"` and the UI says "Estimated score".
