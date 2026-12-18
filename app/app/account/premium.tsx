@@ -116,6 +116,16 @@ export default function PremiumScreen() {
   }, [access.data, setIsPremium]);
 
   const caps = offers.data?.capabilities;
+  const monthlyPrice = offers.data
+    ? en
+      ? `৳${Number(offers.data.subscription.amountBdt).toLocaleString("en")} per month`
+      : `মাসে ৳${Number(offers.data.subscription.amountBdt).toLocaleString("bn-BD")}`
+    : null;
+  const subscriptionHeading = monthlyPrice ? (
+    <AppText weight="semibold" style={{ fontSize: 17, color: palette.green }}>
+      {en ? "Premium" : "প্রিমিয়াম"} · {monthlyPrice}
+    </AppText>
+  ) : null;
   const a = access.data;
   const idle = flow.kind === "idle";
   const subPending = ["INITIAL", "REG_PENDING"].includes(
@@ -465,8 +475,8 @@ export default function PremiumScreen() {
               ? "Subscription OTP or cancellation is not configured."
               : "সাবস্ক্রিপশন সেবা প্রস্তুত নয়।"
             : en
-              ? "One-time payments are unavailable until the server can verify AppLink charging notifications."
-              : "অ্যাপলিংকের পেমেন্ট যাচাই চালু না হওয়া পর্যন্ত এককালীন পাস বন্ধ।"}
+              ? "One-time payments are currently unavailable."
+              : "এককালীন পেমেন্ট এখন উপলভ্য নয়।"}
         </DemoNotice>
       ) : null}
       {signedIn && access.isError ? (
@@ -532,15 +542,7 @@ export default function PremiumScreen() {
               <AppText weight="semibold" style={{ fontSize: 15 }}>
                 {en ? "Premium" : "প্রিমিয়াম"}
               </AppText>
-              <Pill tone="green">
-                {offers.data
-                  ? "৳" +
-                    Number(offers.data.subscription.amountBdt).toLocaleString(
-                      en ? "en" : "bn-BD",
-                    ) +
-                    (en ? " / month" : " / মাস")
-                  : "…"}
-              </Pill>
+              <Pill tone="green">{monthlyPrice ?? "…"}</Pill>
             </View>
             <AppText style={{ fontSize: 12, color: palette.muted }}>
               {en
@@ -660,6 +662,7 @@ export default function PremiumScreen() {
       ) : null}
       {flow.kind === "number" ? (
         <Card style={{ gap: 10, borderColor: palette.green, borderWidth: 2 }}>
+          {flow.target === "subscription" ? subscriptionHeading : null}
           <AppText weight="semibold" style={{ fontSize: 14 }}>
             {en ? "Your Banglalink number" : "আপনার বাংলালিংক নম্বর"}
           </AppText>
@@ -713,6 +716,7 @@ export default function PremiumScreen() {
 
       {flow.kind === "sub_code" || flow.kind === "pay_code" ? (
         <Card style={{ gap: 10, borderColor: palette.green, borderWidth: 2 }}>
+          {flow.kind === "sub_code" ? subscriptionHeading : null}
           <AppText weight="semibold" style={{ fontSize: 14 }}>
             {flow.kind === "pay_code"
               ? en
