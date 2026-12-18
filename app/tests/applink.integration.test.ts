@@ -89,11 +89,19 @@ suite("AppLink flows (integration)", () => {
     await fake?.close();
   });
 
+  const carrierId = (id: string) => {
+    const debit = fake.recorded.find(r => r.path === "/caas/direct/debit" &&
+      m.charges.publicPurchaseId(String(r.body.externalTrxId)) === id);
+    if (!debit) throw new Error("No matching test debit");
+    return String(debit.body.externalTrxId);
+  };
+
   const notify = (id: string, over: Record<string, string> = {}) =>
     m.charges.applyChargingNotification(m.db, {
-      externalTrxId: id,
+      externalTrxId: carrierId(id),
       statusCode: "S1000",
       paidAmount: "5.00",
+      TotalAmount: "5.00",
       balanceDue: "0",
       currency: "BDT",
       ...over,
@@ -128,6 +136,19 @@ suite("AppLink flows (integration)", () => {
     expect(rows).toHaveLength(1);
   });
 
+  it("CaaS: a notification racing verification waits for the direct success response", async () => {
+    const u = user();
+    const p = await m.charges.startPurchase(m.db, u, "day_pass", "01912345678");
+    const receipt = { paidAmount: "10.00", TotalAmount: "10.00" };
+    await m.rawSql`update charges set status = 'VERIFYING', otp_attempts = 1 where user_id = ${u}`;
+    expect(await notify(p.id, receipt)).toBe("awaiting_verification");
+    expect((await m.access.getAccess(m.db, u)).premium).toBe(false);
+    await m.rawSql`update charges set status = 'UNKNOWN' where user_id = ${u}`;
+    expect(await notify(p.id, receipt)).toBe("ignored");
+    await m.rawSql`update charges set status = 'VERIFYING', status_code = 'S1000' where user_id = ${u}`;
+    expect(await notify(p.id, receipt)).toBe("granted");
+  });
+
   it("CaaS: a wrong OTP retries against the same correlator, never a new charge", async () => {
     const u = user();
     const p = await m.charges.startPurchase(m.db, u, "nouri_pass", "01912345678");
@@ -154,7 +175,9 @@ suite("AppLink flows (integration)", () => {
     const p1 = await m.charges.startPurchase(m.db, u, "compare_pass", "01912345678");
     await m.charges.confirmPurchase(m.db, u, p1.id, "123456");
     expect(await notify(p1.id, { paidAmount: "4.00", balanceDue: "1.00" })).toBe("partial");
-    const p2 = await m.charges.startPurchase(m.db, user(), "compare_pass", "01922222222");
+    const second = user();
+    const p2 = await m.charges.startPurchase(m.db, second, "compare_pass", "01922222222");
+    await m.charges.confirmPurchase(m.db, second, p2.id, "123456");
     expect(await notify(p2.id, { statusCode: "E1326", statusDetail: "Insufficient balance" })).toBe("failed");
     expect((await m.access.getAccess(m.db, u)).comparePassUses).toBe(0);
   });
@@ -269,6 +292,37 @@ suite("AppLink flows (integration)", () => {
     await expect(m.sub.cancelSubscription(m.db,"tel:8801912345678","app")).rejects.toThrow(/not confirmed/);
   });
 
+  it("traces an E8405 request rejection without exposing carrier data or starting verification", async () => {
+    const { premiumRouter } = await import("../server/routers/premium");
+    const id = user();
+    const api = premiumRouter.createCaller({ db: m.db, user: { id, email: null, isAdmin: false }, ip: null });
+    // Synthetic detail only. The carrier has not documented the meaning of E8405.
+    fake.next("/otp/request", () => ({
+      statusCode: "E8405",
+      statusDetail: "Request rejected for tel:8801912345678. PIN 54321, test-password, privateData",
+      referenceNo: "sensitive-reference",
+    }));
+    const log = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const error = await api.subscription.request({ msisdn: "01912345678", acceptedDisclosure: true })
+        .catch((err: unknown) => err);
+      const [row] = await m.db.select().from(m.schema.otpRequests);
+      expect(row).toMatchObject({ status: "failed", referenceNo: null, attempts: 0 });
+      const trace = row.id.slice(0, 8);
+      expect(error).toMatchObject({
+        code: "BAD_REQUEST",
+        message: `AppLink declined the code request. Don't use an earlier code. Contact NutriScan support with trace ${trace}. (AppLink E8405)`,
+      });
+      expect(log.mock.calls).toEqual([["[applink] /otp/request E8405", {
+        trace, requestedAt: row.createdAt.toISOString(), detailTerms: ["request", "rejected"],
+      }]]);
+      expect(fake.recorded.map(r => r.path)).toEqual(["/otp/request"]);
+      expect((await m.access.getAccess(m.db, id)).premium).toBe(false);
+    } finally {
+      log.mockRestore();
+    }
+  });
+
   it("subscription: rate-limits codes to one per number per minute", async () => {
     const u = user();
     await m.sub.requestSubscription(m.db, u, "01912345678", "10.0.0.2");
@@ -297,7 +351,7 @@ suite("AppLink flows (integration)", () => {
     expect(m.callbacks.dedupeKey("caas_notify", { externalTrxId: "a", statusCode: "S1000" })).toBe("a|S1000");
   });
 
-  it("callbacks: the HTTP route stores, acknowledges and processes a charging notification", async () => {
+  it("CaaS without fixed IPs: only a matching private callback after successful verification can settle", async () => {
     const express = (await import("express")).default;
     const app = express();
     app.use("/applink", m.callbacks.applinkCallbackRouter());
@@ -305,19 +359,40 @@ suite("AppLink flows (integration)", () => {
     const port = (srv.address() as AddressInfo).port;
     try {
       const u = user();
-      const p = await m.charges.startPurchase(m.db, u, "compare_pass", "01912345678");
-      await m.charges.confirmPurchase(m.db, u, p.id, "123456");
-      const send = () =>
+      const { capabilities, callbackIps } = await import("../server/applink/config");
+      expect(capabilities()).toMatchObject({ payments: true, callbackIpsConfigured: false });
+      const p = await m.charges.startPurchase(m.db, u, "day_pass", "01912345678");
+      const secret = carrierId(p.id);
+      expect(p.id).not.toBe(secret);
+      expect(JSON.stringify(await m.charges.listPurchases(m.db, u))).not.toContain(secret);
+      expect(await m.charges.getPurchase(m.db, u, p.id)).toEqual(p);
+      await expect(m.charges.getPurchase(m.db, user(), p.id)).rejects.toMatchObject({ code: "not_found" });
+      const send = (externalTrxId: string, extra: Record<string, unknown> = {}) =>
         fetch(`http://127.0.0.1:${port}/applink/caas/notify`, {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ externalTrxId: p.id, statusCode: "S1000", paidAmount: "5.00", balanceDue: "0", currency: "BDT", TotalAmount: "5.00" }),
+          body: JSON.stringify({ externalTrxId, statusCode: "S1000", paidAmount: "10.00", balanceDue: "0", currency: "BDT", TotalAmount: "10.00", ...extra }),
         }).then((r) => r.json());
-      expect(await send()).toEqual({ statusCode: "S1000", statusDetail: "Success" });
-      expect(await send()).toEqual({ statusCode: "S1000", statusDetail: "Success" });
-      await new Promise((r) => setTimeout(r, 300));
-      expect((await m.access.getAccess(m.db, u)).comparePassUses).toBe(5);
+      const ack = { statusCode: "S1000", statusDetail: "Success" };
+      expect(await send(secret)).toEqual(ack);
+      fake.next("/caas/otp/verify", () => ({ statusCode: "E1850", statusDetail: "Incorrect" }));
+      await m.charges.confirmPurchase(m.db, u, p.id, "000000");
+      await send(secret);
+      expect(await m.db.select().from(m.schema.applinkEvents)).toHaveLength(0);
+      await m.charges.confirmPurchase(m.db, u, p.id, "123456");
+      await send(p.id);
+      await send(randomUUID());
+      await send(secret, { currency: "USD" });
+      await send(secret, { TotalAmount: undefined });
+      callbackIps.add("192.0.2.25");
+      try { await send(secret); } finally { callbackIps.delete("192.0.2.25"); }
+      expect(await m.db.select().from(m.schema.applinkEvents)).toHaveLength(0);
+      expect((await m.access.getAccess(m.db, u)).premium).toBe(false);
+      expect(await send(secret)).toEqual(ack);
+      expect(await send(secret)).toEqual(ack);
+      await vi.waitFor(async () => expect((await m.access.getAccess(m.db, u)).premiumSource).toBe("day_pass"));
       expect(await m.db.select().from(m.schema.applinkEvents)).toHaveLength(1);
+      expect(await m.db.select().from(m.schema.entitlements)).toHaveLength(1);
     } finally {
       srv.close();
     }
