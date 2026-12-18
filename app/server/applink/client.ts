@@ -158,9 +158,9 @@ export function maskAddress(address: string): string {
   return `tel:${body.slice(0, 3)}${"*".repeat(body.length - 6)}${body.slice(-3)}`;
 }
 
-/** A unique, persistable idempotency key for a charge. */
+/** Private per-charge ID. Keep UUID separators to distinguish old, client-visible IDs. */
 export function generateExternalTrxId(): string {
-  return randomUUID().replace(/-/g, "");
+  return randomUUID();
 }
 
 /**

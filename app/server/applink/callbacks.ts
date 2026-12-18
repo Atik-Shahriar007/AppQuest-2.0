@@ -1,6 +1,6 @@
 /**
  * The five AppLink callbacks. AppLink signs nothing, so each request is:
- *   1. checked against the AppLink source-IP allow list,
+ *   1. checked against the AppLink source-IP allow list when configured,
  *   2. stripped of `password` before anything can log it,
  *   3. checked for our applicationId (constant time) where the payload carries one,
  *   4. stored with a unique dedupe key (redelivery becomes a no-op),
@@ -14,7 +14,7 @@ import { db } from "../db/client";
 import { applinkEvents } from "../db/schema";
 import { env } from "../env";
 import { applyDeliveryReport, applyIncomingSms } from "../alerts";
-import { applyChargingNotification } from "../premium/charges";
+import { applyChargingNotification, awaitingChargeNotification } from "../premium/charges";
 import { applySubscriptionNotification } from "../premium/subscription";
 import { callbackIps as allowedIps, trustedCallbacks } from "./config";
 import { handleUssd } from "./ussd";
@@ -73,7 +73,8 @@ async function process(kind: EventKind, body: Record<string, unknown>) {
 
 async function runEvent(id: number, kind: EventKind, body: Record<string, unknown>) {
   try {
-    await process(kind, body);
+    const result = await process(kind, body);
+    if (kind === "caas_notify" && result === "awaiting_verification") return;
     await db.update(applinkEvents).set({ processedAt: new Date(), error: null }).where(eq(applinkEvents.id, id));
   } catch (err) {
     const message = err instanceof Error ? err.message.slice(0, 500) : "unknown error";
@@ -86,7 +87,7 @@ function handler(kind: EventKind) {
   return async (req: Request, res: Response) => {
     const ip = req.ip ?? "";
     // Always answer S1000: an error status makes AppLink retry, and a rejection needs no retry.
-    if ((!trustedCallbacks && kind !== "subscription_notify") ||
+    if ((!trustedCallbacks && kind !== "subscription_notify" && kind !== "caas_notify") ||
         (allowedIps.size > 0 && !allowedIps.has(ip.replace(/^::ffff:/, "")))) {
       console.warn(`[applink] ${kind} from non-allow-listed address rejected`);
       res.json(ACK);
@@ -108,12 +109,15 @@ function handler(kind: EventKind) {
         return;
       }
     }
-    if (kind === "caas_notify" && (
-      !str(raw.statusCode) ||
-      (raw.statusCode === "S1000" && (raw.paidAmount == null || raw.balanceDue == null || raw.currency !== "BDT"))
-    )) {
-      res.json(ACK);
-      return;
+    if (kind === "caas_notify") {
+      const code = str(raw.statusCode);
+      if (!/^[SEP]\d{4}$/.test(code) || code === "P1003" ||
+          (code === "S1000" && (!str(raw.paidAmount) || !str(raw.balanceDue) || raw.currency !== "BDT" ||
+            (!allowedIps.size && !str(raw.TotalAmount)))) ||
+          (!allowedIps.size && !(await awaitingChargeNotification(db, str(raw.externalTrxId))))) {
+        res.json(ACK);
+        return;
+      }
     }
     if (kind === "subscription_notify" && (!str(raw.timeStamp) || !str(raw.status) || !str(raw.subscriberId))) {
       res.json(ACK);

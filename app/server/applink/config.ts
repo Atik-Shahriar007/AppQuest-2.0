@@ -64,7 +64,8 @@ export function capabilities() {
     subscription: isEnabled("otpRequest") && isEnabled("otpVerify") && isEnabled("subscriptionSend"),
     cancellation: isEnabled("subscriptionSend"),
     simulated: Object.values(endpoints).some((url) => url?.startsWith("http://127.0.0.1:") || url?.startsWith("http://localhost:")),
-    payments: trustedCallbacks && isEnabled("caasOtpGeneration") && isEnabled("caasOtpVerify"),
+    // Without fixed IPs, charges require both private transaction matching and verified OTP success.
+    payments: isEnabled("caasOtpGeneration") && isEnabled("caasOtpVerify"),
     callbackIpsConfigured: callbackIps.size > 0,
     sms: isEnabled("smsSend"),
     ussd: isEnabled("ussdSend"),
