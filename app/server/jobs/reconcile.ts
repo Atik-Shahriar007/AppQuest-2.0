@@ -7,7 +7,7 @@ import type { Db } from "../db/client";
 import { otpRequests, subscriptions } from "../db/schema";
 import { getSubscriberChargingInfo } from "../applink/client";
 import { isEnabled } from "../applink/config";
-import { staleCharges } from "../premium/charges";
+import { publicPurchaseId, staleCharges } from "../premium/charges";
 
 /** Re-check mirrored subscriptions not confirmed in the last day, at most 10 per call. */
 export async function sweepSubscriptions(db: Db, maxBatches = 5) {
@@ -52,7 +52,7 @@ export async function flagStaleCharges(db: Db) {
   const rows = await staleCharges(db, 60);
   for (const r of rows) {
     console.warn(
-      `[reconcile] charge ${r.externalTrxId} (${r.sku}, BDT ${r.amountBdt}) is ${r.status} since ${r.updatedAt.toISOString()}; ` +
+      `[reconcile] charge ${publicPurchaseId(r.externalTrxId)} (${r.sku}, BDT ${r.amountBdt}) is ${r.status} since ${r.updatedAt.toISOString()}; ` +
         `resolve from the charging notification or contact AppLink support with internalTrxId ${r.internalTrxId ?? "unknown"}`,
     );
   }
