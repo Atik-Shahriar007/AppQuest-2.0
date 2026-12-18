@@ -18,6 +18,16 @@ const OTP_TTL_MS = 5 * 60_000; // AppLink OTPs are valid for five minutes
 const MAX_VERIFY_ATTEMPTS = 3;
 const LIMITS = { perNumberMinute: 1, perNumberDay: 5, perIpHour: 10, perUserDay: 5 };
 
+// E8405 is undocumented. Keep only diagnostic words, never the raw carrier text,
+// which can echo a phone number, OTP, credential or reference.
+const OTP_DETAIL_TERMS = new Set(`
+  otp request requests code already sent expired pending active inactive registered subscribed
+  subscription subscriber number service application operator account msisdn invalid valid
+  blocked barred disabled enabled duplicate restricted whitelisted allowed eligible not
+  limit exceeded maximum reached too many attempts daily hourly minute minutes wait retry
+  insufficient balance failed rejected unavailable error system internal timeout
+`.trim().split(/\s+/));
+
 export function hashMsisdn(addr: string): string {
   return createHash("sha256").update(`nutriscan:${addr}`).digest("hex");
 }
@@ -83,6 +93,16 @@ export async function requestSubscription(db: Db, userId: string, msisdn: string
     if (err instanceof PurchaseError) throw err;
     if (err instanceof ApplinkNotConfiguredError) throw new PurchaseError("not_configured", "Premium sign-up is not available yet.");
     if (err instanceof ApplinkError) {
+      if (err.statusCode === "E8405") {
+        const trace = row.id.slice(0, 8);
+        const words = typeof err.statusDetail === "string" ? err.statusDetail.toLowerCase().split(/[^a-z0-9_]+/) : [];
+        console.warn("[applink] /otp/request E8405", {
+          trace, requestedAt: row.createdAt.toISOString(),
+          detailTerms: words.filter(word => OTP_DETAIL_TERMS.has(word)).slice(0, 24),
+        });
+        throw new PurchaseError("applink_error", carrierMessage(err.statusCode,
+          `AppLink declined the code request. Don't use an earlier code. Contact NutriScan support with trace ${trace}.`), err.statusCode);
+      }
       throw new PurchaseError("applink_error", carrierMessage(err.statusCode, "We could not send the code."), err.statusCode);
     }
     throw new PurchaseError("applink_error", "We could not reach Banglalink. Please try again.");
